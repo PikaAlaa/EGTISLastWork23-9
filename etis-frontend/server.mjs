@@ -13,6 +13,8 @@ if(fs.existsSync(envFile))for(const line of fs.readFileSync(envFile,'utf8').spli
 const key=process.env.ETIS_API_KEY;
 if(!key)throw new Error('Set ETIS_API_KEY in the server environment before starting the proxy.');
 const secret=crypto.randomBytes(32), limits=new Map();
+// Requests per minute per address and per session. 60 unless ETIS_WEB_RATE_LIMIT is set (the local demo raises it).
+const perMinute=Math.max(1,Number.parseInt(process.env.ETIS_WEB_RATE_LIMIT||'60',10)||60);
 const sign=s=>crypto.createHmac('sha256',secret).update(s).digest('hex');
 function validSession(value=''){
  if(!/^[a-f0-9]{32}\.[0-9]{13}\.[a-f0-9]{64}$/.test(value))return false;
@@ -23,7 +25,7 @@ function validSession(value=''){
 function allowed(identity){
  const now=Date.now();if(limits.size>4096)for(const [k,v] of limits)if(now-v.at>60000)limits.delete(k);
  const item=limits.get(identity)||{at:now,count:0};if(now-item.at>=60000){item.at=now;item.count=0;}
- item.count++;limits.set(identity,item);return item.count<=60;
+ item.count++;limits.set(identity,item);return item.count<=perMinute;
 }
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'};
 const server=http.createServer(async(req,res)=>{
