@@ -27,7 +27,7 @@ The start script prints the console address, **http://127.0.0.1:5180/scan**, and
 | `-Reset` | Delete and rebuild `var/demo/etis-demo.db`. Use it on demo day, because device-risk weights depend on how old the findings are. |
 | `-NoBrowser` | Do not open the browser. |
 | `-HideDraftActions` | Start with `ETIS_SHOW_DRAFT_ACTIONS=0`. By default the demo shows the recommended-action texts, all still labelled **Draft**, because none has been reviewed yet. |
-| `-BackendPort`, `-WebPort` | Default 8100 and 5180, so the demo can run next to a normal ETIS instance on 8000 and 5173. |
+| `-BackendPort`, `-WebPort` | Default 8000 and 5180. The backend stays on 8000 because the browser-extension endpoints accept only the Host `127.0.0.1:8000` (browser-extension design §2.2); stop a normal ETIS instance first. The console uses 5180, not 5173, so a demo tab is never mistaken for the normal console. |
 
 Both processes listen on `127.0.0.1` only. Their ids go to the ignored `var/demo/processes.json`, and
 `Stop-ETIS-Demo.ps1` stops only those ids (and the Python interpreter the virtual-environment launcher
@@ -39,7 +39,7 @@ started for the backend), after checking that each id still belongs to the recor
 | --- | --- | --- |
 | Database | `var/demo/etis-demo.db` (ignored) | `DATABASE_URL`, default `var/etis.db` |
 | Keys (API key, server ref key, host pseudonym key, STIX namespace) | `var/demo/demo.env` (ignored, generated once, never printed) | `.env` |
-| Ports | 8100 (backend), 5180 (console) | 8000, 5173 |
+| Ports | 8000 (backend), 5180 (console) | 8000, 5173 |
 | Logs | `var/demo/*.log` | `var/*.log` |
 
 `scripts/demo_seed.py` refuses a target equal to the configured `DATABASE_URL` (from the environment, then

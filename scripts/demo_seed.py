@@ -248,7 +248,7 @@ HOST_VERSION = 'host-v1+sigma:demo-invented'
 
 
 def malware_details(device_ref, *, hash_hit, yara_rule=None, model_score=None, pe='pe32', ext='.exe',
-                    location='user_downloads', attack_basis=()):
+                    location='downloads', attack_basis=()):
     rules = []
     if yara_rule:
         commit = '0' * 40

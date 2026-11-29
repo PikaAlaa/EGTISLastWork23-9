@@ -6,7 +6,7 @@
 # database: the seed refuses the configured DATABASE_URL, and the demo variables below are set only for the
 # processes started here and restored afterwards. Process ids go to the ignored var/demo/processes.json;
 # Stop-ETIS-Demo.ps1 stops only those.
-param([switch]$Reset,[switch]$NoBrowser,[switch]$HideDraftActions,[int]$BackendPort=8100,[int]$WebPort=5180)
+param([switch]$Reset,[switch]$NoBrowser,[switch]$HideDraftActions,[int]$BackendPort=8000,[int]$WebPort=5180)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
 $pythonExe=Join-Path $projectRoot '.venv\Scripts\python.exe'
