@@ -1,0 +1,81 @@
+// Invented records for the local browser audit. No backend or external data is needed.
+const at = '2000-01-01T12:00:00Z';
+export const url = 'https://audit.example/check';
+const deviceRef = 'srv:' + 'ab'.repeat(16);
+const list = (...results) => ({ total_matching: results.length, limit: 20, offset: 0, results });
+const incident = {
+  id: 11, title: 'Audit incident', severity: 'low', status: 'open', domain: 'network',
+  opened_at: at, last_activity_at: at, brands: [], finding_count: 0,
+};
+const scan = {
+  id: 12, started_at: at, finished_at: at, engine_version: 'fixture', model_id: 'fixture',
+  counts: { walk: { pe: 1 } }, findings_by_kind: { known_bad_hash: 1 },
+};
+const networkImport = {
+  id: 13, started_at: at, finished_at: at, span_first: at, span_last: at, engine_version: 'fixture',
+  files: [], counts: { events: { dns_client: 1 }, skipped: {}, alerts: 1 },
+  coverage: { sources: { dns_client: { records: 1 } } }, findings_by_kind: { rare_destination: 1 },
+};
+const device = {
+  device_ref: deviceRef, band: 'none', points: 0, engines: [], counted_findings: 0,
+  last_finding_at: at, device_status: null,
+};
+const technique = {
+  technique_id: 'TEST-1', name: 'Fixture technique', tactics: ['discovery'], platforms: [], url: null,
+};
+const matrix = { matrix: 'enterprise', installed: true, attack_version: 'fixture', copyright: 'Audit fixture' };
+const health = { available: true, reasons: [] };
+const finding = { id: 'fixture', severity: 'low', confidence: 'single_signal', incident_id: null, reasons: [], attack: [] };
+
+export const responses = {
+  '/extension/v1/status': { paired: false, revoked: false, approved_origin: null, server_instance_id: 'fixture' },
+  '/analyze': {
+    verdict: 'LOW', final_score: 0, decisive_reason: 'no_warning_signs', supporting_signals: [],
+    checked_links: [], links_truncated: false,
+    text_finding: { score: 0, probability: 0, model: 'fixture', version: 'fixture', windows: 1 }, analysis_complete: true,
+    checks_unavailable: [], policy_version: 'fixture', timing_ms: 1, saved: true, save_error: null,
+  },
+  '/threats': list({
+    id: 10, domain: 'audit.example', source: 'manual', brand_target: null, reputation_score: 1,
+    is_active: true, first_seen: at, last_seen: at,
+  }),
+  '/stats': {
+    blacklist: { total_entries: 1, active_entries: 1, by_source: { manual: 1 } },
+    scans: { total_scans: 1, average_final_score: 0, by_verdict: { LOW: 1, MEDIUM: 0, HIGH: 0, INCOMPLETE: 0 } },
+  },
+  '/incidents': list(incident),
+  '/incidents/11': { ...incident, findings: [], indicators: [], techniques: [], links: [], events: [] },
+  '/campaigns': list(),
+  '/campaigns/suggestions': list(),
+  '/malware/scans': list(scan),
+  '/malware/scans/12': { ...scan, findings: [{
+    ...finding, kind: 'known_bad_hash',
+    layers: { hash_lists: { lists: [{ name: 'Audit list', role: 'malicious', version: 'fixture', match: true }] },
+      yara: { rules: [] }, model: {} },
+  }] },
+  '/malware/health': { ...health, model: 'fixture' },
+  '/network/windows/imports': list(networkImport),
+  '/network/windows/imports/13': { ...networkImport, findings: [{
+    ...finding, kind: 'rare_destination', window: { first: at, last: at }, lists: [], values: {},
+  }] },
+  '/network/windows/health': { ...health, version: 'fixture' },
+  '/device-risk': { total: 1, results: [device], version: 'fixture', computed_at: at },
+  '/device-risk/detail': {
+    ...device, version: 'fixture', computed_at: at, windows: {}, window_days: 1,
+    counted: [], not_counted: [], cross_engine: { points: 0, domains: [] },
+  },
+  '/community-reports': list({
+    id: 14, reported_value: url, reporter_note: 'Audit report', status: 'pending', submitted_at: at, reviewed_at: null,
+  }),
+  '/indicators': {
+    found: true, type: 'url', indicator: {
+      id: 15, type: 'url', value: url, value_hash: 'cd'.repeat(32), first_seen: at, last_seen: at,
+      registered_domain: 'audit.example', sightings: [], findings: [], incidents: [],
+    },
+  },
+  '/attack/coverage': {
+    ...matrix, total_findings: 1, tactics: [{ tactic: 'discovery', techniques: [{ ...technique, findings: 1, incidents: 0 }] }],
+    uncatalogued: [],
+  },
+  '/attack/techniques/TEST-1': { ...matrix, technique, technique_id: technique.technique_id, findings: 1, incidents: [] },
+};
