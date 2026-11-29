@@ -177,7 +177,7 @@ export function IncidentsPage() {
 
       {suggestions.length > 0 && (
         <Alert severity="info" sx={{ mb: 2 }}>
-          <Typography variant="subtitle2">{t('incidents.suggestionsHeading')}</Typography>
+          <Typography variant="subtitle2" component="h2">{t('incidents.suggestionsHeading')}</Typography>
           {suggestions.slice(0, 5).map((s) => (
             <Typography key={s.incident_ids.join('-')} variant="body2">
               {t(`incidents.suggestion.${s.reason}`, {
