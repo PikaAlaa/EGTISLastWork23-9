@@ -651,8 +651,8 @@
     "pairingFailed": "Could not update local extension pairing."
   },
   "indicatorValue": {
-    "copyReal": "Copy the real value (not de-fanged). Paste it only into a security tool, never into a browser.",
-    "copied": "Real value copied",
+    "copyDefanged": "Copy the de-fanged value shown here. It cannot open a link; refang it only inside a security tool.",
+    "copied": "De-fanged value copied",
     "failed": "Could not copy"
   },
   "actions": {
