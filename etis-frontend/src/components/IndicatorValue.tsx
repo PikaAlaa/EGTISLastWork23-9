@@ -52,7 +52,8 @@ export function IndicatorValue({
       )}
       {copyable && (
         <Box component="span" role="status" aria-live="polite"
-          sx={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+          sx={{ position: 'absolute', width: '1px', height: '1px', m: '-1px', p: 0, border: 0, overflow: 'hidden',
+            clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
           {state === 'idle' ? '' : t(`indicatorValue.${state}`)}
         </Box>
       )}
