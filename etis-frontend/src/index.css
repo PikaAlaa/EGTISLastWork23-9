@@ -9,6 +9,27 @@ body {
   margin: 0;
 }
 
+.etis-skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: 0;
+  transform: translateY(-120%);
+  padding: 0.5rem 1rem;
+  background: var(--etis-surface);
+  color: var(--etis-text);
+  z-index: 1;
+}
+
+.etis-skip-link:focus {
+  transform: translateY(0);
+}
+
+#console-panel:focus-visible,
+.MuiButtonBase-root.Mui-focusVisible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
 .etis-filters {
   display: flex;
   flex-wrap: wrap;

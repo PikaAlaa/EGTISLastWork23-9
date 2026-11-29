@@ -1,4 +1,5 @@
 import { createTheme, type Direction } from '@mui/material/styles';
+import { ConsoleTableRow } from '../components/ConsoleTableRow';
 import { cssVars, MOTION, RADIUS, TOKENS, TYPE_SCALE, type ColorMode } from './tokens';
 
 /**
@@ -69,6 +70,7 @@ export function createConsoleTheme(mode: ColorMode, direction: Direction) {
         },
       },
       MuiTable: { styleOverrides: { root: { overflowWrap: 'normal' } } },
+      MuiTableRow: { defaultProps: { component: ConsoleTableRow } },
       MuiTableCell: {
         styleOverrides: {
           head: { whiteSpace: 'nowrap', backgroundColor: t.surface2, color: t.textMuted, fontWeight: 600 },

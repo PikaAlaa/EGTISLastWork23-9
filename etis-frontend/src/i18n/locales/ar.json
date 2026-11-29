@@ -255,7 +255,9 @@
   },
   "common": {
     "retry": "حاول مرة أخرى",
-    "navigation": "التنقل الرئيسي"
+    "navigation": "التنقل الرئيسي",
+    "skipToContent": "انتقل إلى محتوى الصفحة",
+    "viewDetails": "عرض التفاصيل"
   },
   "error": {
     "inputRequired": "أدخل رابطاً أو رسالة أو كليهما.",

@@ -64,7 +64,15 @@ async function auditRoute(page, route, language, mode, base) {
     case 'files':
     case 'network':
     case 'devices': {
-      await row.click();
+      // Enter from the page panel and reach the record through the normal tab order.
+      await page.getByRole('tabpanel', { name: t.nav[route], exact: true }).focus();
+      const action = row.getByRole('button', { name: new RegExp(t.common.viewDetails) });
+      await action.waitFor();
+      for (let i = 0; i < 20 && !await action.evaluate(el => el === document.activeElement); i++) {
+        await page.keyboard.press('Tab');
+      }
+      assert.ok(await action.evaluate(el => el.matches(':focus-visible')), `${label}: detail action needs keyboard focus`);
+      await page.keyboard.press('Enter');
       const marker = {
         incidents: t.incidents.startInvestigating, files: t.files.noIncident,
         network: t.network.noIncident, devices: t.devices.noneCounted,
@@ -77,6 +85,26 @@ async function auditRoute(page, route, language, mode, base) {
   }
   await detail.waitFor();
   await audit(page, `${label} detail`);
+}
+
+async function checkNavigation(page, language, base) {
+  const t = locales[language];
+  await page.goto(base + '/scan');
+  await page.getByRole('heading', { level: 1, name: locales.ar.nav.scan }).waitFor();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator(':focus').innerText(), locales.ar.common.skipToContent);
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator(':focus').getAttribute('role'), 'tabpanel');
+
+  if (language === 'en') await page.getByRole('button', { name: locales.ar.app.switchLanguage }).click();
+  const nav = page.getByRole('navigation', { name: t.common.navigation });
+  await nav.getByRole('tab', { selected: true, name: t.nav.scan }).focus();
+  await page.keyboard.press(language === 'ar' ? 'ArrowLeft' : 'ArrowRight');
+  await page.keyboard.press('Enter');
+  await page.getByRole('heading', { level: 1, name: t.nav.threats }).waitFor();
+  await page.keyboard.press('Tab');
+  const panel = page.getByRole('tabpanel', { name: t.nav.threats });
+  assert.ok(await panel.evaluate(el => el === document.activeElement), 'Tab should enter the selected page');
 }
 
 async function auditMode(browser, base, language, mode) {
@@ -100,6 +128,8 @@ async function auditMode(browser, base, language, mode) {
       await auditRoute(page, route, language, mode, base);
       assert.deepEqual(errors, [], `${language} ${mode} /${route}: ${errors.join(', ')}`);
     }
+    await checkNavigation(page, language, base);
+    assert.deepEqual(errors, []);
   } finally {
     await context.close();
   }

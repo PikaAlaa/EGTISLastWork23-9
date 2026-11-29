@@ -247,7 +247,9 @@
   },
   "common": {
     "retry": "Try again",
-    "navigation": "Main navigation"
+    "navigation": "Main navigation",
+    "skipToContent": "Skip to page content",
+    "viewDetails": "View details"
   },
   "error": {
     "inputRequired": "Enter a link, a message, or both.",
