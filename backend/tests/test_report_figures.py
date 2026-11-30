@@ -322,3 +322,138 @@ def test_report_figures_runs_on_committed_repository_aggregates(tmp_path: Path) 
     skipped_text = "\n".join(manifest["skipped"])
     assert "2026-11-host-v1/validation_report.json" in skipped_text
     assert "2026-11-network-windows-v1/validation_report.json" in skipped_text
+
+
+# Review additions: every table number traces to its source field; missing files are skipped. -------
+
+import re  # noqa: E402
+
+SOURCES = (
+    "2026-10-v4/url_v4_deployment_completion.json",
+    "2026-10-v4/summary.json",
+    "2026-11-malware-v1/validation_report.json",
+    "2026-11-host-v1/technique_manifest.json",
+    "2026-11-host-v1/validation_report.json",
+    "2026-11-network-windows-v1/expected_detections.json",
+    "2026-11-network-windows-v1/validation_report.json",
+)
+_NUMBER = r"-?\d[\d,]*(?:\.\d+)?%?"
+_NUMERIC_CELL = re.compile(rf"^{_NUMBER}(?: / {_NUMBER})*$")
+_BULLET = re.compile(r"^- `(?P<label>[^`]+)` = `(?P<rendered>[^`]+)` — source: `(?P<file>[^`]+)` :: `(?P<field>[^`]+)`$")
+
+
+def _write_all_invented_sources(reports_root: Path) -> None:
+    """All seven sources, with invented counts (the two manifests use the committed counts schema)."""
+    _write_invented_fixtures(reports_root, include_host_net_validation=True)
+    (reports_root / "2026-11-host-v1" / "technique_manifest.json").write_text(json.dumps({"counts": {
+        "paths": 31, "samples": 30, "duplicate_paths": 1, "labelled": 27, "excluded_undetermined": 3,
+        "development": 14, "labelled_development": 13, "report": 16, "labelled_report": 14}}), encoding="utf-8")
+    (reports_root / "2026-11-network-windows-v1" / "expected_detections.json").write_text(json.dumps({"counts": {
+        "samples": 30, "labelled": 27, "development": 14, "report": 16,
+        "rules_with_expected_development_files": 0, "samples_with_network_techniques_not_mapped": 2}}),
+        encoding="utf-8")
+
+
+def _tables(md_text: str) -> list[tuple[str, list[list[str]], list[dict]]]:
+    out = []
+    for section in md_text.split("### Table ")[1:]:
+        title = section.splitlines()[0].strip()
+        body, _, sources = section.partition("**Source file and field of every number in this table:**")
+        rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in body.splitlines()
+                if line.startswith("| ")][1:]  # drop the header row; the separator row is filtered below
+        rows = [r for r in rows if not all(set(c) <= {"-"} for c in r)]
+        bullets = []
+        for line in sources.splitlines():
+            if line.startswith("- `"):
+                match = _BULLET.match(line)
+                assert match, f"{title}: unparseable source line {line!r}"
+                bullets.append(match.groupdict())
+        out.append((title, rows, bullets))
+    return out
+
+
+def _field(data, path: str):
+    for part in path.split("."):
+        data = data[part]
+    return data
+
+
+def _matches(rendered: str, value: float) -> bool:
+    """The rendered text is the source value, formatted (thousands separators, percent, rounding)."""
+    text = rendered.replace(",", "")
+    scale = 100.0 if text.endswith("%") else 1.0
+    text = text.rstrip("%")
+    decimals = len(text.split(".", 1)[1]) if "." in text else 0
+    return abs(float(text) - float(value) * scale) <= 0.5 * 10 ** -decimals + 1e-12
+
+
+def test_every_table_number_equals_its_source_field(tmp_path: Path) -> None:
+    reports_root, out_dir = tmp_path / "reports", tmp_path / "out"
+    _write_all_invented_sources(reports_root)
+    report_figures.build_report_figures(reports_root=reports_root, output_dir=out_dir)
+    tables = _tables((out_dir / "report_tables.md").read_text(encoding="utf-8"))
+    assert len(tables) == 12
+    for title, rows, bullets in tables:
+        assert bullets, title
+        for bullet in bullets:
+            assert bullet["file"].startswith("evaluation/reports/"), title
+            source = json.loads((reports_root / bullet["file"].removeprefix("evaluation/reports/")).read_text(
+                encoding="utf-8"))
+            value = _field(source, bullet["field"])
+            assert _matches(bullet["rendered"], value), f"{title}: {bullet} != {value!r}"
+        # Every number in the table body is one of its sourced values, each used exactly once, in order.
+        cells = [n for row in rows for cell in row if _NUMERIC_CELL.match(cell) for n in cell.split(" / ")]
+        assert cells == [b["rendered"] for b in bullets], title
+
+
+def test_every_table_number_equals_its_source_field_on_committed_aggregates(tmp_path: Path) -> None:
+    out_dir = tmp_path / "out"
+    report_figures.build_report_figures(output_dir=out_dir)
+    tables = _tables((out_dir / "report_tables.md").read_text(encoding="utf-8"))
+    assert tables
+    for title, rows, bullets in tables:
+        for bullet in bullets:
+            source = json.loads((ROOT / bullet["file"]).read_text(encoding="utf-8"))
+            assert _matches(bullet["rendered"], _field(source, bullet["field"])), f"{title}: {bullet}"
+        cells = [n for row in rows for cell in row if _NUMERIC_CELL.match(cell) for n in cell.split(" / ")]
+        assert cells == [b["rendered"] for b in bullets], title
+
+
+@pytest.mark.parametrize("missing", SOURCES)
+def test_each_missing_source_is_skipped_and_the_rest_still_render(tmp_path: Path, missing: str) -> None:
+    reports_root, out_dir = tmp_path / "reports", tmp_path / "out"
+    _write_all_invented_sources(reports_root)
+    full = report_figures.build_report_figures(reports_root=reports_root, output_dir=tmp_path / "full")
+    full_tables = len(_tables((tmp_path / "full" / "report_tables.md").read_text(encoding="utf-8")))
+    (reports_root / missing).unlink()
+    manifest = report_figures.build_report_figures(reports_root=reports_root, output_dir=out_dir)
+    md_text = (out_dir / "report_tables.md").read_text(encoding="utf-8")
+    assert [m for m in manifest["skipped"] if f"evaluation/reports/{missing}" in m], manifest["skipped"]
+    assert len(manifest["skipped"]) == len(full["skipped"]) + 1
+    assert f"source: `evaluation/reports/{missing}`" not in md_text
+    assert 0 < len(_tables(md_text)) < full_tables
+    assert all((out_dir / Path(c["svg"]).name).is_file() for c in manifest["charts"])
+
+
+def test_all_sources_missing_gives_an_empty_report_not_an_error(tmp_path: Path) -> None:
+    manifest = report_figures.build_report_figures(reports_root=tmp_path / "empty", output_dir=tmp_path / "out")
+    assert manifest["charts"] == [] and len(manifest["skipped"]) == len(SOURCES)
+    assert "### Table" not in (tmp_path / "out" / "report_tables.md").read_text(encoding="utf-8")
+
+
+def test_a_present_file_missing_a_field_fails_loudly(tmp_path: Path) -> None:
+    reports_root = tmp_path / "reports"
+    _write_all_invented_sources(reports_root)
+    path = reports_root / "2026-11-host-v1" / "technique_manifest.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    del data["counts"]["labelled"]
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(KeyError, match="counts.labelled"):
+        report_figures.build_report_figures(reports_root=reports_root, output_dir=tmp_path / "out")
+
+
+def test_manifest_does_not_record_an_absolute_local_path(tmp_path: Path) -> None:
+    manifest = report_figures.build_report_figures(reports_root=tmp_path / "empty", output_dir=tmp_path / "out")
+    written = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
+    for recorded in (manifest["output_dir"], written["output_dir"]):
+        assert not Path(recorded).is_absolute() and str(tmp_path) not in recorded
