@@ -1,6 +1,7 @@
 """Regenerate docs/review/arabic-review-pack.md: every text the Arabic reviewer must check, with an empty verdict.
 
     python scripts/arabic_review_pack.py [--since REV] [--out PATH] [--check]
+    python scripts/arabic_review_pack.py --write-snapshot [--since REV]
 
 Two tables:
 1. every recommended-actions-v1 text (entries, kind defaults and the fallback) with code, audience,
@@ -8,6 +9,10 @@ Two tables:
 2. every console i18n key added since the console redesign (keys in etis-frontend/src/i18n/locales/en.json
    now that were not there at REV; default 034137c, the main commit just before PR #40
    feat/console-redesign was merged), with English and Arabic.
+
+The keys at REV come by default from the committed snapshot docs/review/console-keys-before-redesign.json,
+so no git history is needed (CI uses a shallow clone). `--since REV` reads them from git instead, and
+`--write-snapshot` regenerates the snapshot from git (needs the full history).
 
 Read-only except for the output file. `--check` exits 1 when the committed pack is out of date.
 Text is copied verbatim; only `|` and line breaks are escaped for Markdown tables.
@@ -25,6 +30,7 @@ CATALOGUE = ROOT / 'backend' / 'app' / 'resources' / 'recommended-actions-v1.jso
 LOCALES = ROOT / 'etis-frontend' / 'src' / 'i18n' / 'locales'
 OUT = ROOT / 'docs' / 'review' / 'arabic-review-pack.md'
 REDESIGN_BASE = '034137c'   # main just before Merge pull request #40 (feat/console-redesign)
+SNAPSHOT = ROOT / 'docs' / 'review' / 'console-keys-before-redesign.json'
 
 
 def flatten(tree: dict, prefix: str = '') -> dict[str, str]:
@@ -50,6 +56,24 @@ def locale_at(rev: str, lang: str) -> dict[str, str]:
     return flatten(json.loads(raw.decode('utf-8')))
 
 
+def snapshot_from_git(rev: str) -> dict:
+    """The sorted console i18n key lists of en.json and ar.json at REV (needs that commit locally)."""
+    full = subprocess.run(['git', 'rev-parse', '--verify', f'{rev}^{{commit}}'], cwd=ROOT, check=True,
+                          capture_output=True, text=True).stdout.strip()
+    return {'revision': full, 'short': rev,
+            'description': 'main just before Merge pull request #40 (feat/console-redesign)',
+            'generated_by': 'python scripts/arabic_review_pack.py --write-snapshot',
+            'keys': {lang: sorted(locale_at(rev, lang)) for lang in ('ar', 'en')}}
+
+
+def keys_before(since: str | None) -> tuple[str, set[str]]:
+    """(label, en keys) at the base: from the committed snapshot by default, from git when `since` is given."""
+    if since is None:
+        snapshot = json.loads(SNAPSHOT.read_text(encoding='utf-8'))
+        return snapshot['short'], set(snapshot['keys']['en'])
+    return since, set(locale_at(since, 'en'))
+
+
 def action_rows(catalogue: dict) -> list[tuple]:
     rows = []
     for code, entry in sorted(catalogue['entries'].items()):
@@ -61,11 +85,11 @@ def action_rows(catalogue: dict) -> list[tuple]:
     return rows
 
 
-def render(since: str) -> str:
+def render(since: str | None = None) -> str:
     catalogue = json.loads(CATALOGUE.read_text(encoding='utf-8'))
     en = flatten(json.loads((LOCALES / 'en.json').read_text(encoding='utf-8')))
     ar = flatten(json.loads((LOCALES / 'ar.json').read_text(encoding='utf-8')))
-    before = set(locale_at(since, 'en'))
+    since, before = keys_before(since)
     added = [key for key in en if key not in before]
     actions = action_rows(catalogue)
     statuses = {}
@@ -107,10 +131,18 @@ def render(since: str) -> str:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--since', default=REDESIGN_BASE, help='git revision before the console redesign')
+    parser.add_argument('--since', default=None,
+                        help='read the base keys from this git revision instead of the committed snapshot')
     parser.add_argument('--out', type=Path, default=OUT)
     parser.add_argument('--check', action='store_true', help='fail if the pack is out of date')
+    parser.add_argument('--write-snapshot', action='store_true',
+                        help=f'regenerate {SNAPSHOT.relative_to(ROOT).as_posix()} from git (default {REDESIGN_BASE})')
     args = parser.parse_args(argv)
+    if args.write_snapshot:
+        snapshot = snapshot_from_git(args.since or REDESIGN_BASE)
+        SNAPSHOT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+        print(f'wrote {SNAPSHOT.relative_to(ROOT).as_posix()}')
+        return 0
     text = render(args.since)
     if args.check:
         current = args.out.read_text(encoding='utf-8') if args.out.is_file() else ''
