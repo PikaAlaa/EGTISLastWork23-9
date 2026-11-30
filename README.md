@@ -1,5 +1,16 @@
 # ETIS — reviewed October implementation
 
+**30 November core v2 and LAN agent server:** ETIS can share incidents as an offline
+STIX 2.1 bundle (TLP:AMBER, redistributable values only: `data/scripts/export_stix.py`),
+attaches a recommended action in Arabic and English to every finding (all 73 texts are still
+drafts, hidden unless `ETIS_SHOW_DRAFT_ACTIONS=1`), scores each device with the fixed
+`device-risk-v1` count (new Devices tab), shows every indicator de-fanged, and stores devices
+only as server-wrapped `srv:` references. The backend also accepts Findings from paired
+Windows agents (`/agent/v1/*`). `/analyze`, verdicts, thresholds and frozen models are unchanged.
+See the [design](docs/design/core-v2.md), [API additions](docs/api-v2.md#core-v2-additions-november-2026),
+the updated [engine author guide](docs/engine-authors.md) and the
+[implementation status](LOCAL-IMPLEMENTATION.md#30-november-2026-core-v2-and-lan-agent-server).
+
 **18 November core v1 platform:** ETIS now records hash-only Findings for warning
 scans, keeps a local indicator store fed from the existing blacklist, groups findings
 into incidents, and maps them to MITRE ATT&CK v20.0 (SMS phishing is Mobile `T1660`).
