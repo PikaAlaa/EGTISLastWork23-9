@@ -87,7 +87,7 @@ def verify_manifest(path: Path = SHIPPED, root: Path = ROOT) -> Shipped:
             "freeze": {"path": "evaluation/reports/<...>/FREEZE.json"},
             "rules": [{"id": "N1", "constants": {...}, "validation": "samples"|"unvalidated_on_samples"}],
             "lists": [{"name": "feodo_tracker", "lock_sha256": "<hex>", "licence": "..."}]}
-    FREEZE.json must record the same `selection_rule_sha256`.
+    FREEZE.json must record the same SHA-256 under `files["selection_rule.md"].sha256`.
     """
     path = Path(path)
     if not path.is_file():
@@ -122,7 +122,7 @@ def verify_manifest(path: Path = SHIPPED, root: Path = ROOT) -> Shipped:
         raise NetworkWindowsEngineError('selection_rule_mismatch')
     try:
         freeze = json.loads(freeze_path.read_text(encoding='utf-8'))
-        frozen = str(freeze['selection_rule_sha256']).lower()
+        frozen = str(freeze['files']['selection_rule.md']['sha256']).lower()
     except (OSError, ValueError, KeyError, TypeError):
         raise NetworkWindowsEngineError('freeze_missing') from None
     if frozen != rule_sha:
