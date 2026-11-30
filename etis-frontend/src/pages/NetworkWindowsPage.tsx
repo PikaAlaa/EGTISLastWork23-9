@@ -36,6 +36,7 @@ import { ScanSurface } from '../components/ScanSurface';
 import { detailStatus } from '../components/detailStatus';
 import { InertValue } from '../components/InertValue';
 import { SeverityChip, Timestamp } from '../components/SocChips';
+import { ConsoleTableRow } from '../components/ConsoleTableRow';
 
 const MONO_FONT = "'IBM Plex Mono', monospace";
 const PAGE_SIZE = 20;
@@ -134,7 +135,7 @@ export function NetworkWindowsPage() {
             </TableHead>
             <TableBody>
               {imports.map((item) => (
-                <TableRow key={item.id} hover selected={selected === item.id} onClick={() => setSelected(item.id)}
+                <TableRow component={ConsoleTableRow} key={item.id} hover selected={selected === item.id} onClick={() => setSelected(item.id)}
                   sx={{ cursor: 'pointer' }}>
                   <TableCell sx={{ fontFamily: MONO_FONT, fontSize: '0.8rem' }}>{item.id}</TableCell>
                   <TableCell><Timestamp value={item.started_at} /></TableCell>

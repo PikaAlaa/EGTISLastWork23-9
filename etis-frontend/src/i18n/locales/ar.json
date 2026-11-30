@@ -256,6 +256,7 @@
   "common": {
     "retry": "حاول مرة أخرى",
     "navigation": "التنقل الرئيسي",
+    "loadingPage": "جارٍ تحميل الصفحة",
     "skipToContent": "انتقل إلى محتوى الصفحة",
     "viewDetails": "عرض التفاصيل"
   },

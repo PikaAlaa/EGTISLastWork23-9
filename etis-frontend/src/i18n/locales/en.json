@@ -248,6 +248,7 @@
   "common": {
     "retry": "Try again",
     "navigation": "Main navigation",
+    "loadingPage": "Loading page",
     "skipToContent": "Skip to page content",
     "viewDetails": "View details"
   },

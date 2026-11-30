@@ -1,21 +1,26 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CacheProvider } from '@emotion/react';
-import { ThemeProvider, CssBaseline, Container, useMediaQuery } from '@mui/material';
+import { ThemeProvider, CssBaseline, Box, CircularProgress, Container, useMediaQuery } from '@mui/material';
+import type { ComponentType } from 'react';
 import { ConsoleHeader } from './components/ConsoleHeader';
+import { PageLoadBoundary } from './components/PageLoadBoundary';
 import { pageFromPath, type PageKey } from './navigation';
 import { createConsoleTheme } from './theme/consoleTheme';
 import type { ColorMode } from './theme/tokens';
 import { createRtlCache, createLtrCache } from './theme/rtlCache';
-import { ScanPage } from './pages/ScanPage';
-import { ThreatFeedPage } from './pages/ThreatFeedPage';
-import { StatsPage } from './pages/StatsPage';
-import { IncidentsPage } from './pages/IncidentsPage';
-import { IndicatorsPage } from './pages/IndicatorsPage';
-import { AttackPage } from './pages/AttackPage';
-import { FileScansPage } from './pages/FileScansPage';
-import { NetworkWindowsPage } from './pages/NetworkWindowsPage';
-import { DevicesPage } from './pages/DevicesPage';
+
+const pages = {
+  scan: lazy(() => import('./pages/ScanPage').then(m => ({ default: m.ScanPage }))),
+  threats: lazy(() => import('./pages/ThreatFeedPage').then(m => ({ default: m.ThreatFeedPage }))),
+  stats: lazy(() => import('./pages/StatsPage').then(m => ({ default: m.StatsPage }))),
+  incidents: lazy(() => import('./pages/IncidentsPage').then(m => ({ default: m.IncidentsPage }))),
+  files: lazy(() => import('./pages/FileScansPage').then(m => ({ default: m.FileScansPage }))),
+  network: lazy(() => import('./pages/NetworkWindowsPage').then(m => ({ default: m.NetworkWindowsPage }))),
+  devices: lazy(() => import('./pages/DevicesPage').then(m => ({ default: m.DevicesPage }))),
+  indicators: lazy(() => import('./pages/IndicatorsPage').then(m => ({ default: m.IndicatorsPage }))),
+  attack: lazy(() => import('./pages/AttackPage').then(m => ({ default: m.AttackPage }))),
+} satisfies Record<PageKey, ComponentType>;
 
 const THEME_KEY = 'etis-console-theme';
 
@@ -29,8 +34,9 @@ function storedMode(): ColorMode | null {
 }
 
 export default function App() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [activePage, setActivePage] = useState(pageFromPath);
+  const Page = pages[activePage];
   const prefersDark = useMediaQuery('(prefers-color-scheme: dark)', { noSsr: true });
   const [override, setOverride] = useState(storedMode);
   const mode = override ?? (prefersDark ? 'dark' : 'light');
@@ -75,15 +81,14 @@ export default function App() {
         <Container key={activePage} maxWidth="lg" component="main" className="etis-page-in"
           sx={{ px: { xs: 4, sm: 6 }, pt: { xs: 5, sm: 8 }, pb: 12 }}>
           <div role="tabpanel" id="console-panel" aria-labelledby={`console-tab-${activePage}`} tabIndex={0}>
-            {activePage === 'scan' && <ScanPage />}
-            {activePage === 'threats' && <ThreatFeedPage />}
-            {activePage === 'stats' && <StatsPage />}
-            {activePage === 'incidents' && <IncidentsPage />}
-            {activePage === 'files' && <FileScansPage />}
-            {activePage === 'network' && <NetworkWindowsPage />}
-            {activePage === 'devices' && <DevicesPage />}
-            {activePage === 'indicators' && <IndicatorsPage />}
-            {activePage === 'attack' && <AttackPage />}
+            <PageLoadBoundary message={t('error.requestFailed')} retryLabel={t('common.retry')}>
+              <Suspense fallback={
+                <Box role="status" sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+                  <CircularProgress size={24} aria-label={t('common.loadingPage')} />
+                </Box>}>
+                <Page />
+              </Suspense>
+            </PageLoadBoundary>
           </div>
         </Container>
       </ThemeProvider>

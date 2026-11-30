@@ -46,6 +46,7 @@ import { InertValue } from '../components/InertValue';
 import { IndicatorValue } from '../components/IndicatorValue';
 import { RecommendedActions } from '../components/RecommendedActions';
 import { SeverityChip, StatusChip, Timestamp } from '../components/SocChips';
+import { ConsoleTableRow } from '../components/ConsoleTableRow';
 
 const PAGE_SIZE = 20;
 const MONO_FONT = "'IBM Plex Mono', monospace";
@@ -218,7 +219,7 @@ export function IncidentsPage() {
               </TableHead>
               <TableBody>
                 {incidents.map((incident) => (
-                  <TableRow key={incident.id} hover selected={selected === incident.id}
+                  <TableRow component={ConsoleTableRow} key={incident.id} hover selected={selected === incident.id}
                     onClick={() => setSelected(incident.id)} sx={{ cursor: 'pointer' }}>
                     <TableCell sx={{ fontFamily: MONO_FONT, fontSize: '0.8rem' }}>{incident.id}</TableCell>
                     <TableCell>
