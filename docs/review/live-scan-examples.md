@@ -6,6 +6,11 @@ RFC 5737 `TEST-NET-1` (`192.0.2.0/24`). No destination URL was fetched or resolv
 network (`calculate_final_risk_score` and `score_url` treat URL strings strictly as inert
 lexical data).
 
+Brand names inside example texts (`البنك الأهلي` in example 4, `فودافون كاش` in example 6) appear
+only inside `INVENTED` messages written to exercise ETIS's brand-claim and wallet signals. They are
+not messages from, or about real events at, those organisations. The phone number `01000000000`
+in example 6 is an `INVENTED` all-zeros placeholder in Egyptian mobile format (see that example).
+
 Every verdict, score, model probability, decisive reason, supporting signal list, and finding
 confidence below was recorded directly from a live local FastAPI/Uvicorn backend listening on
 `http://127.0.0.1` (`POST /analyze`) backed by an isolated temporary SQLite test database
@@ -131,6 +136,7 @@ Reproducibility is enforced by `backend/tests/test_live_scan_examples_doc.py` an
 ### Example 4 — Arabic banking credential & OTP phishing SMS with `example.com` link (`INVENTED`)
 
 - **Intended class:** Phishing
+- **INVENTED values:** the bank name `البنك الأهلي` appears only inside this `INVENTED` message.
 - **Request (`POST http://127.0.0.1/analyze`):**
   ```json
   {
@@ -183,6 +189,10 @@ Reproducibility is enforced by `backend/tests/test_live_scan_examples_doc.py` an
 ### Example 6 — Arabic mobile-wallet prize & PIN/OTP phishing SMS with urgent callback (`INVENTED`)
 
 - **Intended class:** Phishing
+- **INVENTED values:** the brand name `فودافون كاش` and the phone number `01000000000` are
+  `INVENTED` (all zeros, not a subscriber number). The number keeps the Egyptian mobile format
+  because the urgent-callback signal (`has_phone_or_short_link_with_urgent_action`) only recognises
+  that format: with a non-numeric placeholder the same request returns `LOW` instead of `HIGH`.
 - **Request (`POST http://127.0.0.1/analyze`):**
   ```json
   {
