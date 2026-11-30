@@ -20,7 +20,9 @@ seeded with:
 - the packaged v4 lexical URL model (`ml/models/url_host_v3.joblib`, candidate
   `ee0ba9f0077c1fd140aa`, `host_path` representation, `threshold=0.9870690448552604`).
 
-Reproducibility is enforced by `backend/tests/test_live_scan_examples_doc.py`.
+Reproducibility is enforced by `backend/tests/test_live_scan_examples_doc.py` and by
+`backend/tests/test_live_scan_examples_http.py`, which posts every request below to the app's real
+`POST /analyze` route and checks every response field, FindingRecord and summary row stated here.
 
 ---
 
@@ -281,7 +283,7 @@ Reproducibility is enforced by `backend/tests/test_live_scan_examples_doc.py`.
   - `decisive_reason`: `"blacklist_exact"`
   - `supporting_signals`: `["blacklist_exact"]`
   - `checked_links[0].url`: `"https://known-phish.example.com/login"`
-  - `checked_links[0].blacklist.match_type`: `"exact"` (`score`: `95.0`, `source`: `"openphish"`)
+  - `checked_links[0].blacklist.match_type`: `"exact"` (`score`: `95.0`, `matched_entry.source`: `"openphish"`)
   - `checked_links[0].patterns`: `[]` (`pattern_observations`: `[["suspicious_path_keyword", 8, null]]`)
   - `checked_links[0].url_model_probability`: `0.15051973905345822` (`url_model_above_threshold`: `false`)
   - `text_finding`: `null`
