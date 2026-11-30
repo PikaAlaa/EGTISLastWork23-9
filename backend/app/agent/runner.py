@@ -44,6 +44,8 @@ HEALTH_NOT_VISIBLE = 'source_not_visible'
 HEALTH_ABSENT = 'source_absent'
 HEALTH_ENGINE_ERROR = 'engine_error'
 HEALTH_DROPPED = 'findings_dropped_privacy_check'
+HEALTH_INDICATOR_STORE = 'indicator_store_unavailable'
+N3_RULE = 'N3'
 
 SOURCE_READ = 'read'
 SOURCE_UNREADABLE = 'unreadable_or_absent'
@@ -213,7 +215,8 @@ def network_collector(*, engine, pseudonymizer, dns_evtx=(), firewall_logs=(), s
                       device_name: str | None = None, local_nets: tuple = (), local_tz=None) -> Collector:
     """Read user-readable network logs with the `network.windows` engine. No database is used.
 
-    The agent has no indicator store, so rule N3 (phishing-domain lookup) has no domain hashes here.
+    The agent has no indicator store, so rule N3 (phishing-domain lookup) has no domain hashes here: it is
+    reported as `not_visible` with the health code `indicator_store_unavailable`.
     A log the user cannot read is counted as `unreadable_or_absent` and the others are still used.
     """
     from app.engines.network_windows import engine as nw_engine
@@ -247,7 +250,10 @@ def network_collector(*, engine, pseudonymizer, dns_evtx=(), firewall_logs=(), s
             result.process_hashes.clear()
         detections = {k: v for k, v in outcome.coverage.get('detections', {}).items()
                       if v in ('visible', 'partial', 'not_visible', 'no_baseline', 'inactive')}
+        # The agent has no indicator store, so N3 (phishing-domain lookup) cannot see anything here. Say so
+        # instead of reporting whatever the empty lookup produced (design §10 step 6).
+        detections[N3_RULE] = 'not_visible'
         return CollectorResult(findings=list(outcome.findings), version=engine.version, sources=sources,
-                               detections=detections)
+                               detections=detections, health=[HEALTH_INDICATOR_STORE])
 
     return collect
