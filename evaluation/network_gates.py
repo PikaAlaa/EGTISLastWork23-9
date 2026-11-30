@@ -13,6 +13,8 @@ Inputs are aggregates only (no domain, IP, port, process, name, timestamp or log
   base severity medium or higher, §6.2 without combination escalation). Blocklist entries
   (N1 and lists) also give `security_product_confirmed`: how many `suspected_malicious`
   findings the owner's installed security product also flagged in a local check (§4.5).
+  Required by amendment 2 (§4.12): `coverage.detections` and `coverage.not_run`; a rule that
+  could not run on the benign corpus is reported `not_visible` and never shipped.
 - `--development`: development-half measurement: per rule, the development samples (content
   SHA-256) it alerted on when each was imported on its own (§4.11.2).
 - `--unit-tests`: per rule `pass` or `fail` of its invented positive and negative tests.
@@ -104,6 +106,13 @@ def verify_frozen(root: Path = ROOT) -> dict:
     host_manifest = root / HOST_MANIFEST
     if not host_manifest.is_file() or _sha256_lf(host_manifest) != host_manifest_sha:
         raise GateError('host_technique_manifest_mismatch')
+    for amendment in amendments:
+        if 'file' in amendment and 'file_sha256' in amendment:
+            path = report / str(amendment['file'])
+            if not path.is_file() or _sha256(path) != str(amendment['file_sha256']).lower():
+                raise GateError('amendment_file_mismatch')
+    if not any(a.get('amendment') == 2 for a in amendments):
+        raise GateError('amendment_2_missing')        # this module implements §4.12 and needs its record
     samples = json.loads(host_manifest.read_text(encoding='utf-8'))['samples']
     manifest = json.loads((report / EXPECTED_FILE).read_text(encoding='utf-8'))
     return {'samples': frozenset(s['sha256'] for s in samples),
@@ -232,6 +241,31 @@ def rule_constants() -> dict:
     return {rule: json.loads(json.dumps(detections.RULE_CONSTANTS[rule])) for rule in detections.SHIPPABLE}
 
 
+def visibility(benign: dict) -> dict[str, dict]:
+    """§4.12 (amendment 2): each rule's visibility on the benign corpus, from the committed coverage.
+
+    `coverage.detections[rule]` (`visible`, `partial`, `not_visible`, `no_baseline`) and
+    `coverage.not_run[rule]` (the reason a rule did not run, for example `indicator_store_unavailable`).
+    A rule is `not_visible` when its status is `not_visible` or it is in `not_run`. A rule without a
+    status stops the gates.
+    """
+    coverage = benign.get('coverage')
+    detections = coverage.get('detections') if isinstance(coverage, dict) else None
+    not_run = coverage.get('not_run') if isinstance(coverage, dict) else None
+    if not isinstance(detections, dict) or not isinstance(not_run, dict):
+        raise GateError('coverage_missing')
+    out = {}
+    for rule in RULES:
+        status = detections.get(rule)
+        if status not in ('visible', 'partial', 'not_visible', 'no_baseline'):
+            raise GateError(f'coverage_missing:{rule}')
+        if status == 'not_visible' or rule in not_run:
+            out[rule] = {'status': 'not_visible', 'reason': str(not_run.get(rule, 'not_visible'))}
+        else:
+            out[rule] = {'status': status}
+    return out
+
+
 def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen: dict, constants: dict) -> dict:
     from_url = frozen['url_model']
     if set(constants) != set(RULES):
@@ -260,6 +294,7 @@ def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen:
         s for entry in frozen['expected']['rules'].values() for s in entry.get('expected_report') or []}
     cpu_result = gate4(cpu)
     limit1 = gate1_limit(device_days)
+    visible = visibility(benign)
 
     results = []
     for rule in RULES:
@@ -271,14 +306,14 @@ def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen:
         if not set(alerted) <= frozen['samples']:
             raise GateError(f'unknown_sample:{rule}')
         counts = item_counts(rule, rules_in.get(rule), rule in BLOCKLIST_ITEMS)
-        results.append({'id': rule, 'type': 'rule', **counts,
+        results.append({'id': rule, 'type': 'rule', **counts, 'benign_visibility': visible[rule],
                         'gate3_count': counts['false_alarms_medium_or_higher'],
                         'gate1': {'passed': counts['false_alarms'] <= limit1, 'limit': limit1},
                         'gate2': gate2(rule, frozen['expected'], alerted, unit_tests.get(rule))})
     list_results = []
     for name in frozen['lists']:
         counts = item_counts(name, lists_in.get(name), True)
-        list_results.append({'id': name, 'type': 'list', **counts,
+        list_results.append({'id': name, 'type': 'list', **counts, 'benign_visibility': visible['N1'],
                              'gate1': {'passed': counts['false_alarms'] <= limit1, 'limit': limit1}})
     n1 = rules_in.get('N1')
     for item in list_results:
@@ -286,14 +321,22 @@ def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen:
         if entry and (n1 is None or entry['findings'] > n1['findings']):
             raise GateError(f'list_alerts_exceed_n1:{item["id"]}')
 
+    # §4.12 (amendment 2): an item that could not run on the benign corpus is reported and never shipped.
+    def hidden(item):
+        return item['benign_visibility']['status'] == 'not_visible'
+
     reasons = {}
-    lists_ok = [i for i in list_results if i['gate1']['passed']]
+    lists_ok = [i for i in list_results if i['gate1']['passed'] and not hidden(i)]
     for i in list_results:
-        if not i['gate1']['passed']:
+        if hidden(i):
+            reasons[i['id']] = 'not_visible_on_benign_corpus'
+        elif not i['gate1']['passed']:
             reasons[i['id']] = 'gate1_false_alarms'
     passing = []
     for r in results:
-        if not r['gate1']['passed']:
+        if hidden(r):
+            reasons[r['id']] = 'not_visible_on_benign_corpus'
+        elif not r['gate1']['passed']:
             reasons[r['id']] = 'gate5_n4_false_alarms' if r['id'] == 'N4' else 'gate1_false_alarms'
         elif not r['gate2']['passed']:
             reasons[r['id']] = 'gate2_evidence'
@@ -337,6 +380,8 @@ def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen:
                   'gate3_total_shipped': sum(r['gate3_count'] for r in kept), 'gate4': cpu_result},
         'excluded': [{'id': k, 'reason': v} for k, v in sorted(reasons.items())],
         'gate3_removed_in_order': [r['id'] for r in removed],
+        'not_visible': [{'id': i['id'], 'reason': i['benign_visibility'].get('reason', 'not_visible')}
+                        for i in sorted(results + list_results, key=lambda i: i['id']) if hidden(i)],
         'per_item': sorted(results + list_results, key=lambda r: r['id']),
         'suspected_malicious_alerts': suspected,
         'contamination_note': ('the benign corpus may be contaminated; the owner was told to check the PC with '

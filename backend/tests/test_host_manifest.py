@@ -121,7 +121,9 @@ def test_amendment_3_cites_the_previous_frozen_rule_hash():
     freeze = json.loads((REPORT / 'FREEZE.json').read_text(encoding='utf-8'))
     previous = 'deece958a570ef97790029bf312164de85636e9d98eedb7951e08af94d0449ab'
     history = freeze['amendments']
-    assert [a['amendment'] for a in history] == [3]
+    assert [a['amendment'] for a in history] == [3, 4]     # amendment 4 (2026-11-30) keeps the rule text
+    assert history[1]['previous_selection_rule_sha256'] == history[1]['selection_rule_sha256'] \
+        == history[0]['selection_rule_sha256']
     assert history[0]['previous_selection_rule_sha256'] == previous
     assert history[0]['selection_rule_sha256'] == freeze['files']['selection_rule.md']['sha256'] != previous
     assert history[0]['measurements_before_amendment'] == 'none'

@@ -113,7 +113,8 @@ def example_indices(count: int, limit: int = MAX_EXAMPLES) -> list[int]:
 # Committed aggregates (§4.4) -----------------------------------------------------------------
 
 def aggregates(records: list[dict], days: list[date], findings: list[Finding], files: int,
-               sigma_pool: dict, levels: dict, coverage: dict | None = None) -> dict:
+               sigma_pool: dict, levels: dict, coverage: dict | None = None,
+               sigma_visible: dict | None = None) -> dict:
     from app.engines.host.coverage import KNOWN_CHANNELS
     number = {day: index for index, day in enumerate(days, start=1)}
     per_channel, per_event, per_day_events = Counter(), Counter(), Counter()
@@ -154,6 +155,8 @@ def aggregates(records: list[dict], days: list[date], findings: list[Finding], f
     }
     if coverage is not None:
         result['coverage'] = coverage['detections']
+    if sigma_visible is not None:
+        result['sigma_visibility'] = dict(sorted(sigma_visible.items()))   # amendment 4 (§4.9)
     return result
 
 
@@ -314,6 +317,32 @@ def _stored_findings(stored: dict) -> list:
     return out
 
 
+def sigma_visibility(channels: dict[str, set[str]], categories: dict[str, str | None],
+                     records: list[dict]) -> dict[str, dict]:
+    """Amendment 4 (§4.9): a Sigma rule is not visible when none of its log-source channels has an event,
+    or, for process_creation rules, when no process creation (Security 4688 or Sysmon 1) is logged."""
+    from app.engines.host.coverage import PROCESS_CREATION
+    present = {record.get('Channel') for record in records}
+    process = any((record.get('Channel'), record.get('EventID')) in PROCESS_CREATION for record in records)
+    out = {}
+    for rule, read in channels.items():
+        if not set(read) & present:
+            out[rule] = {'status': 'not_visible', 'reason': 'channel_missing'}
+        elif categories.get(rule) == 'process_creation' and not process:
+            out[rule] = {'status': 'not_visible', 'reason': 'process_creation_not_logged'}
+        else:
+            out[rule] = {'status': 'visible'}
+    return out
+
+
+def sigma_categories(candidates, rule_files) -> dict[str, str | None]:
+    """'sigma:<id>' -> its log source category, from the unmodified rule file."""
+    from sigma.collection import SigmaCollection
+    texts = {item.path: item.text for item in rule_files}
+    return {'sigma:' + c.rule_id: SigmaCollection.from_yaml(texts[c.path]).rules[0].logsource.category
+            for c in candidates}
+
+
 def sigma_channels(candidates, rule_files) -> dict[str, set[str]]:
     """'sigma:<id>' -> channels its log source reads, from the unmodified rule file."""
     from sigma.collection import SigmaCollection
@@ -349,7 +378,9 @@ def measure(logs: Path) -> dict:
         'sigma:' + c.rule_id: f'{c.title} (Sigma, {c.author}, {c.path})' for c in selection.candidates}
     channels = sigma_channels(selection.candidates, rule_files)
     pool = {'release': release, 'candidates': len(selection.candidates), 'excluded': dict(selection.excluded)}
-    agg = aggregates(records, days, findings, files=len(files), sigma_pool=pool, levels=levels, coverage=coverage)
+    visible = sigma_visibility(channels, sigma_categories(selection.candidates, rule_files), records)
+    agg = aggregates(records, days, findings, files=len(files), sigma_pool=pool, levels=levels, coverage=coverage,
+                     sigma_visible=visible)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'aggregates.pending.json').write_text(json.dumps(agg, indent=1) + '\n', encoding='utf-8')
     (OUT / 'findings.local.json').write_text(json.dumps(_serialise(findings), indent=1) + '\n', encoding='utf-8')

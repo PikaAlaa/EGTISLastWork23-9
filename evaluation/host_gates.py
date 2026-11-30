@@ -10,7 +10,9 @@ Inputs are aggregates only (no event, name, path, timestamp or log hash):
   `host_benign_measure.py --apply-labels`, §4.4, §4.8): `host_days` and, per rule that
   alerted, `level`, `findings`, `on_host_days`, `outside_host_days` and `labels` (counts per
   review label). Optional per rule: `labels_on_host_days` (counts per label among findings
-  whose first event lies on a host-day).
+  whose first event lies on a host-day). Required by amendment 4 (§4.9): `coverage` (native
+  rule -> status) and `sigma_visibility` (Sigma rule -> status); a rule `not_visible` on the
+  benign corpus is reported and never shipped.
 - `--development`: development-half measurement (§4.3, §4.7.3-4.7.4): every candidate of the
   fixed pool (§4.2) with, per rule, the development samples (content SHA-256) it alerted on
   when each was imported on its own; Sigma rules also give `level`, `path`, `author`,
@@ -96,6 +98,13 @@ def verify_frozen(root: Path = ROOT) -> dict:
         path = report / name
         if not path.is_file() or _sha256(path) != expected:
             raise GateError(code)
+    for amendment in amendments:                       # amendment texts kept beside the rule (amendment 4 on)
+        if 'file' in amendment:
+            path = report / str(amendment['file'])
+            if not path.is_file() or _sha256(path) != str(amendment.get('file_sha256', '')).lower():
+                raise GateError('amendment_file_mismatch')
+    if not any(a.get('amendment') == 4 for a in amendments):
+        raise GateError('amendment_4_missing')        # this module implements §4.9 and needs its record
     manifest = json.loads((report / MANIFEST_FILE).read_text(encoding='utf-8'))
     return {'selection_rule_sha256': expected_rule, 'technique_manifest_sha256': expected_manifest,
             'manifest': manifest}
@@ -269,6 +278,24 @@ def reduce_shipped_set(items: list[dict], host_days: int) -> tuple[list[dict], l
     return kept, removed
 
 
+def visibility(benign: dict, pool: dict) -> dict[str, dict]:
+    """§4.9 (amendment 4): each candidate's visibility on the benign corpus, from the committed coverage.
+
+    Native rules: `coverage[rule].status` from the host coverage report (`not_visible`, `unconfirmed`,
+    `visible`); Sigma rules: `sigma_visibility[rule].status`. Only `not_visible` means the rule could not
+    run; `unconfirmed` (channel present, no event of that id) ran. A candidate without a record stops.
+    """
+    native, sigma = benign.get('coverage'), benign.get('sigma_visibility')
+    out = {}
+    for rule, item in pool.items():
+        source = native if item['kind'] == 'native' else sigma
+        entry = source.get(rule) if isinstance(source, dict) else None
+        if not isinstance(entry, dict) or entry.get('status') not in ('not_visible', 'unconfirmed', 'visible'):
+            raise GateError(f'coverage_missing:{rule}')
+        out[rule] = {k: entry[k] for k in ('status', 'reason') if k in entry}
+    return out
+
+
 def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen: dict,
            native: dict) -> dict:
     manifest = frozen['manifest']
@@ -290,6 +317,7 @@ def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen:
         raise GateError('benign_rule_not_in_pool:' + ','.join(unknown))
     cpu_result = gate4(cpu)
     limit1 = gate1_limit(host_days)
+    visible = visibility(benign, pool)
 
     results, suspected = [], 0
     for rule, item in pool.items():
@@ -302,10 +330,12 @@ def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen:
         fa = false_alarms(labels)
         g2 = gate2(item['gate_techniques'], item['alerted'], dev, unit_tests.get(rule))
         results.append({'id': rule, 'kind': item['kind'], 'level': item['level'], 'false_alarms': fa,
-                        'gate3_count': gate3_count(item['level'], fa),
+                        'gate3_count': gate3_count(item['level'], fa), 'benign_visibility': visible[rule],
                         'gate1': {'passed': fa <= limit1, 'limit': limit1}, 'gate2': g2})
 
-    passing = [r for r in results if r['gate1']['passed'] and r['gate2']['passed']]
+    # §4.9 (amendment 4): a rule that could not run on the benign corpus is never shipped.
+    passing = [r for r in results if r['benign_visibility']['status'] != 'not_visible'
+               and r['gate1']['passed'] and r['gate2']['passed']]
     if cpu_result['passed']:
         kept, removed = reduce_shipped_set(passing, host_days)
     else:
@@ -327,6 +357,8 @@ def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen:
     def reason(r):
         if not cpu_result['passed']:
             return 'gate4_cpu_limit'
+        if r['benign_visibility']['status'] == 'not_visible':
+            return 'not_visible_on_benign_corpus'
         if not r['gate1']['passed']:
             return 'gate1_false_alarms'
         if not r['gate2']['passed']:
@@ -353,6 +385,9 @@ def select(benign: dict, development: dict, unit_tests: dict, cpu: dict, frozen:
         'excluded': sorted(({'id': r['id'], 'reason': reason(r)} for r in results if r['id'] not in kept_ids),
                            key=lambda e: e['id']),
         'gate3_removed_in_order': [r['id'] for r in removed],
+        'not_visible': [{'id': r['id'], 'reason': r['benign_visibility'].get('reason', 'not_visible')}
+                        for r in sorted(results, key=lambda r: r['id'])
+                        if r['benign_visibility']['status'] == 'not_visible'],
         'per_rule': sorted(results, key=lambda r: r['id']),
         'suspected_malicious_alerts': suspected,
         'contamination_note': ('the benign corpus may itself be contaminated; the owner was told to check the PC'

@@ -41,6 +41,18 @@
    "previous_selection_rule_sha256": "deece958a570ef97790029bf312164de85636e9d98eedb7951e08af94d0449ab",
    "selection_rule_sha256": "56fefddfaf53d653d644e517f0f815ee67099441b57c11a868dfd1adabc9d6a4",
    "measurements_before_amendment": "none"
+  },
+  {
+   "amendment": 4,
+   "date": "2026-11-30",
+   "section": "4.9",
+   "file": "amendment-4.md",
+   "file_sha256": "47bfa49dfaf482ba0f804561db9ab78f8a07529f8d751d205ea906aac2900c9d",
+   "summary": "a rule that could not run on the benign corpus (no visible source, from the committed coverage) is reported not visible and never shipped, instead of passing gate 1 with 0 alerts; selection_rule.md text unchanged",
+   "approved_by": "owner",
+   "previous_selection_rule_sha256": "56fefddfaf53d653d644e517f0f815ee67099441b57c11a868dfd1adabc9d6a4",
+   "selection_rule_sha256": "56fefddfaf53d653d644e517f0f815ee67099441b57c11a868dfd1adabc9d6a4",
+   "measurements_before_amendment": "none"
   }
  ]
 }

@@ -119,6 +119,18 @@
     }
    },
    "measurements_before_amendment": "none"
+  },
+  {
+   "amendment": 2,
+   "date": "2026-11-30",
+   "section": "4.12",
+   "file": "amendment-2.md",
+   "file_sha256": "1b6778a7a8b7c71ae97921d259f05dedca08dc026f052da0486b944aaec414cb",
+   "summary": "a rule that could not run on the benign corpus (coverage not_visible or in not_run) is reported not visible and never shipped, instead of passing gate 1 with 0 alerts; a list follows N1; no rule text or frozen input changes",
+   "approved_by": "owner",
+   "previous_selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "measurements_before_amendment": "none"
   }
  ]
 }

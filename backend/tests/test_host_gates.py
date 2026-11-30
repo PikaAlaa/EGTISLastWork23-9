@@ -56,8 +56,11 @@ def unit_tests(**extra):
     return {rule: 'pass' for rule in [*tool.NATIVE_IDS, SIGMA, SIGMA_B]} | extra
 
 
-def benign(host_days=14, **rules):
-    return {'corpus': tool.CORPUS, 'host_days': host_days, 'rules': rules}
+def benign(host_days=14, coverage=None, sigma_visibility=None, **rules):
+    """Invented owner-PC aggregates; every rule visible unless overridden (amendment 4, §4.9)."""
+    return {'corpus': tool.CORPUS, 'host_days': host_days, 'rules': rules,
+            'coverage': {r: {'status': 'visible'} for r in tool.NATIVE_IDS} | (coverage or {}),
+            'sigma_visibility': {s: {'status': 'visible'} for s in (SIGMA, SIGMA_B)} | (sigma_visibility or {})}
 
 
 def alerts(level, n, label='unexplained', outside=0):
@@ -420,3 +423,66 @@ def test_manifest_lists_native_constants_and_sigma_attribution():
 def test_unit_test_status_values_are_checked():
     with pytest.raises(tool.GateError, match='unit_tests_invalid'):
         run(tests=unit_tests(H1='skipped'))
+
+
+# Amendment 4 (§4.9): rules that could not run on the benign corpus ---------------------------
+
+def test_a_not_visible_native_rule_is_reported_and_never_shipped():
+    hidden = {'H11': {'status': 'not_visible', 'reason': 'process_creation_not_logged'}}
+    result = run(benign(coverage=hidden))     # 0 benign alerts and passing unit tests
+    assert 'H11' not in shipped_ids(result)
+    assert excluded(result)['H11'] == 'not_visible_on_benign_corpus'
+    assert result['not_visible'] == [{'id': 'H11', 'reason': 'process_creation_not_logged'}]
+
+
+def test_an_unconfirmed_rule_ran_and_can_ship():
+    result = run(benign(coverage={'H9': {'status': 'unconfirmed', 'reason': 'no_events_seen'}}))
+    assert 'H9' in shipped_ids(result) and result['not_visible'] == []
+
+
+def test_a_not_visible_sigma_rule_is_never_shipped():
+    dev = development(**{SIGMA: sigma_entry()})
+    result = run(benign(sigma_visibility={SIGMA: {'status': 'not_visible', 'reason': 'channel_missing'}}), dev=dev)
+    assert SIGMA not in shipped_ids(result) and excluded(result)[SIGMA] == 'not_visible_on_benign_corpus'
+
+
+def test_a_not_visible_rule_with_a_sample_match_is_still_not_shipped():
+    result = run(benign(coverage={'H1': {'status': 'not_visible', 'reason': 'channel_missing'}}))
+    assert excluded(result)['H1'] == 'not_visible_on_benign_corpus'
+
+
+@pytest.mark.parametrize('agg_change, code', [
+    (lambda a: a['coverage'].pop('H4'), 'coverage_missing:H4'),
+    (lambda a: a['coverage'].__setitem__('H4', {'status': 'maybe'}), 'coverage_missing:H4'),
+    (lambda a: a.pop('coverage'), 'coverage_missing:H1'),
+    (lambda a: a['sigma_visibility'].pop(SIGMA), f'coverage_missing:{SIGMA}'),
+])
+def test_missing_visibility_stops_the_gates(agg_change, code):
+    agg = benign()
+    agg_change(agg)
+    with pytest.raises(tool.GateError, match=code):
+        run(agg, dev=development(**{SIGMA: sigma_entry()}))
+
+
+def test_the_amendment_text_and_record_are_checked(frozen_copy):
+    root, report = frozen_copy
+    shutil.copyfile(ROOT / tool.REPORT / 'amendment-4.md', report / 'amendment-4.md')
+    assert tool.verify_frozen(root)
+    (report / 'amendment-4.md').write_text('edited', encoding='utf-8')
+    with pytest.raises(tool.GateError, match='amendment_file_mismatch'):
+        tool.verify_frozen(root)
+    freeze = json.loads((report / 'FREEZE.json').read_text(encoding='utf-8'))
+    freeze['amendments'] = freeze['amendments'][:-1]
+    (report / 'FREEZE.json').write_text(json.dumps(freeze), encoding='utf-8')
+    with pytest.raises(tool.GateError, match='amendment_4_missing'):
+        tool.verify_frozen(root)
+
+
+def test_amendment_4_is_recorded_before_any_measurement():
+    freeze = json.loads((ROOT / tool.REPORT / 'FREEZE.json').read_text(encoding='utf-8'))
+    entry = next(a for a in freeze['amendments'] if a['amendment'] == 4)
+    assert entry['measurements_before_amendment'] == 'none' and entry['date'] == '2026-11-30'
+    rule_sha = freeze['files']['selection_rule.md']['sha256']
+    assert entry['previous_selection_rule_sha256'] == entry['selection_rule_sha256'] == rule_sha
+    text = (ROOT / tool.REPORT / entry['file']).read_text(encoding='utf-8')
+    assert 'Before any measurement' in text and rule_sha in text
