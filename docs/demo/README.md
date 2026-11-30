@@ -92,4 +92,16 @@ node scripts\demo_smoke.mjs        # every page, AR/EN, light/dark, 1366 and 390
 node scripts\record_demo.mjs       # English and Arabic walkthrough videos in demo-output\ (ignored)
 ```
 
-Both drive the installed Microsoft Edge through the DevTools protocol and need no extra packages.
+Both drive the installed Microsoft Edge through the DevTools protocol and need no extra packages
+(Playwright is not installed on the demo machine and there is no network). They block every request to
+a host other than 127.0.0.1; the console's Google Fonts import is therefore blocked and counted, and the
+page falls back to local fonts.
+
+- The smoke test writes screenshots and `smoke-report.json` to `demo-output/smoke/` and exits 0 only with
+  no problems. If the demo backend had to use another port (`-BackendPort`), add `--backend-not-8000`: the
+  extension status endpoint then answers 403 by design (it accepts only Host `127.0.0.1:8000`), and that
+  one response is tolerated and counted.
+- The recorder writes `demo-output/etis-demo-en.avi` and `etis-demo-ar.avi` (Motion-JPEG, 1366×768,
+  8 fps; play with VLC or Windows Media Player) and matching `.srt` caption files. The caption bar and the
+  "DEMO DATA — INVENTED" badge are drawn by the recorder only. Both tools add live scans to the demo
+  database, so run `Start-ETIS-Demo.ps1 -Reset` again before presenting.
