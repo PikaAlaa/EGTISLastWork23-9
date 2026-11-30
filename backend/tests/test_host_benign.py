@@ -277,3 +277,29 @@ def test_end_to_end_on_invented_evtx_prints_counts_only(tmp_path, monkeypatch, c
     assert tool.main(['--apply-labels']) == 0
     labelled = json.loads((tmp_path / 'out/aggregates.labelled.json').read_text(encoding='utf-8'))
     assert labelled['rules']['H6']['labels'] == {'benign_explained': 2, 'unexplained': 1}
+
+
+# Amendment 4 (§4.9): Sigma visibility on the benign corpus ------------------------------------
+
+@pytest.mark.parametrize('present, category, status, reason', [
+    (['System'], None, 'not_visible', 'channel_missing'),
+    (['Security'], 'process_creation', 'not_visible', 'process_creation_not_logged'),
+    (['Security', ('Security', 4688)], 'process_creation', 'visible', None),
+    (['Microsoft-Windows-PowerShell/Operational'], 'ps_script', 'visible', None),
+])
+def test_sigma_visibility_follows_channels_and_process_creation(present, category, status, reason):
+    records = [{'Channel': p[0], 'EventID': p[1]} if isinstance(p, tuple) else {'Channel': p, 'EventID': 1}
+               for p in present]
+    channels = {'sigma:invented': {'Security', 'Microsoft-Windows-Sysmon/Operational'}
+                if category == 'process_creation' else
+                {'Microsoft-Windows-PowerShell/Operational'} if category == 'ps_script' else {'Security'}}
+    out = tool.sigma_visibility(channels, {'sigma:invented': category}, records)
+    assert out['sigma:invented']['status'] == status
+    assert out['sigma:invented'].get('reason') == reason
+
+
+def test_aggregates_carry_sigma_visibility_without_names():
+    visible = {'sigma:b': {'status': 'visible'}, 'sigma:a': {'status': 'not_visible', 'reason': 'channel_missing'}}
+    agg = tool.aggregates([], [], [], files=1, sigma_pool={}, levels={}, sigma_visible=visible)
+    assert list(agg['sigma_visibility']) == ['sigma:a', 'sigma:b']
+    assert agg['sigma_visibility']['sigma:a'] == {'status': 'not_visible', 'reason': 'channel_missing'}
