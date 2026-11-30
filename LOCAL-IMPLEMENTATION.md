@@ -1,5 +1,39 @@
 # Local implementation handover — 8 October 2026
 
+## 30 November 2026 core v2 and LAN agent server
+
+Steps 1–10 of [the core v2 design](docs/design/core-v2.md) §6 are implemented; this note is step 11.
+API details: [core v2 additions](docs/api-v2.md#core-v2-additions-november-2026).
+
+- **De-fang (`defang-v1`).** `app/core/defang.py` and `etis-frontend/src/api/defang.ts` share
+  `docs/design/defang-cases.json`. The console shows indicators only through `IndicatorValue`; a static
+  check fails on raw rendering. The indicator lookup refangs its input. Stored values stay canonical.
+- **STIX 2.1 export.** `data/scripts/export_stix.py`: offline, sockets blocked, never overwrites,
+  deterministic ids from `ETIS_STIX_NAMESPACE`, TLP:AMBER by default. Only analyst-entered values,
+  CC0-accepted confirmed community values (none can be recorded yet) and Feodo Tracker IPs are written;
+  OpenPhish, PhishTank, scan-derived hash-only values and malware file hashes are only counted.
+- **Recommended actions.** `recommended-actions-v1` (68 reason entries, 4 kind defaults, a fallback) in
+  Arabic and English; every reason code declared by the engines in `engine_reason_codes()` is covered (`host.windows` joins when it emits Findings). All texts are
+  `draft` and hidden unless `ETIS_SHOW_DRAFT_ACTIONS=1` until the reviewer named by the owner marks
+  them `reviewed`. Shown in incident detail and the device Risk panel.
+- **Device attribution.** `ETIS_SERVER_REF_KEY` wraps endpoint `hmac:` device and account refs into
+  `srv:` before storage (migration `009_finding_devices`); `data/scripts/rewrap_device_refs.py` rewrites
+  older rows once. Device refs never pivot incidents.
+- **Device risk (`device-risk-v1`).** Fixed points by severity and confidence, 7-day full weight,
+  per-engine windows of at most 30 days, +3/+6 cross-engine term; bands high/elevated/low/none.
+  Computed when read, never stored, read by nothing else. Console Devices tab.
+- **LAN agent server.** Migration `010_agent_devices`; `/agent/v1/pair|batches|heartbeat|unpair`
+  (bearer token, privacy gate with per-engine evidence allowlists, 100 Findings and 512 KB per batch)
+  and operator `/devices/*` (API key). Retention covers agent batches, sensor Findings and revoked
+  devices. The operator routes are not yet in the console proxy allowlist.
+
+Known gaps (30 November 2026):
+
+- `device_status` in `/device-risk` is always `null`; it is not yet joined to `devices.status`.
+- No console page manages agent devices yet; `/devices/*` must be called directly on the backend.
+- No submission form records a community reporter's CC0 acceptance, so no community value is exported.
+- The recommended-action texts await the Arabic and English review before they can be shown by default.
+
 ## 18 November 2026 core v1 platform
 
 All 17 steps of [the core v1 design](docs/design/core-v1.md) §10 are implemented.
