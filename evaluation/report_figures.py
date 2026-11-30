@@ -140,8 +140,6 @@ class SourcedNumberTracker:
             rendered = f"{float(cur) * 100.0:.2f}%"
         elif fmt == "pct3":
             rendered = f"{float(cur) * 100.0:.3f}%"
-        elif fmt == " pct4":
-            rendered = f"{float(cur) * 100.0:.4f}%"
         elif fmt == "pct4":
             rendered = f"{float(cur) * 100.0:.4f}%"
         elif fmt == "float4":
@@ -1050,7 +1048,7 @@ def _build_host_and_network_sections(
             markdown_sections.append(
                 render_sourced_table(
                     "Table 4B — Network Windows v1 Validation Metrics",
-                    ["Rule ID", "Positive Tests Passed", "Negative Tests Passed", "Benign Alerts / Host-Day"],
+                    ["Rule ID", "Positive Tests Passed", "Negative Tests Passed", "Benign Alerts / Device-Day"],
                     nv_rows,
                     nv_tracker,
                 )
@@ -1076,6 +1074,15 @@ def _build_host_and_network_sections(
         skipped.append(
             f"Skipped {net_val_rel}: file not present (network.windows v1 is in pre-measurement freeze; measurements pending)"
         )
+
+
+def _display_path(path: Path) -> str:
+    """Repository-relative path, or just the folder name, so no local user path is recorded."""
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(ROOT).as_posix()
+    except ValueError:
+        return resolved.name
 
 
 def build_report_figures(
@@ -1117,7 +1124,7 @@ def build_report_figures(
     tables_md_path.write_text("\n".join(markdown_sections), encoding="utf-8", newline="\n")
 
     manifest = {
-        "output_dir": str(output_dir),
+        "output_dir": _display_path(output_dir),
         "tables_markdown": tables_md_path.name,
         "charts": generated_charts,
         "skipped": skipped,
