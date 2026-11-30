@@ -247,7 +247,8 @@
   },
   "common": {
     "retry": "Try again",
-    "navigation": "Main navigation"
+    "navigation": "Main navigation",
+    "loadingPage": "Loading page"
   },
   "error": {
     "inputRequired": "Enter a link, a message, or both.",
