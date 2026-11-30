@@ -32,7 +32,7 @@ const HASH_ALGOS: HashAlgo[] = ['sha256', 'sha1', 'md5'];
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Box sx={{ mt: 10 }}>
-      <Typography variant="h4" component="h3" sx={{ mb: 3 }}>{title}</Typography>
+      <Typography variant="h4" component="h2" sx={{ mb: 3 }}>{title}</Typography>
       {children}
     </Box>
   );

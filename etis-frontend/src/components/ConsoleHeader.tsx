@@ -19,6 +19,7 @@ export function ConsoleHeader({ mode, page, onNavigate, onToggleMode }: HeaderPr
   const isRtl = i18n.language === 'ar';
   return (
     <AppBar position="static" sx={{ bgcolor: TOKENS[mode].navy, color: TOKENS[mode].onNavy }}>
+      <a className="etis-skip-link" href="#console-panel">{t('common.skipToContent')}</a>
       <Toolbar sx={{ gap: 2, flexWrap: 'wrap', py: 2 }}>
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center', flexGrow: 1, minWidth: 0 }}>
           <EtisBot size={30} decorative />
@@ -33,15 +34,18 @@ export function ConsoleHeader({ mode, page, onNavigate, onToggleMode }: HeaderPr
             {mode === 'light' ? <DarkModeOutlinedIcon /> : <LightModeOutlinedIcon />}
           </IconButton>
         </Tooltip>
-        <Button color="inherit" startIcon={<TranslateIcon />} onClick={() => i18n.changeLanguage(isRtl ? 'en' : 'ar')}>
+        <Button color="inherit" lang={isRtl ? 'en' : 'ar'} startIcon={<TranslateIcon />} onClick={() => i18n.changeLanguage(isRtl ? 'en' : 'ar')}>
           {t('app.switchLanguage')}
         </Button>
       </Toolbar>
-      <Tabs value={page} onChange={(_, value: PageKey) => onNavigate(value)} variant="scrollable" scrollButtons="auto" allowScrollButtonsMobile
-        aria-label={t('common.navigation')} textColor="inherit"
-        sx={{ px: 2, '& .MuiTabs-indicator': { bgcolor: TOKENS[mode].accentOnNavy, height: 3, borderRadius: 3 } }}>
-        {NAV.map(([key, Icon]) => <Tab key={key} value={key} icon={<Icon />} iconPosition="start" label={t(`nav.${key}`)} />)}
-      </Tabs>
+      <Box component="nav" aria-label={t('common.navigation')}>
+        <Tabs value={page} onChange={(_, value: PageKey) => onNavigate(value)} variant="scrollable" scrollButtons="auto" allowScrollButtonsMobile
+          aria-label={t('common.navigation')} textColor="inherit"
+          sx={{ px: 2, '& .MuiTabs-indicator': { bgcolor: TOKENS[mode].accentOnNavy, height: 3, borderRadius: 3 } }}>
+          {NAV.map(([key, Icon]) => <Tab key={key} id={`console-tab-${key}`} aria-controls={page === key ? 'console-panel' : undefined}
+            value={key} icon={<Icon />} iconPosition="start" label={t(`nav.${key}`)} />)}
+        </Tabs>
+      </Box>
     </AppBar>
   );
 }

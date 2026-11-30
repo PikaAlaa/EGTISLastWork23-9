@@ -222,12 +222,12 @@
     "notInstalled": "كتالوج ATT&CK المحلي غير مثبت. تحتفظ النتائج بمعرّفات التقنيات. لتثبيت الملفات المثبّتة الإصدار، شغّل:",
     "noFindings": "لا توجد نتائج مرتبطة بهذه المصفوفة خلال الفترة المختارة.",
     "gridLabel": "تقنيات ATT&CK حسب التكتيك",
-    "cellLabel_zero": "{{id}} {{name}}: لا توجد نتائج",
-    "cellLabel_one": "{{id}} {{name}}: نتيجة واحدة",
-    "cellLabel_two": "{{id}} {{name}}: نتيجتان",
-    "cellLabel_few": "{{id}} {{name}}: {{count}} نتائج",
-    "cellLabel_many": "{{id}} {{name}}: {{count}} نتيجة",
-    "cellLabel_other": "{{id}} {{name}}: {{count}} نتيجة",
+    "findingCount_zero": "لا توجد نتائج",
+    "findingCount_one": "نتيجة واحدة",
+    "findingCount_two": "نتيجتان",
+    "findingCount_few": "{{count}} نتائج",
+    "findingCount_many": "{{count}} نتيجة",
+    "findingCount_other": "{{count}} نتيجة",
     "uncatalogued": "معرّفات تقنيات مسجلة في النتائج وغير موجودة في الكتالوج المثبت:",
     "reference": "مرجع MITRE (ليس رابطًا)",
     "linkedIncidents": "الحوادث المرتبطة ({{count}}) · عدد النتائج: {{findings}}",
@@ -255,7 +255,9 @@
   },
   "common": {
     "retry": "حاول مرة أخرى",
-    "navigation": "التنقل الرئيسي"
+    "navigation": "التنقل الرئيسي",
+    "skipToContent": "انتقل إلى محتوى الصفحة",
+    "viewDetails": "عرض التفاصيل"
   },
   "error": {
     "inputRequired": "أدخل رابطاً أو رسالة أو كليهما.",

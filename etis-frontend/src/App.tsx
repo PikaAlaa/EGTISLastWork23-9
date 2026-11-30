@@ -74,15 +74,17 @@ export default function App() {
         <ConsoleHeader page={activePage} mode={mode} onNavigate={navigate} onToggleMode={toggleMode} />
         <Container key={activePage} maxWidth="lg" component="main" className="etis-page-in"
           sx={{ px: { xs: 4, sm: 6 }, pt: { xs: 5, sm: 8 }, pb: 12 }}>
-          {activePage === 'scan' && <ScanPage />}
-          {activePage === 'threats' && <ThreatFeedPage />}
-          {activePage === 'stats' && <StatsPage />}
-          {activePage === 'incidents' && <IncidentsPage />}
-          {activePage === 'files' && <FileScansPage />}
-          {activePage === 'network' && <NetworkWindowsPage />}
-          {activePage === 'devices' && <DevicesPage />}
-          {activePage === 'indicators' && <IndicatorsPage />}
-          {activePage === 'attack' && <AttackPage />}
+          <div role="tabpanel" id="console-panel" aria-labelledby={`console-tab-${activePage}`} tabIndex={0}>
+            {activePage === 'scan' && <ScanPage />}
+            {activePage === 'threats' && <ThreatFeedPage />}
+            {activePage === 'stats' && <StatsPage />}
+            {activePage === 'incidents' && <IncidentsPage />}
+            {activePage === 'files' && <FileScansPage />}
+            {activePage === 'network' && <NetworkWindowsPage />}
+            {activePage === 'devices' && <DevicesPage />}
+            {activePage === 'indicators' && <IndicatorsPage />}
+            {activePage === 'attack' && <AttackPage />}
+          </div>
         </Container>
       </ThemeProvider>
     </CacheProvider>
