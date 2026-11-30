@@ -81,6 +81,17 @@ export default function App() {
           <Suspense fallback={<CircularProgress size={24} aria-label={t('scan.loading')} />}>
             <Page />
           </Suspense>
+          <div role="tabpanel" id="console-panel" aria-labelledby={`console-tab-${activePage}`} tabIndex={0}>
+            {activePage === 'scan' && <ScanPage />}
+            {activePage === 'threats' && <ThreatFeedPage />}
+            {activePage === 'stats' && <StatsPage />}
+            {activePage === 'incidents' && <IncidentsPage />}
+            {activePage === 'files' && <FileScansPage />}
+            {activePage === 'network' && <NetworkWindowsPage />}
+            {activePage === 'devices' && <DevicesPage />}
+            {activePage === 'indicators' && <IndicatorsPage />}
+            {activePage === 'attack' && <AttackPage />}
+          </div>
         </Container>
       </ThemeProvider>
     </CacheProvider>

@@ -218,8 +218,8 @@
     "notInstalled": "The local ATT&CK catalogue is not installed. Findings keep their technique IDs. To install the pinned files, run:",
     "noFindings": "No findings map to this matrix in the chosen period.",
     "gridLabel": "ATT&CK techniques by tactic",
-    "cellLabel_one": "{{id}} {{name}}: {{count}} finding",
-    "cellLabel_other": "{{id}} {{name}}: {{count}} findings",
+    "findingCount_one": "{{count}} finding",
+    "findingCount_other": "{{count}} findings",
     "uncatalogued": "Technique IDs recorded in findings but not in the installed catalogue:",
     "reference": "MITRE reference (not a link)",
     "linkedIncidents": "Linked incidents ({{count}}) · {{findings}} finding(s)",
@@ -247,7 +247,9 @@
   },
   "common": {
     "retry": "Try again",
-    "navigation": "Main navigation"
+    "navigation": "Main navigation",
+    "skipToContent": "Skip to page content",
+    "viewDetails": "View details"
   },
   "error": {
     "inputRequired": "Enter a link, a message, or both.",
@@ -651,8 +653,8 @@
     "pairingFailed": "Could not update local extension pairing."
   },
   "indicatorValue": {
-    "copyReal": "Copy the real value (not de-fanged). Paste it only into a security tool, never into a browser.",
-    "copied": "Real value copied",
+    "copyDefanged": "Copy the de-fanged value shown here. It cannot open a link; refang it only inside a security tool.",
+    "copied": "De-fanged value copied",
     "failed": "Could not copy"
   },
   "actions": {

@@ -190,7 +190,7 @@ function HelpPanel() {
   const { t } = useTranslation();
   return (
     <Paper variant="outlined" sx={{ p: 4, mt: 12 }}>
-      <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>{t('network.help.title')}</Typography>
+      <Typography variant="subtitle1" component="h2" sx={{ fontWeight: 600 }}>{t('network.help.title')}</Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>{t('network.help.ownerOnly')}</Typography>
       <Stack sx={{ gap: 1 }}>
         {HELP_COMMANDS.map(({ key, command }) => (
@@ -265,7 +265,7 @@ function ImportDetail({ detail }: { detail: NetworkImportDetail }) {
         <Field label={t('network.engineVersion')}><InertValue value={detail.engine_version} /></Field>
       </Stack>
       <CoveragePanel coverage={detail.coverage} />
-      <Typography variant="subtitle2" sx={{ mt: 2 }}>{t('network.files')}</Typography>
+      <Typography variant="subtitle2" component="h3" sx={{ mt: 2 }}>{t('network.files')}</Typography>
       <Stack sx={{ gap: 0.5, mb: 1 }}>
         {detail.files.map((file) => (
           <Box key={`${file.source}:${file.sha256}`} sx={{ fontSize: '0.875rem' }}>
@@ -289,7 +289,7 @@ function CoveragePanel({ coverage }: { coverage: Coverage }) {
   const notRun = coverage.not_run ?? {};
   return (
     <Box sx={{ mt: 1 }}>
-      <Typography variant="subtitle2">{t('network.coverage')}</Typography>
+      <Typography variant="subtitle2" component="h3">{t('network.coverage')}</Typography>
       <Typography variant="caption" color="text.secondary" component="p" sx={{ mb: 0.5 }}>{t('network.coverageNote')}</Typography>
       <Stack direction="row" useFlexGap sx={{ gap: 0.5, flexWrap: 'wrap' }}>
         {DETECTIONS.map((id) => {
@@ -323,7 +323,7 @@ function FindingCard({ finding }: { finding: NetworkFinding }) {
   return (
     <Paper variant="outlined" sx={{ p: 4, overflowWrap: 'anywhere' }}>
       <Stack direction="row" useFlexGap sx={{ gap: 1, flexWrap: 'wrap', alignItems: 'center', mb: 1.5 }}>
-        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>{t(`soc.kind.${finding.kind}`)}</Typography>
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>{t(`soc.kind.${finding.kind}`)}</Typography>
         <SeverityChip severity={finding.severity} />
         <Chip size="small" variant="outlined" label={t(`soc.confidence.${finding.confidence}`)} />
         {finding.detection && <Chip size="small" label={`${finding.detection} · ${t(`network.detection.${finding.detection}`)}`} />}
@@ -364,7 +364,7 @@ function FindingCard({ finding }: { finding: NetworkFinding }) {
 
       {finding.lists.length > 0 && (
         <>
-          <Typography variant="subtitle2" sx={{ mt: 1 }}>{t('network.lists')}</Typography>
+          <Typography variant="subtitle2" component="h4" sx={{ mt: 1 }}>{t('network.lists')}</Typography>
           <Stack sx={{ gap: 0.5, my: 0.5 }}>
             {finding.lists.map((list) => <ListLine key={list.list} list={list} />)}
           </Stack>
@@ -373,7 +373,7 @@ function FindingCard({ finding }: { finding: NetworkFinding }) {
 
       {finding.attack.length > 0 && (
         <>
-          <Typography variant="subtitle2" sx={{ mt: 1 }}>ATT&CK</Typography>
+          <Typography variant="subtitle2" component="h4" sx={{ mt: 1 }}>ATT&CK</Typography>
           <Stack direction="row" useFlexGap sx={{ gap: 0.5, flexWrap: 'wrap' }}>
             {finding.attack.map((a) => (
               <Chip key={a.technique_id} size="small" variant="outlined"

@@ -118,7 +118,7 @@ export function AttackPage() {
           <Box sx={{ display: 'flex', gap: 4, p: 4, minWidth: 'min-content' }} role="region" aria-label={t('attack.gridLabel')}>
             {columns.map((column) => (
               <Box key={column.tactic} sx={{ width: 216, flexShrink: 0 }}>
-                <Typography variant="caption" component="h3"
+                <Typography variant="caption" component="h2"
                   sx={{ fontWeight: 600, p: 3, bgcolor: 'var(--etis-surface2)', borderRadius: 1, mb: 2 }}>
                   {t(`attack.tactic.${column.tactic}`, { defaultValue: column.tactic })}
                   <Box component="span" sx={{ color: 'text.secondary', fontWeight: 400 }}> ({column.techniques.length})</Box>
@@ -158,7 +158,7 @@ function TechniqueCell({ cell, max, selected, onSelect }: { cell: CoverageCell; 
   const { t } = useTranslation();
   return (
     <ButtonBase onClick={onSelect} aria-pressed={selected}
-      aria-label={t('attack.cellLabel', { id: cell.technique_id, name: cell.name, count: cell.findings })}
+      aria-description={t('attack.findingCount', { count: cell.findings })}
       sx={{
         display: 'block', textAlign: 'start', width: '100%', p: 3, borderRadius: 1,
         border: 1, borderColor: selected ? 'primary.main' : 'divider', bgcolor: heat(cell.findings, max),
