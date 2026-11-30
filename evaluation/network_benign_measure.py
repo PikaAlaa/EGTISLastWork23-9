@@ -1,6 +1,6 @@
 """Owner-PC benign measurement for network.windows v1 (design network-windows-v1 §4.3-§4.5, §4.8, §4.11; step 8).
 
-Reads the owner's exported DNS-Client EVTX and optional `pfirewall.log` copies from a folder
+Reads the owner's exported DNS-Client EVTX and optional Sysmon EVTX, `pfirewall*` and snapshot files from a folder
 OUTSIDE the repository as one import, runs every candidate rule (N1, N3-N9) and frozen list
 candidate (`feodo_tracker`) exactly as frozen, groups alerts into Findings (§6.1), and writes,
 under ignored `evaluation/local-results/network-windows-v1/`:
@@ -709,22 +709,64 @@ def verify_popular_list(popular_path: Path = POPULAR_PATH, freeze_path: Path = F
     return popular_path
 
 
-def discover_log_files(logs: Path) -> tuple[list[Path], list[Path]]:
-    """Classify exported DNS-Client EVTX files and optional pfirewall.log copies in `logs`."""
-    evtx_files: list[Path] = []
-    firewall_files: list[Path] = []
+def _sha256_lf(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def verify_frozen_inputs(freeze_path: Path = FREEZE_PATH, root: Path = ROOT, lock_path: Path | None = None) -> dict:
+    """§4.11.5: code and inputs must be at their FREEZE.json hashes (following dated amendments) before any rule runs."""
+    if not freeze_path.is_file():
+        raise SystemExit("freeze_missing")
+    freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+    current = {name: entry["sha256_lf"] for name, entry in freeze["inputs"].items()}
+    for amendment in freeze.get("amendments") or []:
+        for name, entry in (amendment.get("inputs") or {}).items():
+            if current.get(name) != entry.get("previous_sha256_lf"):
+                raise SystemExit("freeze_amendment_chain_broken")
+            current[name] = entry["sha256_lf"]
+    for name, digest in sorted(current.items()):
+        path = root / name
+        if not path.is_file() or _sha256_lf(path) != digest:
+            raise SystemExit(f"frozen_input_mismatch:{name}")
+    lock = lock_path or root / "data" / "network-blocklists-lock.json"
+    if not lock.is_file() or hashlib.sha256(lock.read_bytes()).hexdigest() != freeze["blocklist_lock"]["sha256"]:
+        raise SystemExit("blocklist_lock_mismatch")
+    return freeze
+
+
+def load_indicator_hashes() -> frozenset[str] | None:
+    """N3 input as the engine gets it: the configured ETIS indicator store, read only. None when unavailable."""
+    try:
+        from app.core.database import SessionLocal
+        from app.engines.network_windows.store import indicator_domain_hashes
+        with SessionLocal() as db:
+            return indicator_domain_hashes(db)
+    except Exception:  # noqa: BLE001 - any failure means N3 is reported not_run, never silently empty
+        return None
+
+
+def discover_log_files(logs: Path) -> dict[str, list[Path]]:
+    """Classify exported files in `logs` (design §1.3).
+
+    EVTX whose name contains "sysmon" -> Sysmon reader; other EVTX -> DNS Client reader; files named
+    pfirewall* -> firewall reader; *.jsonl -> connection snapshots. Anything else is ignored. A file
+    given to the wrong reader is not parsed silently: its records appear in `skipped_per_source_reason`
+    as `other_channel`.
+    """
+    found: dict[str, list[Path]] = {"dns_evtx": [], "sysmon_evtx": [], "firewall_logs": [], "snapshots": []}
     for p in sorted(logs.iterdir()):
         if not p.is_file():
             continue
-        suffix = p.suffix.lower()
-        name = p.name.lower()
+        suffix, name = p.suffix.lower(), p.name.lower()
         if suffix == ".evtx":
-            evtx_files.append(p)
-        elif name.startswith("pfirewall") or suffix in (".log", ".txt"):
-            firewall_files.append(p)
-    if not evtx_files:
+            found["sysmon_evtx" if "sysmon" in name else "dns_evtx"].append(p)
+        elif name.startswith("pfirewall"):
+            found["firewall_logs"].append(p)
+        elif suffix == ".jsonl":
+            found["snapshots"].append(p)
+    if not found["dns_evtx"]:
         raise SystemExit("no_evtx_files")
-    return evtx_files, firewall_files
+    return found
 
 
 def measure(
@@ -734,12 +776,19 @@ def measure(
     popular_path: Path | None = None,
     freeze_path: Path | None = None,
     lock_path: Path | None = None,
-    indicator_domain_hashes: frozenset[str] = frozenset(),
+    indicator_domain_hashes: frozenset[str] | None | str = "store",
 ) -> dict[str, Any]:
     _load_env_key()
     from app.engines.host.pseudonyms import Pseudonymizer, load_key
     from app.engines.network_windows import blocklists, detections, devices, engine, readers
 
+    frozen = verify_frozen_inputs(lock_path=lock_path)
+    scorer = engine.load_url_scorer()
+    if scorer is None:
+        raise SystemExit("url_model_unavailable")
+    pin = frozen["url_model"]
+    if scorer.candidate_id != pin["candidate"] or scorer.threshold != pin["threshold"]:
+        raise SystemExit("url_model_pin_mismatch")
     verified_popular = verify_popular_list(popular_path or POPULAR_PATH, freeze_path or FREEZE_PATH)
     popular_rank = engine.load_popular(verified_popular)
     if popular_rank is None:
@@ -749,12 +798,10 @@ def measure(
     if lists.errors:
         raise SystemExit("blocklist_verify_failed")
 
-    scorer = engine.load_url_scorer()
-    if scorer is None:
-        raise SystemExit("url_model_unavailable")
+    if indicator_domain_hashes == "store":
+        indicator_domain_hashes = load_indicator_hashes()
 
-    evtx_files, firewall_files = discover_log_files(logs)
-    read = readers.read_import(dns_evtx=evtx_files, firewall_logs=firewall_files)
+    read = readers.read_import(**discover_log_files(logs))
     evtx_computers = {r.computer for r in [*read.dns, *read.connections] if r.computer}
     fallback_device = (
         device_name
@@ -783,6 +830,7 @@ def measure(
         url_score=scorer.score,
         popular_rank=popular_rank,
     )
+    agg["indicator_store_hashes"] = None if indicator_domain_hashes is None else len(indicator_domain_hashes)
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "aggregates.pending.json").write_text(json.dumps(agg, indent=1) + "\n", encoding="utf-8")
