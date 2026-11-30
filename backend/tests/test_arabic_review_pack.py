@@ -61,3 +61,7 @@ def test_the_snapshot_equals_git_when_the_history_is_available():
         pytest.skip('shallow clone: the base commit is not available, the snapshot is used instead')
     assert json.loads(pack.SNAPSHOT.read_text(encoding='utf-8')) == pack.snapshot_from_git(pack.REDESIGN_BASE)
     assert pack.render() == pack.render(pack.REDESIGN_BASE)
+
+
+def test_the_committed_pack_is_up_to_date():
+    assert pack.main(['--check']) == 0
