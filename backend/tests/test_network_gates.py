@@ -349,14 +349,14 @@ def test_gate4_input_is_checked(change):
 # Output (§4.7) and the engine's manifest reader -------------------------------------------------
 
 def test_output_is_accepted_by_the_engine_manifest_reader(tmp_path):
-    """The gate output verifies in the engine when FREEZE.json carries a top-level selection_rule_sha256."""
+    """The gate output verifies in the engine against an invented FREEZE.json of the real shape."""
     from app.engines.network_windows import engine
     result = run()
     report = tmp_path / tool.REPORT
     report.mkdir(parents=True)
     shutil.copyfile(ROOT / tool.REPORT / tool.RULE_FILE, report / tool.RULE_FILE)
-    (report / 'FREEZE.json').write_text(json.dumps({'selection_rule_sha256': REAL['selection_rule_sha256']}),
-                                        encoding='utf-8')
+    (report / 'FREEZE.json').write_text(
+        json.dumps({'files': {tool.RULE_FILE: {'sha256': REAL['selection_rule_sha256']}}}), encoding='utf-8')
     path = tmp_path / 'shipped.json'
     path.write_text(json.dumps(result, ensure_ascii=False), encoding='utf-8')
     verified = engine.verify_manifest(path, root=tmp_path)
@@ -364,14 +364,14 @@ def test_output_is_accepted_by_the_engine_manifest_reader(tmp_path):
     assert verified.lists == {'feodo_tracker': REAL['lock_sha256']}
 
 
-@pytest.mark.xfail(strict=True, reason='engine.verify_manifest reads a top-level selection_rule_sha256 that the '
-                                       'frozen FREEZE.json does not have (it records files.selection_rule.md.sha256); '
-                                       'engine.py is a frozen input, so the fix needs an owner-approved amendment')
 def test_output_verifies_against_the_committed_freeze(tmp_path):
+    """Amendment 1 (2026-11-30): the engine reads the rule hash where FREEZE.json stores it."""
     from app.engines.network_windows import engine
     path = tmp_path / 'shipped.json'
     path.write_text(json.dumps(run(), ensure_ascii=False), encoding='utf-8')
-    engine.verify_manifest(path, root=ROOT)
+    verified = engine.verify_manifest(path, root=ROOT)
+    assert verified.rules == {r: 'unvalidated_on_samples' for r in tool.RULES}
+    assert verified.lists == {'feodo_tracker': REAL['lock_sha256']}
 
 
 def test_main_writes_manifest_from_invented_inputs(tmp_path):
