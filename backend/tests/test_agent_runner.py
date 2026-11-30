@@ -204,3 +204,179 @@ def test_malware_collector_scans_readable_folders_and_marks_missing_ones_unreada
     assert len(result.findings) == 1 and result.findings[0].evidence.details['device_ref'] == DEVICE
     assert result.engine_versions == {'malware.files': 'malware-invented-v1'}
     assert engine.seen.data['files'] == []   # an invented text file is not a PE file
+
+
+# ---------------------------------------------------------------- parity with the real engines
+#
+# Design §10 step 5: "agent-wrapped engine outputs match direct engine outputs on invented fixtures".
+# Each test builds the REAL engine from invented data (the same way test_malware_engine.py and
+# test_network_windows_engine.py do), runs it once directly and once through AgentRunner, and compares the
+# findings. Four fields are expected to differ because the collector builds its own Observation and Finding ids
+# are random: id, created_at, observed_at and source. The runner may add `device_ref` and nothing else.
+
+import hashlib
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from types import SimpleNamespace
+
+from malware_fixtures import block_network, pe_bytes
+
+ROOT = Path(__file__).resolve().parents[2]
+VOLATILE = ('id', 'created_at', 'observed_at', 'source')
+
+
+def comparable(finding: Finding, *, without_device: bool = False) -> str:
+    data = json.loads(finding.model_dump_json())
+    for key in VOLATILE:
+        data.pop(key)
+    if without_device:
+        data['evidence']['details'].pop('device_ref', None)
+    return json.dumps(data, sort_keys=True)
+
+
+def as_set(findings, **kwargs) -> list[str]:
+    return sorted(comparable(f, **kwargs) for f in findings)
+
+
+# ---- malware.files
+
+MARK_YARA, MARK_MODEL = b'ETIS-ENGINE-YARA-MARK', b'ETIS-ENGINE-MODEL-MARK'
+YARA_RULES = {'yara/invented_engine.yar': '''
+rule Invented_Engine_Rule : T1059_001 {
+   meta:
+      author = "Invented Engine Author"
+      license = "Detection Rule License 1.1 https://github.com/SigmaHQ/Detection-Rule-License"
+      mitre_att = "T1562.001, T1036.001, T1204.002, T1105"
+   strings:
+      $s = "ETIS-ENGINE-YARA-MARK"
+   condition:
+      $s
+}
+'''}
+
+
+def malware_engine_and_tree(tmp_path):
+    pytest.importorskip('yara')
+    from app.engines.host.sigma_harness import TechniqueRemap
+    from app.engines.malware.engine import MalwareFilesEngine, ModelLayer
+    from app.engines.malware.hashlists import HashLayer, HashListSpec
+    from app.engines.malware.paths import PathContext, PathPseudonymizer
+    from app.engines.malware.yara_layer import build_pool
+
+    remap_file = json.loads((ROOT / 'backend/tests/fixtures/attack-20.0-host-subset.json').read_text(encoding='utf-8'))
+    remap = TechniqueRemap.from_objects(remap_file['objects'])
+    profile = tmp_path / 'Users' / 'Invented-Agent-User'
+    folder = profile / 'Downloads' / 'Invented-Agent-Folder'
+    folder.mkdir(parents=True)
+    context = PathContext({'profile': str(profile), 'downloads': str(profile / 'Downloads')}, lambda _: 'fixed')
+    pseudonymizer = PathPseudonymizer(bytes(range(32)), context)
+
+    data = pe_bytes('pe32') + MARK_YARA + b'\0' + MARK_MODEL + b'\0https://invented-agent.example/x\0'
+    (folder / 'Invented-Agent-Name.exe').write_bytes(data)
+    (folder / 'harmless.exe').write_bytes(pe_bytes('pe32') + b'harmless invented program')
+
+    body = ('# invented list\n' + hashlib.sha256(data).hexdigest() + '\n').encode('ascii')
+    path = tmp_path / 'invented-malicious.txt'
+    path.write_bytes(body)
+    spec = HashListSpec(name='invented-malicious', role='malicious', version='invented-1', path=str(path),
+                        expected_size=len(body), expected_sha256=hashlib.sha256(body).hexdigest())
+    extract = lambda d, info: SimpleNamespace(status='ok', vector=[0.9 if MARK_MODEL in d else 0.1],  # noqa: E731
+                                              error_type=None)
+    model = ModelLayer(model_id='invented-model', threshold=0.5, parity='verified', score=lambda v: v[0],
+                       extract=extract)
+    engine = MalwareFilesEngine(HashLayer.load([spec]), build_pool(YARA_RULES, (), 'c' * 40), model,
+                                yara_lock_sha256='a' * 64, hashes_lock_sha256='b' * 64, remap=remap)
+    return engine, SimpleNamespace(root=folder.parent.parent, context=context, pseudonymizer=pseudonymizer)
+
+
+def test_parity_real_malware_engine_through_the_runner_matches_a_direct_scan(tmp_path, monkeypatch):
+    block_network(monkeypatch)
+    from app.engines.malware.engine import OBSERVATION_KIND
+    from app.engines.malware.walker import walk
+    from app.engines.registry import Observation
+
+    engine, tree = malware_engine_and_tree(tmp_path)
+    walked = walk(tree.root, recursive=True)
+    direct = engine.scan(Observation(
+        kind=OBSERVATION_KIND, source_ref='malware_scans:1', observed_at=datetime(2026, 11, 26, tzinfo=timezone.utc),
+        data={'files': walked.files, 'pseudonymizer': tree.pseudonymizer, 'path_context': tree.context})).findings
+    assert direct, 'the invented file must produce a finding, or this test proves nothing'
+
+    collect = malware_collector([tree.root], engine=engine, pseudonymizer=tree.pseudonymizer,
+                                path_context=tree.context, recursive=True)
+    result = runner(**{'malware.files': collect}).run()
+
+    assert result.dropped == {}, 'the real engine findings must pass the server privacy gate'
+    assert as_set(result.findings, without_device=True) == as_set(direct, without_device=True)
+    assert all(f.evidence.details['device_ref'] == DEVICE for f in result.findings)
+    assert result.engine_versions == {'malware.files': engine.version}
+    assert result.coverage.engines['malware.files'].sources['folder_1'].status == 'read'
+
+
+# ---- network.windows
+
+C2 = '203.0.113.66'
+LOCK_SHA = 'f' * 64
+
+
+def network_engine(tmp_path):
+    from app.engines.network_windows.blocklists import Blocklists, ListSpec
+    from app.engines.network_windows.engine import NetworkWindowsEngine, verify_manifest
+    from network_windows_fixtures import write_shipped
+
+    spec = ListSpec(name='feodo_tracker', url='https://feodotracker.abuse.ch/invented.txt',
+                    fetched_at='2026-01-04T00:00:00Z', path=Path('invented.txt'), size=1, sha256='c' * 64, rows=1,
+                    format='ip_lines')
+    lists = Blocklists(lists={'feodo_tracker': spec}, ips={C2: ('feodo_tracker',)}, lock_sha256=LOCK_SHA)
+    manifest = write_shipped(tmp_path, lists=[('feodo_tracker', LOCK_SHA)])
+    return NetworkWindowsEngine(verify_manifest(manifest, tmp_path), lists=lists, popular_rank=lambda d: None)
+
+
+def test_parity_real_network_engine_through_the_runner_matches_a_direct_import(tmp_path, monkeypatch):
+    block_network(monkeypatch)
+    from app.engines.network_windows import engine as nw
+    from app.engines.network_windows.devices import pseudonymise
+    from app.engines.network_windows.readers import read_import
+    from app.engines.registry import Observation
+    from network_windows_fixtures import firewall_line, write_firewall
+
+    engine = network_engine(tmp_path)
+    log = write_firewall(tmp_path / 'pfirewall.log', [
+        firewall_line(src='192.168.44.10', dst=C2, dport='443'),
+        firewall_line(time='10:05:00', src='192.168.44.10', dst='198.51.100.5', dport='443')])
+    nets = ()
+    tz = timezone(timedelta(hours=2))
+    pseudo = Pseudonymizer(HOST_KEY)
+
+    read = pseudonymise(read_import(firewall_logs=[log], local_nets=nets, local_tz=tz), pseudo, DEVICE_NAME)
+    direct = engine.process(Observation(
+        kind=nw.OBSERVATION_KIND, source_ref='network_windows_imports:1',
+        observed_at=datetime(2026, 1, 5, tzinfo=timezone.utc),
+        data={'read': read, 'local_nets': nets, 'indicator_domain_hashes': frozenset()})).findings
+    assert direct, 'the invented firewall line to the invented blocklisted IP must produce a finding'
+
+    from app.agent.runner import network_collector
+    collect = network_collector(engine=engine, pseudonymizer=pseudo, firewall_logs=[log], device_name=DEVICE_NAME,
+                                local_nets=nets, local_tz=tz)
+    result = runner(**{'network.windows': collect}).run()
+
+    assert result.dropped == {}, 'the real engine findings must pass the server privacy gate'
+    assert as_set(result.findings) == as_set(direct)
+    assert result.engine_versions == {'network.windows': engine.version}
+    assert result.coverage.engines['network.windows'].sources['firewall_1'].status == 'read'
+
+
+def test_the_network_collector_reports_an_unreadable_log_and_still_runs_the_readable_one(tmp_path, monkeypatch):
+    block_network(monkeypatch)
+    from app.agent.runner import network_collector
+    from network_windows_fixtures import firewall_line, write_firewall
+
+    engine = network_engine(tmp_path)
+    good = write_firewall(tmp_path / 'pfirewall.log', [firewall_line(src='192.168.44.10', dst=C2, dport='443')])
+    collect = network_collector(engine=engine, pseudonymizer=Pseudonymizer(HOST_KEY),
+                                firewall_logs=[tmp_path / 'absent-pfirewall.log', good], device_name=DEVICE_NAME,
+                                local_tz=timezone.utc)
+    result = runner(**{'network.windows': collect}).run()
+    sources = result.coverage.engines['network.windows'].sources
+    assert sources['firewall_1'].status == 'unreadable_or_absent' and sources['firewall_2'].status == 'read'
+    assert len(result.findings) >= 1 and result.dropped == {}
