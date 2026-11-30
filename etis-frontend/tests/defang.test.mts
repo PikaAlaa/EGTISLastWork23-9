@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DEFANG_VERSION, defang, guessIndicatorType, refang } from '../src/api/defang.ts';
+import { DEFANG_VERSION, copyText, defang, guessIndicatorType, refang } from '../src/api/defang.ts';
 
 const cases = JSON.parse(readFileSync(new URL('../../docs/design/defang-cases.json', import.meta.url), 'utf-8'));
 const REVERSIBLE = new Set(['url', 'domain', 'ip', 'email']);
@@ -61,4 +61,24 @@ test('guessIndicatorType picks the display rule only', () => {
   assert.equal(guessIndicatorType('+20 100 000 0000'), 'phone');
   assert.equal(guessIndicatorType('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'), 'hash');
   assert.equal(guessIndicatorType('invented note'), 'text');
+});
+
+// Copy button (core-v2 §4.3): the clipboard gets the de-fanged form, never the live value.
+test('copyText returns the de-fanged form for every table case', () => {
+  for (const c of cases.cases) {
+    assert.equal(copyText(c.type, c.canonical), c.displayed, `${c.type}: ${c.canonical}`);
+  }
+});
+
+test('copyText guesses the type when none is attached', () => {
+  assert.equal(copyText(undefined, 'https://login.example.test/verify'), 'hxxps://login[.]example[.]test/verify');
+  assert.equal(copyText(undefined, '192.0.2.10'), '192.0.2[.]10');
+  assert.equal(copyText(undefined, 'billing@example.org'), 'billing[@]example[.]org');
+});
+
+test('IndicatorValue copies the shown (de-fanged) text, not the raw prop', () => {
+  const source = readFileSync(new URL('../src/components/IndicatorValue.tsx', import.meta.url), 'utf-8');
+  assert.match(source, /clipboard\.writeText\(shown\)/);
+  assert.doesNotMatch(source, /clipboard\.writeText\(value\)/);
+  assert.doesNotMatch(source, /copyReal/);
 });

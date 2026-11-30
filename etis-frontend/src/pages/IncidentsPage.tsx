@@ -46,6 +46,7 @@ import { InertValue } from '../components/InertValue';
 import { IndicatorValue } from '../components/IndicatorValue';
 import { RecommendedActions } from '../components/RecommendedActions';
 import { SeverityChip, StatusChip, Timestamp } from '../components/SocChips';
+import { ConsoleTableRow } from '../components/ConsoleTableRow';
 
 const PAGE_SIZE = 20;
 const MONO_FONT = "'IBM Plex Mono', monospace";
@@ -177,7 +178,7 @@ export function IncidentsPage() {
 
       {suggestions.length > 0 && (
         <Alert severity="info" sx={{ mb: 2 }}>
-          <Typography variant="subtitle2">{t('incidents.suggestionsHeading')}</Typography>
+          <Typography variant="subtitle2" component="h2">{t('incidents.suggestionsHeading')}</Typography>
           {suggestions.slice(0, 5).map((s) => (
             <Typography key={s.incident_ids.join('-')} variant="body2">
               {t(`incidents.suggestion.${s.reason}`, {
@@ -218,7 +219,7 @@ export function IncidentsPage() {
               </TableHead>
               <TableBody>
                 {incidents.map((incident) => (
-                  <TableRow key={incident.id} hover selected={selected === incident.id}
+                  <TableRow component={ConsoleTableRow} key={incident.id} hover selected={selected === incident.id}
                     onClick={() => setSelected(incident.id)} sx={{ cursor: 'pointer' }}>
                     <TableCell sx={{ fontFamily: MONO_FONT, fontSize: '0.8rem' }}>{incident.id}</TableCell>
                     <TableCell>

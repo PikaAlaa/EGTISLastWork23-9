@@ -87,7 +87,7 @@ def write_shipped(root, rules=None, lists=(), validation='samples', rule_text='i
     report.mkdir(parents=True, exist_ok=True)
     (report / 'selection_rule.md').write_bytes(rule_text.encode('utf-8'))
     digest = hashlib.sha256(rule_text.encode('utf-8')).hexdigest()
-    (report / 'FREEZE.json').write_text(json.dumps({'selection_rule_sha256': override.pop('freeze_sha', digest)}),
+    (report / 'FREEZE.json').write_text(json.dumps({'files': {'selection_rule.md': {'sha256': override.pop('freeze_sha', digest)}}}),
                                         encoding='utf-8')
     rules = list(detections.SHIPPABLE) if rules is None else rules
     validations = validation if isinstance(validation, dict) else {r: validation for r in rules}

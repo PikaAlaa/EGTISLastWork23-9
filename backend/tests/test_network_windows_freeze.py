@@ -31,8 +31,42 @@ def test_frozen_inputs_match_their_recorded_hashes():
                 'requirements-windows.lock.txt'} | {
         f'backend/app/engines/network_windows/{m}.py' for m in ('readers', 'detections', 'blocklists', 'engine')}
     assert expected <= set(FREEZE['inputs'])
-    for name, entry in FREEZE['inputs'].items():
-        assert hashlib.sha256(_lf(ROOT / name).encode('utf-8')).hexdigest() == entry['sha256_lf'], name
+    current = {name: entry['sha256_lf'] for name, entry in FREEZE['inputs'].items()}
+    for amendment in FREEZE['amendments']:              # later amendments supersede a frozen input hash
+        for name, entry in amendment.get('inputs', {}).items():
+            assert current[name] == entry['previous_sha256_lf'], name
+            current[name] = entry['sha256_lf']
+    for name, digest in current.items():
+        assert hashlib.sha256(_lf(ROOT / name).encode('utf-8')).hexdigest() == digest, name
+
+
+def test_amendment_chain_keeps_the_rule_and_was_made_before_any_measurement():
+    previous = FREEZE['files']['selection_rule.md']['sha256']
+    assert [a['amendment'] for a in FREEZE['amendments']] == list(range(1, len(FREEZE['amendments']) + 1))
+    for amendment in FREEZE['amendments']:
+        assert amendment['previous_selection_rule_sha256'] == previous
+        assert amendment['selection_rule_sha256'] == previous      # amendment 1 changes code, not the rule
+        assert amendment['measurements_before_amendment'] == 'none'
+        assert (REPORT / amendment['file']).is_file()
+        previous = amendment['selection_rule_sha256']
+    first = FREEZE['amendments'][0]
+    assert first['date'] == '2026-11-30' and set(first['inputs']) == {'backend/app/engines/network_windows/engine.py'}
+    assert 'before any measurement' in (REPORT / 'amendment-1.md').read_text(encoding='utf-8')
+
+
+def test_the_engine_verifies_a_manifest_against_the_committed_freeze(tmp_path):
+    """Amendment 1: the rule hash is read where the frozen FREEZE.json stores it."""
+    rule = 'evaluation/reports/2026-11-network-windows-v1/selection_rule.md'
+    manifest = {'schema': nw.MANIFEST_SCHEMA,
+                'selection_rule': {'path': rule, 'sha256': FREEZE['files']['selection_rule.md']['sha256']},
+                'freeze': {'path': 'evaluation/reports/2026-11-network-windows-v1/FREEZE.json'},
+                'rules': [{'id': 'N5', 'constants': json.loads(json.dumps(detections.RULE_CONSTANTS['N5'])),
+                           'validation': 'unvalidated_on_samples'}],
+                'lists': [{'name': 'feodo_tracker', 'lock_sha256': LOCK_SHA, 'licence': blocklists.LICENCE}]}
+    path = tmp_path / 'shipped.json'
+    path.write_text(json.dumps(manifest), encoding='utf-8')
+    shipped = nw.verify_manifest(path, root=ROOT)
+    assert shipped.rules == {'N5': 'unvalidated_on_samples'} and shipped.lists == {'feodo_tracker': LOCK_SHA}
 
 
 def test_the_blocklist_lock_is_pinned_by_its_raw_bytes_as_the_engine_reads_it():
@@ -50,7 +84,7 @@ def test_frozen_rule_is_the_design_section_at_freeze_time():
     section = design[start:design.index('\n## 5. ', start) + 1]
     assert section == _lf(REPORT / 'selection_rule.md')
     assert '\n## 5.' not in section and '### 4.11 Pre-measurement clarifications (27 November 2026)' in section
-    assert FREEZE['measurements_before_freeze'] == 'none' and FREEZE['amendments'] == []
+    assert FREEZE['measurements_before_freeze'] == 'none'
 
 
 def test_the_rule_names_gate_techniques_lists_and_the_unvalidated_consequence():

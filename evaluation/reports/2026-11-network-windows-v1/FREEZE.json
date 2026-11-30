@@ -102,5 +102,23 @@
   "report-half measurement"
  ],
  "amendment_rule": "Later changes are dated pre-result amendments citing selection_rule.md sha256 above.",
- "amendments": []
+ "amendments": [
+  {
+   "amendment": 1,
+   "date": "2026-11-30",
+   "section": "4.10, 4.11.5",
+   "file": "amendment-1.md",
+   "summary": "engine.verify_manifest reads the frozen rule hash from files[\"selection_rule.md\"].sha256, where this FREEZE.json stores it, instead of a top-level selection_rule_sha256 that it never had; no rule text, window, gate, constant or expected detection changes",
+   "approved_by": "owner",
+   "previous_selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "inputs": {
+    "backend/app/engines/network_windows/engine.py": {
+     "previous_sha256_lf": "0f072d566cda6b0f387b65a06bf49666752c98932c5d89197fa3bdac8face3bd",
+     "sha256_lf": "e80dbe68824ddb94919f439ed142b33c9fe0b2eb26489542c00b77d867d45726"
+    }
+   },
+   "measurements_before_amendment": "none"
+  }
+ ]
 }
