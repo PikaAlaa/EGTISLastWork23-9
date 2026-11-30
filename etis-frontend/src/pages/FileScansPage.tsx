@@ -25,6 +25,7 @@ import { ScanSurface } from '../components/ScanSurface';
 import { detailStatus } from '../components/detailStatus';
 import { InertValue } from '../components/InertValue';
 import { SeverityChip, Timestamp } from '../components/SocChips';
+import { ConsoleTableRow } from '../components/ConsoleTableRow';
 
 const MONO_FONT = "'IBM Plex Mono', monospace";
 const PAGE_SIZE = 20;
@@ -110,7 +111,7 @@ export function FileScansPage() {
             </TableHead>
             <TableBody>
               {scans.map((scan) => (
-                <TableRow key={scan.id} hover selected={selected === scan.id} onClick={() => setSelected(scan.id)}
+                <TableRow component={ConsoleTableRow} key={scan.id} hover selected={selected === scan.id} onClick={() => setSelected(scan.id)}
                   sx={{ cursor: 'pointer' }}>
                   <TableCell sx={{ fontFamily: MONO_FONT, fontSize: '0.8rem' }}>{scan.id}</TableCell>
                   <TableCell><Timestamp value={scan.started_at} /></TableCell>

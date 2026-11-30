@@ -43,6 +43,7 @@ async function auditRoute(page, route, language, mode, base) {
   await page.waitForLoadState('networkidle');
   const label = `${language} ${mode} /${route}`;
   await audit(page, `${label} initial`);
+  const actions = await checkRowActions(main, route, t, label);
 
   let detail;
   switch (route) {
@@ -85,6 +86,25 @@ async function auditRoute(page, route, language, mode, base) {
   }
   await detail.waitFor();
   await audit(page, `${label} detail`);
+  // Detail views (for example the device's nested findings table) add no row actions.
+  assert.equal(await checkRowActions(main, route, t, `${label} detail`), actions);
+}
+
+const RECORD_ROUTES = new Set(['incidents', 'files', 'network', 'devices']);
+
+// Only rows that open a record get a detail button; header rows, other rows and nested tables stay plain.
+async function checkRowActions(main, route, t, label) {
+  assert.equal(await main.locator('thead button, thead [tabindex], thead [role="button"]').count(), 0,
+    `${label}: header rows must not be interactive`);
+  assert.equal(await main.locator('tr[tabindex], tr[role="button"]').count(), 0, `${label}: rows must not be tab stops`);
+  const actions = await main.getByRole('button', { name: new RegExp(t.common.viewDetails) }).count();
+  const expected = RECORD_ROUTES.has(route) ? await main.locator('table').first().locator('tbody tr').count() : 0;
+  assert.equal(actions, expected, `${label}: one detail button per record row and none elsewhere`);
+  if (RECORD_ROUTES.has(route)) {
+    const first = main.locator('table').first().locator('tbody tr').first();
+    assert.equal(await first.locator('td').first().getByRole('button').count(), 1, `${label}: action sits in the first cell`);
+  }
+  return actions;
 }
 
 async function checkNavigation(page, language, base) {
