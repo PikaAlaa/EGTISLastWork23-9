@@ -1,8 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CacheProvider } from '@emotion/react';
-import { ThemeProvider, CssBaseline, CircularProgress, Container, useMediaQuery } from '@mui/material';
+import { ThemeProvider, CssBaseline, Box, CircularProgress, Container, useMediaQuery } from '@mui/material';
+import type { ComponentType } from 'react';
 import { ConsoleHeader } from './components/ConsoleHeader';
+import { PageLoadBoundary } from './components/PageLoadBoundary';
 import { pageFromPath, type PageKey } from './navigation';
 import { createConsoleTheme } from './theme/consoleTheme';
 import type { ColorMode } from './theme/tokens';
@@ -18,7 +20,7 @@ const pages = {
   devices: lazy(() => import('./pages/DevicesPage').then(m => ({ default: m.DevicesPage }))),
   indicators: lazy(() => import('./pages/IndicatorsPage').then(m => ({ default: m.IndicatorsPage }))),
   attack: lazy(() => import('./pages/AttackPage').then(m => ({ default: m.AttackPage }))),
-} satisfies Record<PageKey, React.ComponentType>;
+} satisfies Record<PageKey, ComponentType>;
 
 const THEME_KEY = 'etis-console-theme';
 
@@ -78,9 +80,14 @@ export default function App() {
         <ConsoleHeader page={activePage} mode={mode} onNavigate={navigate} onToggleMode={toggleMode} />
         <Container key={activePage} maxWidth="lg" component="main" className="etis-page-in"
           sx={{ px: { xs: 4, sm: 6 }, pt: { xs: 5, sm: 8 }, pb: 12 }}>
-          <Suspense fallback={<CircularProgress size={24} aria-label={t('scan.loading')} />}>
-            <Page />
-          </Suspense>
+          <PageLoadBoundary message={t('error.requestFailed')} retryLabel={t('common.retry')}>
+            <Suspense fallback={
+              <Box role="status" sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+                <CircularProgress size={24} aria-label={t('common.loadingPage')} />
+              </Box>}>
+              <Page />
+            </Suspense>
+          </PageLoadBoundary>
         </Container>
       </ThemeProvider>
     </CacheProvider>
