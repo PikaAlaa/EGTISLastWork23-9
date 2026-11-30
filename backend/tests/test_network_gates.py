@@ -43,8 +43,11 @@ def item(n=0, label='unexplained', medium=None, outside=0, **extra):
             **extra}
 
 
-def benign(device_days=14, lists=None, **rules):
-    return {'corpus': tool.CORPUS, 'device_days': device_days, 'rules': rules, 'lists': lists or {}}
+def benign(device_days=14, lists=None, detections=None, not_run=None, **rules):
+    """Invented owner-PC aggregates; every rule visible unless overridden (amendment 2, §4.12)."""
+    return {'corpus': tool.CORPUS, 'device_days': device_days, 'rules': rules, 'lists': lists or {},
+            'coverage': {'detections': {r: 'visible' for r in tool.RULES} | {'N2': 'inactive'} | (detections or {}),
+                         'not_run': {'N2': 'inactive_in_v1'} | (not_run or {})}}
 
 
 def development(**alerted):
@@ -385,3 +388,66 @@ def test_main_writes_manifest_from_invented_inputs(tmp_path):
     manifest = json.loads(out.read_text(encoding='utf-8'))
     assert manifest['schema'] == 'network-windows-shipped-v1' and manifest['status'] == 'shipped'
     assert manifest['rules'][0]['constants'] == CONSTANTS[manifest['rules'][0]['id']]
+
+
+# Amendment 2 (§4.12): rules that could not run on the benign corpus -------------------------
+
+def test_a_rule_whose_source_is_not_visible_is_reported_and_never_shipped():
+    result = run(benign(detections={'N6': 'not_visible', 'N7': 'not_visible'},
+                        not_run={'N6': 'not_visible', 'N7': 'not_visible'}))
+    assert not {'N6', 'N7'} & shipped(result)
+    assert excluded(result)['N6'] == excluded(result)['N7'] == 'not_visible_on_benign_corpus'
+    assert [e['id'] for e in result['not_visible']] == ['N6', 'N7']
+
+
+def test_a_rule_that_did_not_run_for_a_missing_input_is_never_shipped():
+    result = run(benign(not_run={'N3': 'indicator_store_unavailable'}))
+    assert 'N3' not in shipped(result)
+    assert result['not_visible'] == [{'id': 'N3', 'reason': 'indicator_store_unavailable'}]
+
+
+def test_lists_follow_n1_visibility():
+    result = run(benign(detections={'N1': 'not_visible'}, not_run={'N1': 'not_visible'}))
+    assert 'N1' not in shipped(result) and result['lists'] == []
+    assert excluded(result)['feodo_tracker'] == 'not_visible_on_benign_corpus'
+
+
+@pytest.mark.parametrize('status', ['partial', 'no_baseline'])
+def test_partial_coverage_and_an_n7_that_ran_without_baseline_are_visible(status):
+    result = run(benign(detections={'N7': status}))
+    assert 'N7' in shipped(result) and result['not_visible'] == []
+
+
+@pytest.mark.parametrize('change, code', [
+    (lambda a: a.pop('coverage'), 'coverage_missing'),
+    (lambda a: a['coverage'].pop('not_run'), 'coverage_missing'),
+    (lambda a: a['coverage']['detections'].pop('N8'), 'coverage_missing:N8'),
+])
+def test_missing_coverage_stops_the_gates(change, code):
+    agg = benign()
+    change(agg)
+    with pytest.raises(tool.GateError, match=code):
+        run(agg)
+
+
+def test_the_amendment_text_and_record_are_checked(frozen_copy):
+    report = frozen_copy / tool.REPORT
+    for name in ('amendment-1.md', 'amendment-2.md'):
+        shutil.copyfile(ROOT / tool.REPORT / name, report / name)
+    assert tool.verify_frozen(frozen_copy)
+    (report / 'amendment-2.md').write_text('edited', encoding='utf-8')
+    with pytest.raises(tool.GateError, match='amendment_file_mismatch'):
+        tool.verify_frozen(frozen_copy)
+    freeze = json.loads((report / 'FREEZE.json').read_text(encoding='utf-8'))
+    freeze['amendments'] = freeze['amendments'][:1]
+    (report / 'FREEZE.json').write_text(json.dumps(freeze), encoding='utf-8')
+    with pytest.raises(tool.GateError, match='amendment_2_missing'):
+        tool.verify_frozen(frozen_copy)
+
+
+def test_amendment_2_is_recorded_before_any_measurement():
+    freeze = json.loads((ROOT / tool.REPORT / 'FREEZE.json').read_text(encoding='utf-8'))
+    entry = next(a for a in freeze['amendments'] if a['amendment'] == 2)
+    assert entry['measurements_before_amendment'] == 'none' and entry['date'] == '2026-11-30'
+    assert entry['selection_rule_sha256'] == freeze['files']['selection_rule.md']['sha256']
+    assert 'Before any measurement' in (ROOT / tool.REPORT / entry['file']).read_text(encoding='utf-8')
