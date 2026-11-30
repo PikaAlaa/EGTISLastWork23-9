@@ -236,9 +236,6 @@ def test_agent_pairing_batch_and_revoke(client, db):
     assert [f['from_revoked_device'] for f in detail['findings']['items']] == [True]
 
 
-@pytest.mark.xfail(strict=True, reason='finding: /device-risk returns device_status null on main although '
-                   '010_agent_devices exists (assert [None] == [\'revoked\']); fixed on feat/demo a72d6ef. '
-                   'Strict: remove this marker when that fix is merged.')
 def test_device_risk_marks_findings_of_a_revoked_agent_device(client, db):
     """core-v2 §3.3 / windows-agent-lan-v1 Q3: once 010_agent_devices exists, /device-risk joins
     devices.status and marks rows of a revoked device."""

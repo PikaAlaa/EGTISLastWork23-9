@@ -318,7 +318,36 @@ def test_device_risk_list_and_detail(soc, db):
     assert [r['reason'] for r in detail['not_counted']] == ['repeat']
     assert set(detail['windows']) == {'malware.files', 'network.windows'}
     assert all(r['recommended_action'] is None for r in detail['counted'])   # texts are still draft
-    assert all(r['from_revoked_device'] is None for r in detail['counted'])  # no devices table before 010
+    assert all(r['from_revoked_device'] is None for r in detail['counted'])  # not paired with an agent
+
+
+def _paired(db, device_ref, status):
+    from app.models import Device
+    at = datetime(2026, 11, 27, 10, 0)
+    db.add(Device(device_ref=device_ref, display_label='invented-pc', token_hash=None,
+                  agent_instance_id='00000000-0000-4000-8000-000000000001', status=status,
+                  agent_version='agent-v1.0.0', engine_versions={}, last_coverage={},
+                  notice_version_ack='pdpl-notice-v1', paired_at=at, last_seen_at=at,
+                  revoked_at=at if status == 'revoked' else None,
+                  revoked_reason='operator_revoked' if status == 'revoked' else None))
+    db.commit()
+
+
+def test_device_risk_joins_agent_device_status(soc, db):
+    """core-v2 §3.3 / windows-agent-lan-v1 Q3: paired devices show their status; rows of a revoked
+    device are marked and still counted; a device known only from imports stays null."""
+    busy, quiet, _ = _device_findings(db)
+    _paired(db, busy, 'revoked')
+    _paired(db, quiet, 'active')
+    listing = {d['device_ref']: d for d in soc.get('/device-risk').json()['results']}
+    assert listing[busy]['device_status'] == 'revoked' and listing[quiet]['device_status'] == 'active'
+    detail = soc.get('/device-risk/detail', params={'device_ref': busy}).json()
+    assert detail['device_status'] == 'revoked'
+    assert detail['counted'] and all(r['from_revoked_device'] is True for r in detail['counted'])
+    assert detail['points'] == 13                                      # revoked rows still count
+    active = soc.get('/device-risk/detail', params={'device_ref': quiet}).json()
+    assert active['device_status'] == 'active'
+    assert all(r['from_revoked_device'] is False for r in active['counted'])
 
 
 def test_device_risk_paging_and_unknown_device(soc, db):

@@ -100,3 +100,6 @@ evaluation/reports/2026-10-v4/handoff.json
 data/models/malware-v1/
 # abuse.ch Feodo Tracker / SSL Blacklist IP lists (CC0): pinned by data/network-blocklists-lock.json once the owner approves a fetch.
 data/external/network-blocklists/
+
+# Demo smoke screenshots and recorded walkthrough videos (scripts/demo_smoke.mjs, scripts/record_demo.mjs).
+demo-output/
