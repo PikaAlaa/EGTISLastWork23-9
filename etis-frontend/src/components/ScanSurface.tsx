@@ -29,7 +29,7 @@ export function ScanSurface({ status, variant = 'line', icon, title, statusLabel
               transition: 'color 300ms, border-color 300ms' }}>{icon}</Box>}
         <Box sx={{ minWidth: 0, flex: 1 }}>
           <Stack direction="row" useFlexGap spacing={2} sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', rowGap: 1 }}>
-            <Typography variant="h6" component="div">{title}</Typography>
+            <Typography variant="h6" component="h2">{title}</Typography>
             <Box role="status" aria-live="polite">
               {status === 'scanning' && <Chip size="small" color="primary" variant="outlined" label={t('designPreview.scan.scanning')} />}
               {verdict && <VerdictChip verdict={verdict} label={statusLabel} />}

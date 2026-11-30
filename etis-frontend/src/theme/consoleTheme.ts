@@ -76,6 +76,7 @@ export function createConsoleTheme(mode: ColorMode, direction: Direction) {
         },
       },
       MuiAlert: { styleOverrides: { message: { minWidth: 0, overflowWrap: 'anywhere' } } },
+      MuiFormHelperText: { styleOverrides: { root: { '&.Mui-disabled': { color: t.textMuted } } } },
       MuiButton: {
         defaultProps: { disableElevation: true },
         styleOverrides: { root: { borderRadius: RADIUS.sm, paddingInline: 16 } },

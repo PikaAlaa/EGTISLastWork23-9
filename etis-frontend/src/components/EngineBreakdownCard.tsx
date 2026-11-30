@@ -73,7 +73,7 @@ export function EngineBreakdownCard({
     >
       <Stack direction="row" spacing={3} sx={{ alignItems: 'center', mb: 1 }}>
         <Box sx={{ display: 'grid', placeItems: 'center', p: 2, bgcolor: 'background.paper', borderRadius: 1, color: tone?.accent ?? 'primary.main' }}>{icon}</Box>
-        <Typography variant="subtitle2" sx={{ fontWeight: 600, flexGrow: 1 }}>
+        <Typography variant="subtitle2" component="h2" sx={{ fontWeight: 600, flexGrow: 1 }}>
           {title}
         </Typography>
       </Stack>

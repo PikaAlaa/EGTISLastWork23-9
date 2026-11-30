@@ -25,6 +25,7 @@ import { ScanSurface } from '../components/ScanSurface';
 import { detailStatus } from '../components/detailStatus';
 import { InertValue } from '../components/InertValue';
 import { SeverityChip, Timestamp } from '../components/SocChips';
+import { ConsoleTableRow } from '../components/ConsoleTableRow';
 
 const MONO_FONT = "'IBM Plex Mono', monospace";
 const PAGE_SIZE = 20;
@@ -110,7 +111,7 @@ export function FileScansPage() {
             </TableHead>
             <TableBody>
               {scans.map((scan) => (
-                <TableRow key={scan.id} hover selected={selected === scan.id} onClick={() => setSelected(scan.id)}
+                <TableRow component={ConsoleTableRow} key={scan.id} hover selected={selected === scan.id} onClick={() => setSelected(scan.id)}
                   sx={{ cursor: 'pointer' }}>
                   <TableCell sx={{ fontFamily: MONO_FONT, fontSize: '0.8rem' }}>{scan.id}</TableCell>
                   <TableCell><Timestamp value={scan.started_at} /></TableCell>
@@ -226,7 +227,7 @@ function FindingCard({ finding }: { finding: MalwareFinding }) {
   return (
     <Paper variant="outlined" sx={{ p: 4, overflowWrap: 'anywhere' }}>
       <Stack direction="row" useFlexGap sx={{ gap: 1, flexWrap: 'wrap', alignItems: 'center', mb: 1.5 }}>
-        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>{t(`soc.kind.${finding.kind}`)}</Typography>
+        <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>{t(`soc.kind.${finding.kind}`)}</Typography>
         <SeverityChip severity={finding.severity} />
         <Chip size="small" variant="outlined" label={t(`soc.confidence.${finding.confidence}`)} />
         {finding.known_software_conflict && <Chip size="small" color="warning" label={t('files.conflict')} />}
@@ -252,7 +253,7 @@ function FindingCard({ finding }: { finding: MalwareFinding }) {
         </Field>
       </Stack>
 
-      <Typography variant="subtitle2" sx={{ mt: 1 }}>{t('files.layer.hash')}</Typography>
+      <Typography variant="subtitle2" component="h4" sx={{ mt: 1 }}>{t('files.layer.hash')}</Typography>
       {finding.layers.hash_lists.lists.length === 0 ? (
         <Typography variant="body2" color="text.secondary">{t('files.health.hashlists_missing')}</Typography>
       ) : (
@@ -265,7 +266,7 @@ function FindingCard({ finding }: { finding: MalwareFinding }) {
         </Stack>
       )}
 
-      <Typography variant="subtitle2" sx={{ mt: 1 }}>{t('files.layer.yara')}</Typography>
+      <Typography variant="subtitle2" component="h4" sx={{ mt: 1 }}>{t('files.layer.yara')}</Typography>
       {finding.layers.yara.rules.length === 0 ? (
         <Typography variant="body2" color="text.secondary">{t('files.noRules')}</Typography>
       ) : (
@@ -274,7 +275,7 @@ function FindingCard({ finding }: { finding: MalwareFinding }) {
         </Stack>
       )}
 
-      <Typography variant="subtitle2" sx={{ mt: 1 }}>{t('files.layer.model')}</Typography>
+      <Typography variant="subtitle2" component="h4" sx={{ mt: 1 }}>{t('files.layer.model')}</Typography>
       <Typography variant="body2" color="text.secondary">
         {model.status === 'model_none' || !model.status
           ? t('files.health.model_none')
@@ -286,7 +287,7 @@ function FindingCard({ finding }: { finding: MalwareFinding }) {
 
       {finding.attack.length > 0 && (
         <>
-          <Typography variant="subtitle2" sx={{ mt: 1 }}>ATT&CK</Typography>
+          <Typography variant="subtitle2" component="h4" sx={{ mt: 1 }}>ATT&CK</Typography>
           <Stack direction="row" useFlexGap sx={{ gap: 0.5, flexWrap: 'wrap' }}>
             {finding.attack.map((a) => (
               <Chip key={a.technique_id} size="small" variant="outlined"

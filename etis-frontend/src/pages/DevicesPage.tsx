@@ -28,6 +28,7 @@ import { InertValue } from '../components/InertValue';
 import { RecommendedActions } from '../components/RecommendedActions';
 import { ScanSurface } from '../components/ScanSurface';
 import { SeverityChip, Timestamp } from '../components/SocChips';
+import { ConsoleTableRow } from '../components/ConsoleTableRow';
 
 const PAGE_SIZE = 50;
 
@@ -104,7 +105,7 @@ export function DevicesPage() {
             </TableHead>
             <TableBody>
               {devices.map((device) => (
-                <TableRow key={device.device_ref} hover selected={selected === device.device_ref}
+                <TableRow component={ConsoleTableRow} key={device.device_ref} hover selected={selected === device.device_ref}
                   onClick={() => setSelected(device.device_ref)} sx={{ cursor: 'pointer' }}>
                   <TableCell>
                     <Stack spacing={0.5}>

@@ -80,14 +80,16 @@ export default function App() {
         <ConsoleHeader page={activePage} mode={mode} onNavigate={navigate} onToggleMode={toggleMode} />
         <Container key={activePage} maxWidth="lg" component="main" className="etis-page-in"
           sx={{ px: { xs: 4, sm: 6 }, pt: { xs: 5, sm: 8 }, pb: 12 }}>
-          <PageLoadBoundary message={t('error.requestFailed')} retryLabel={t('common.retry')}>
-            <Suspense fallback={
-              <Box role="status" sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
-                <CircularProgress size={24} aria-label={t('common.loadingPage')} />
-              </Box>}>
-              <Page />
-            </Suspense>
-          </PageLoadBoundary>
+          <div role="tabpanel" id="console-panel" aria-labelledby={`console-tab-${activePage}`} tabIndex={0}>
+            <PageLoadBoundary message={t('error.requestFailed')} retryLabel={t('common.retry')}>
+              <Suspense fallback={
+                <Box role="status" sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+                  <CircularProgress size={24} aria-label={t('common.loadingPage')} />
+                </Box>}>
+                <Page />
+              </Suspense>
+            </PageLoadBoundary>
+          </div>
         </Container>
       </ThemeProvider>
     </CacheProvider>
