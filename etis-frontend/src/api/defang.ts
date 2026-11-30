@@ -137,3 +137,12 @@ export function guessIndicatorType(value: string): DefangType {
   if (plain.includes('.')) return 'domain';
   return 'text';
 }
+
+/**
+ * The text the console's copy button puts on the clipboard: the de-fanged display form, never
+ * the live value (docs/design/core-v2.md §4.3). Pasting it into a browser cannot open anything;
+ * a security tool that needs the canonical value can `refang` it.
+ */
+export function copyText(type: DefangType | undefined, value: string): string {
+  return defang(type ?? guessIndicatorType(value), value);
+}
