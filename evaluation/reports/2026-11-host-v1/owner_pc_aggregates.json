@@ -1,0 +1,2101 @@
+{
+ "corpus": "one owner PC, one user's habits",
+ "counting_unit": "grouped Finding per rule, host, account and UTC clock hour (design 4.7.1)",
+ "host_days": 9,
+ "meets_minimum_14": false,
+ "files": 5,
+ "events": 186618,
+ "other_channel_events": 5415,
+ "events_per_channel": {
+  "Microsoft-Windows-PowerShell/Operational": 32125,
+  "Microsoft-Windows-Windows Defender/Operational": 16948,
+  "Security": 91347,
+  "System": 40783
+ },
+ "events_per_channel_event_id": {
+  "Microsoft-Windows-PowerShell/Operational:12039": 12,
+  "Microsoft-Windows-PowerShell/Operational:40961": 10129,
+  "Microsoft-Windows-PowerShell/Operational:40962": 10126,
+  "Microsoft-Windows-PowerShell/Operational:4100": 496,
+  "Microsoft-Windows-PowerShell/Operational:4102": 1,
+  "Microsoft-Windows-PowerShell/Operational:4103": 43,
+  "Microsoft-Windows-PowerShell/Operational:4104": 1160,
+  "Microsoft-Windows-PowerShell/Operational:53504": 10132,
+  "Microsoft-Windows-PowerShell/Operational:8193": 2,
+  "Microsoft-Windows-PowerShell/Operational:8194": 2,
+  "Microsoft-Windows-PowerShell/Operational:8195": 2,
+  "Microsoft-Windows-PowerShell/Operational:8196": 12,
+  "Microsoft-Windows-PowerShell/Operational:8197": 8,
+  "Microsoft-Windows-Windows Defender/Operational:1000": 527,
+  "Microsoft-Windows-Windows Defender/Operational:1001": 170,
+  "Microsoft-Windows-Windows Defender/Operational:1002": 357,
+  "Microsoft-Windows-Windows Defender/Operational:1011": 8,
+  "Microsoft-Windows-Windows Defender/Operational:1013": 181,
+  "Microsoft-Windows-Windows Defender/Operational:1116": 3,
+  "Microsoft-Windows-Windows Defender/Operational:1117": 2,
+  "Microsoft-Windows-Windows Defender/Operational:1150": 2819,
+  "Microsoft-Windows-Windows Defender/Operational:1151": 2820,
+  "Microsoft-Windows-Windows Defender/Operational:1152": 19,
+  "Microsoft-Windows-Windows Defender/Operational:2000": 1338,
+  "Microsoft-Windows-Windows Defender/Operational:2001": 13,
+  "Microsoft-Windows-Windows Defender/Operational:2002": 16,
+  "Microsoft-Windows-Windows Defender/Operational:2010": 2917,
+  "Microsoft-Windows-Windows Defender/Operational:2014": 12,
+  "Microsoft-Windows-Windows Defender/Operational:2050": 8,
+  "Microsoft-Windows-Windows Defender/Operational:5004": 4,
+  "Microsoft-Windows-Windows Defender/Operational:5007": 5734,
+  "Security:1100": 6,
+  "Security:4608": 6,
+  "Security:4616": 19,
+  "Security:4624": 1980,
+  "Security:4625": 24,
+  "Security:4634": 361,
+  "Security:4647": 4,
+  "Security:4648": 361,
+  "Security:4672": 1625,
+  "Security:4688": 79,
+  "Security:4696": 6,
+  "Security:4738": 34,
+  "Security:4797": 18,
+  "Security:4798": 31640,
+  "Security:4799": 820,
+  "Security:4826": 6,
+  "Security:4902": 6,
+  "Security:4904": 11,
+  "Security:4905": 11,
+  "Security:4907": 7472,
+  "Security:5024": 6,
+  "Security:5033": 6,
+  "Security:5058": 89,
+  "Security:5059": 106,
+  "Security:5061": 408,
+  "Security:5379": 46037,
+  "Security:5381": 10,
+  "Security:5382": 190,
+  "Security:6417": 6,
+  "System:0": 3270,
+  "System:1": 1648,
+  "System:10": 81,
+  "System:100": 3,
+  "System:10000": 4,
+  "System:10001": 119,
+  "System:10002": 4,
+  "System:10005": 56,
+  "System:10010": 188,
+  "System:10016": 970,
+  "System:101": 4,
+  "System:10100": 4,
+  "System:10118": 247,
+  "System:1014": 30,
+  "System:1025": 81,
+  "System:1031": 1,
+  "System:1034": 4,
+  "System:1038": 180,
+  "System:1041": 180,
+  "System:1046": 161,
+  "System:105": 339,
+  "System:107": 509,
+  "System:1074": 79,
+  "System:109": 79,
+  "System:11": 132,
+  "System:111": 56,
+  "System:112": 1076,
+  "System:113": 56,
+  "System:114": 1,
+  "System:117": 1,
+  "System:12": 329,
+  "System:125": 81,
+  "System:1282": 81,
+  "System:129": 81,
+  "System:13": 79,
+  "System:130": 409,
+  "System:131": 409,
+  "System:134": 95,
+  "System:14": 81,
+  "System:15": 169,
+  "System:1500": 27,
+  "System:15007": 23,
+  "System:15008": 23,
+  "System:153": 81,
+  "System:156": 81,
+  "System:157": 6,
+  "System:158": 257,
+  "System:16": 2190,
+  "System:165": 81,
+  "System:167": 81,
+  "System:16962": 81,
+  "System:16977": 82,
+  "System:16983": 82,
+  "System:17": 506,
+  "System:172": 81,
+  "System:18": 696,
+  "System:1808": 53,
+  "System:187": 5,
+  "System:19": 847,
+  "System:2": 465,
+  "System:20": 549,
+  "System:20003": 11,
+  "System:2042": 36,
+  "System:219": 247,
+  "System:22": 1,
+  "System:23": 81,
+  "System:238": 81,
+  "System:24": 380,
+  "System:24576": 4,
+  "System:24577": 4,
+  "System:24578": 3,
+  "System:24579": 1,
+  "System:25": 345,
+  "System:25089": 1,
+  "System:26": 5,
+  "System:267": 81,
+  "System:27": 182,
+  "System:277": 81,
+  "System:28": 3266,
+  "System:29": 902,
+  "System:3": 96,
+  "System:30": 181,
+  "System:32": 182,
+  "System:33": 101,
+  "System:34": 81,
+  "System:35": 58,
+  "System:36": 84,
+  "System:37": 1093,
+  "System:4": 15,
+  "System:4000": 81,
+  "System:4001": 79,
+  "System:4003": 9,
+  "System:41": 2,
+  "System:42": 509,
+  "System:4227": 1,
+  "System:4231": 14,
+  "System:4266": 47,
+  "System:43": 1156,
+  "System:44": 1158,
+  "System:4500": 7,
+  "System:4501": 8,
+  "System:5": 682,
+  "System:50036": 162,
+  "System:50037": 79,
+  "System:50103": 81,
+  "System:50104": 79,
+  "System:50105": 79,
+  "System:50106": 79,
+  "System:51": 162,
+  "System:51046": 81,
+  "System:51047": 79,
+  "System:51057": 315,
+  "System:521": 162,
+  "System:524": 6,
+  "System:55": 2592,
+  "System:566": 3506,
+  "System:577": 79,
+  "System:578": 20,
+  "System:6": 1286,
+  "System:6005": 81,
+  "System:6006": 79,
+  "System:6008": 2,
+  "System:6009": 81,
+  "System:6013": 162,
+  "System:6156": 81,
+  "System:6166": 32,
+  "System:7001": 53,
+  "System:7002": 51,
+  "System:7023": 28,
+  "System:7026": 81,
+  "System:7031": 24,
+  "System:7034": 10,
+  "System:7036": 162,
+  "System:7040": 1182,
+  "System:7043": 3,
+  "System:7045": 572,
+  "System:98": 222
+ },
+ "per_host_day": [
+  {
+   "host_day": 1,
+   "events": 1814,
+   "findings": 0
+  },
+  {
+   "host_day": 2,
+   "events": 0,
+   "findings": 0
+  },
+  {
+   "host_day": 3,
+   "events": 5300,
+   "findings": 0
+  },
+  {
+   "host_day": 4,
+   "events": 13483,
+   "findings": 4
+  },
+  {
+   "host_day": 5,
+   "events": 15074,
+   "findings": 1
+  },
+  {
+   "host_day": 6,
+   "events": 25906,
+   "findings": 17
+  },
+  {
+   "host_day": 7,
+   "events": 30365,
+   "findings": 8
+  },
+  {
+   "host_day": 8,
+   "events": 9091,
+   "findings": 7
+  },
+  {
+   "host_day": 9,
+   "events": 8509,
+   "findings": 3
+  }
+ ],
+ "rules": {
+  "H13": {
+   "level": "medium",
+   "findings": 6,
+   "on_host_days": 6,
+   "outside_host_days": 0,
+   "labels": {
+    "unexplained": 6
+   }
+  },
+  "H6": {
+   "level": "low",
+   "findings": 330,
+   "on_host_days": 4,
+   "outside_host_days": 326,
+   "labels": {
+    "unexplained": 330
+   }
+  },
+  "sigma:1139d2e2-84b1-4226-b445-354492eba8ba": {
+   "level": "medium",
+   "findings": 32,
+   "on_host_days": 29,
+   "outside_host_days": 3,
+   "labels": {
+    "unexplained": 32
+   }
+  },
+  "sigma:61d0475c-173f-4844-86f7-f3eebae1c66b": {
+   "level": "medium",
+   "findings": 2,
+   "on_host_days": 1,
+   "outside_host_days": 1,
+   "labels": {
+    "unexplained": 2
+   }
+  }
+ },
+ "sigma_pool": {
+  "release": "r2026-07-01",
+  "candidates": 544,
+  "excluded": {
+   "logsource": 862,
+   "technique": 1715,
+   "conversion_failed": 1,
+   "status": 180
+  }
+ },
+ "coverage": {
+  "H1": {
+   "status": "visible"
+  },
+  "H2": {
+   "status": "visible"
+  },
+  "H3": {
+   "status": "unconfirmed",
+   "reason": "no_events_seen"
+  },
+  "H4": {
+   "status": "unconfirmed",
+   "reason": "no_events_seen"
+  },
+  "H5": {
+   "status": "visible"
+  },
+  "H6": {
+   "status": "visible"
+  },
+  "H7": {
+   "status": "unconfirmed",
+   "reason": "no_events_seen"
+  },
+  "H8": {
+   "status": "unconfirmed",
+   "reason": "no_events_seen"
+  },
+  "H9": {
+   "status": "visible"
+  },
+  "H10": {
+   "status": "visible"
+  },
+  "H11": {
+   "status": "visible"
+  },
+  "H12": {
+   "status": "not_visible",
+   "reason": "command_line_not_logged"
+  },
+  "H13": {
+   "status": "visible"
+  }
+ },
+ "sigma_visibility": {
+  "sigma:002bdb95-0cf1-46a6-9e08-d38c128a6127": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:00d49ed5-4491-4271-a8db-650a4ef6f8c1": {
+   "status": "visible"
+  },
+  "sigma:0152550d-3a26-4efd-9f0e-54a0b28ae2f3": {
+   "status": "visible"
+  },
+  "sigma:02030f2f-6199-49ec-b258-ea71b07e03dc": {
+   "status": "visible"
+  },
+  "sigma:023394c4-29d5-46ab-92b8-6a534c6f447b": {
+   "status": "visible"
+  },
+  "sigma:023c654f-8f16-44d9-bb2b-00ff36a62af9": {
+   "status": "visible"
+  },
+  "sigma:02773bed-83bf-469f-b7ff-e676e7d78bab": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:02b64f1b-3f33-4e67-aede-ef3b0a5a8fcf": {
+   "status": "visible"
+  },
+  "sigma:0372e1f9-0fd2-40f7-be1b-a7b2b848fa7b": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:03cc0c25-389f-4bf8-b48d-11878079f1ca": {
+   "status": "visible"
+  },
+  "sigma:03d83090-8cba-44a0-b02f-0b756a050306": {
+   "status": "visible"
+  },
+  "sigma:05296024-fe8a-4baf-8f3d-9a5f5624ceb2": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:056c7317-9a09-4bd4-9067-d051312752ea": {
+   "status": "visible"
+  },
+  "sigma:058f4380-962d-40a5-afce-50207d36d7e2": {
+   "status": "visible"
+  },
+  "sigma:05b2aa93-1210-42c8-8d9a-2fcc13b284f5": {
+   "status": "visible"
+  },
+  "sigma:05c36dd6-79d6-4a9a-97da-3db20298ab2d": {
+   "status": "visible"
+  },
+  "sigma:06125661-3814-4e03-bfa2-1e4411c60ac3": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:07aa184a-870d-413d-893a-157f317f6f58": {
+   "status": "visible"
+  },
+  "sigma:07ad2ea8-6a55-4ac6-bf3e-91b8e59676eb": {
+   "status": "visible"
+  },
+  "sigma:07e3cb2c-0608-410d-be4b-1511cb1a0448": {
+   "status": "visible"
+  },
+  "sigma:08249dc0-a28d-4555-8ba5-9255a198e08c": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:087790e3-3287-436c-bccf-cbd0184a7db1": {
+   "status": "visible"
+  },
+  "sigma:092bc4b9-3d1d-43b4-a6b4-8c8acd83522f": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:09576804-7a05-458e-a817-eb718ca91f54": {
+   "status": "visible"
+  },
+  "sigma:09706624-b7f6-455d-9d02-adee024cee1d": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:0a13e132-651d-11eb-ae93-0242ac130002": {
+   "status": "visible"
+  },
+  "sigma:0a74c5a9-1b71-4475-9af2-7829d320d5c2": {
+   "status": "visible"
+  },
+  "sigma:0a99eb3e-1617-41bd-b095-13dc767f3def": {
+   "status": "visible"
+  },
+  "sigma:0adfbc14-0ed1-11eb-adc1-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:0bcfabcb-7929-47f4-93d6-b33fb67d34d1": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:0c718a5e-4284-4fb9-b4d9-b9a50b3a1974": {
+   "status": "visible"
+  },
+  "sigma:0cb8d736-995d-4ce7-a31e-1e8d452a1459": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:0d5675be-bc88-4172-86d3-1e96a4476536": {
+   "status": "visible"
+  },
+  "sigma:0dba975d-a193-4ed1-a067-424df57570d1": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:0e8cfe08-02c9-4815-a2f8-0d157b7ed33e": {
+   "status": "visible"
+  },
+  "sigma:0e9e6c63-1350-48c4-9fa1-7ccb235edc68": {
+   "status": "visible"
+  },
+  "sigma:0eb46774-f1ab-4a74-8238-1155855f2263": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:0f017df3-8f5a-414f-ad6b-24aff1128278": {
+   "status": "visible"
+  },
+  "sigma:0f0450f3-8b47-441e-a31b-15a91dc243e2": {
+   "status": "visible"
+  },
+  "sigma:100ef69e-3327-481c-8e5c-6d80d9507556": {
+   "status": "visible"
+  },
+  "sigma:1139d2e2-84b1-4226-b445-354492eba8ba": {
+   "status": "visible"
+  },
+  "sigma:115fdba9-f017-42e6-84cf-d5573bf2ddf8": {
+   "status": "visible"
+  },
+  "sigma:1193d960-2369-499f-a158-7b50a31df682": {
+   "status": "visible"
+  },
+  "sigma:11b52f18-aaec-4d60-9143-5dd8cc4706b9": {
+   "status": "visible"
+  },
+  "sigma:1228f8e2-7e79-4dea-b0ad-c91f1d5016c1": {
+   "status": "visible"
+  },
+  "sigma:12f6b752-042d-483e-bf9c-915a6d06ad75": {
+   "status": "visible"
+  },
+  "sigma:1321dc4e-a1fe-481d-a016-52c45f0c8b4f": {
+   "status": "visible"
+  },
+  "sigma:138d3531-8793-4f50-a2cd-f291b2863d78": {
+   "status": "visible"
+  },
+  "sigma:13acf386-b8c6-4fe0-9a6e-c4756b974698": {
+   "status": "visible"
+  },
+  "sigma:13e6fe51-d478-4c7e-b0f2-6da9b400a829": {
+   "status": "visible"
+  },
+  "sigma:1412aa78-a24c-4abd-83df-767dfb2c5bbe": {
+   "status": "visible"
+  },
+  "sigma:1444443e-6757-43e4-9ea4-c8fc705f79a2": {
+   "status": "visible"
+  },
+  "sigma:14bcba49-a428-42d9-b943-e2ce0f0f7ae6": {
+   "status": "visible"
+  },
+  "sigma:14c71865-6cd3-44ae-adaa-1db923fae5f2": {
+   "status": "visible"
+  },
+  "sigma:15619216-e993-4721-b590-4c520615a67d": {
+   "status": "visible"
+  },
+  "sigma:160d2780-31f7-4922-8b3a-efce30e63e96": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:166e9c50-8cd9-44af-815d-d1f0c0e90dde": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:16b37b70-6fcf-4814-a092-c36bd3aafcbd": {
+   "status": "visible"
+  },
+  "sigma:175997c5-803c-4b08-8bb0-70b099f47595": {
+   "status": "visible"
+  },
+  "sigma:17769c90-230e-488b-a463-e05c08e9d48f": {
+   "status": "visible"
+  },
+  "sigma:17a1be64-8d88-40bf-b5ff-a4f7a50ebcc8": {
+   "status": "visible"
+  },
+  "sigma:17e53739-a1fc-4a62-b1b9-87711c2d5e44": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:1816994b-42e1-4fb1-afd2-134d88184f71": {
+   "status": "visible"
+  },
+  "sigma:185d7418-f250-42d0-b72e-0c8b70661e93": {
+   "status": "visible"
+  },
+  "sigma:18988e1b-9087-4f8a-82fe-0414dce49878": {
+   "status": "visible"
+  },
+  "sigma:19b08b1c-861d-4e75-a1ef-ea0c1baf202b": {
+   "status": "visible"
+  },
+  "sigma:1a0a2ff1-611b-4dac-8216-8a7b47c618a6": {
+   "status": "visible"
+  },
+  "sigma:1a31b18a-f00c-4061-9900-f735b96c99fc": {
+   "status": "visible"
+  },
+  "sigma:1a42dfa6-6cb2-4df9-9b48-295be477e835": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:1a433e1d-03d2-47a6-8063-ece992cf4e73": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:1ac8666b-046f-4201-8aba-1951aaec03a3": {
+   "status": "visible"
+  },
+  "sigma:1b2ae822-6fe1-43ba-aa7c-d1a3b3d1d5f2": {
+   "status": "visible"
+  },
+  "sigma:1b9dc62e-6e9e-42a3-8990-94d7a10007f7": {
+   "status": "visible"
+  },
+  "sigma:1bbf25b9-8038-4154-a50b-118f2a32be27": {
+   "status": "visible"
+  },
+  "sigma:1c0e41cd-21bb-4433-9acc-4a2cd6367b9b": {
+   "status": "visible"
+  },
+  "sigma:1c373b6d-76ce-4553-997d-8c1da9a6b5f5": {
+   "status": "visible"
+  },
+  "sigma:1cfac73c-be78-4f9a-9b08-5bde0c3953ab": {
+   "status": "visible"
+  },
+  "sigma:1d61f71d-59d2-479e-9562-4ff5f4ead16b": {
+   "status": "visible"
+  },
+  "sigma:1df8b3da-b0ac-4d8a-b7c7-6cb7c24160e4": {
+   "status": "visible"
+  },
+  "sigma:1ec65a5f-9473-4f12-97da-622044d6df21": {
+   "status": "visible"
+  },
+  "sigma:1edff897-9146-48d2-9066-52e8d8f80a2f": {
+   "status": "visible"
+  },
+  "sigma:1f49f2ab-26bc-48b3-96cc-dcffbc93eadf": {
+   "status": "visible"
+  },
+  "sigma:1fac1481-2dbc-48b2-9096-753c49b4ec71": {
+   "status": "visible"
+  },
+  "sigma:208748f7-881d-47ac-a29c-07ea84bf691d": {
+   "status": "visible"
+  },
+  "sigma:20e5497e-331c-4cd5-8d36-935f6e2a9a07": {
+   "status": "visible"
+  },
+  "sigma:214641c2-c579-4ecb-8427-0cf19df6842e": {
+   "status": "visible"
+  },
+  "sigma:21dd6d38-2b18-4453-9404-a0fe4a0cc288": {
+   "status": "visible"
+  },
+  "sigma:21f9162c-5f5d-4b01-89a8-b705bd7d10ab": {
+   "status": "visible"
+  },
+  "sigma:21ff4ca9-f13a-41ad-b828-0077b2af2e40": {
+   "status": "visible"
+  },
+  "sigma:241e802a-b65e-484f-88cd-c2dc10f9206d": {
+   "status": "visible"
+  },
+  "sigma:243de76f-4725-4f2e-8225-a8a69b15ad61": {
+   "status": "visible"
+  },
+  "sigma:24c8392b-aa3c-46b7-a545-43f71657fe98": {
+   "status": "visible"
+  },
+  "sigma:25676e10-2121-446e-80a4-71ff8506af47": {
+   "status": "visible"
+  },
+  "sigma:259a9cdf-c4dd-4fa2-b243-2269e5ab18a2": {
+   "status": "visible"
+  },
+  "sigma:25b9c01c-350d-4b95-bed1-836d04a4f324": {
+   "status": "visible"
+  },
+  "sigma:25eabf56-22f0-4915-a1ed-056b8dae0a68": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:26481afe-db26-4228-b264-25a29fe6efc7": {
+   "status": "visible"
+  },
+  "sigma:272e55a4-9e6b-4211-acb6-78f51f0b1b40": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:27aec9c9-dbb0-4939-8422-1742242471d0": {
+   "status": "visible"
+  },
+  "sigma:28208707-fe31-437f-9a7f-4b1108b94d2e": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:295c9289-acee-4503-a571-8eacaef36b28": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:29fd07fc-9cfd-4331-b7fd-cc18dfa21052": {
+   "status": "visible"
+  },
+  "sigma:2b30fa36-3a18-402f-a22d-bf4ce2189f35": {
+   "status": "visible"
+  },
+  "sigma:2c4523d5-d481-4ed0-8ec3-7fbf0cb41a75": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:2c6bea3a-ef58-4f2e-a775-4928f6b7c58a": {
+   "status": "visible"
+  },
+  "sigma:2ddef153-167b-4e89-86b6-757a9e65dcac": {
+   "status": "visible"
+  },
+  "sigma:2e4e488a-6164-4811-9ea1-f960c7359c40": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:2f211361-7dce-442d-b78a-c04039677378": {
+   "status": "visible"
+  },
+  "sigma:2f78da12-f7c7-430b-8b19-a28f269b77a3": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:2f974656-6d83-4059-bbdf-68ac5403422f": {
+   "status": "visible"
+  },
+  "sigma:304afd73-55a5-4bb9-8c21-0b1fc84ea9e4": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:30e92f50-bb5a-4884-98b5-d20aa80f3d7a": {
+   "status": "visible"
+  },
+  "sigma:30edb182-aa75-42c0-b0a9-e998bb29067c": {
+   "status": "visible"
+  },
+  "sigma:31c51af6-e7aa-4da7-84d4-8f32cc580af2": {
+   "status": "visible"
+  },
+  "sigma:31e124fb-5dc4-42a0-83b3-44a69c77b271": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:327f48c1-a6db-4eb8-875a-f6981f1b0183": {
+   "status": "visible"
+  },
+  "sigma:333cdbe8-27bb-4246-bf82-b41a0dca4b70": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:3371f518-5fe3-4cf6-a14b-2a0ae3fd8a4f": {
+   "status": "visible"
+  },
+  "sigma:360a1340-398a-46b6-8d06-99b905dc69d2": {
+   "status": "visible"
+  },
+  "sigma:36210e0d-5b19-485d-a087-c096088885f0": {
+   "status": "visible"
+  },
+  "sigma:363eccc0-279a-4ccf-a3ab-24c2e63b11fb": {
+   "status": "visible"
+  },
+  "sigma:3711eee4-a808-4849-8a14-faf733da3612": {
+   "status": "visible"
+  },
+  "sigma:37774c23-25a1-4adb-bb6d-8bb9fd59c0f8": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:37dc5463-f7e3-4f61-ad76-ba59cd02a651": {
+   "status": "visible"
+  },
+  "sigma:38879043-7e1e-47a9-8d46-6bec88e201df": {
+   "status": "visible"
+  },
+  "sigma:39019a4e-317f-4ce3-ae63-309a8c6b53c5": {
+   "status": "visible"
+  },
+  "sigma:39698b3f-da92-4bc6-bfb5-645a98386e45": {
+   "status": "visible"
+  },
+  "sigma:39b64854-5497-4b57-a448-40977b8c9679": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:3a6586ad-127a-4d3b-a677-1e6eacdf8fde": {
+   "status": "visible"
+  },
+  "sigma:3a734d25-df5c-4b99-8034-af1ddb5883a4": {
+   "status": "visible"
+  },
+  "sigma:3aff0be0-7802-4a7e-a4fa-c60c74bc5e1d": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:3b6ab547-8ec2-4991-b9d2-2b06702a48d7": {
+   "status": "visible"
+  },
+  "sigma:3b8e5084-4de9-449a-a40d-0e11014f2e2d": {
+   "status": "visible"
+  },
+  "sigma:3c7d1587-3b13-439f-9941-7d14313dbdfe": {
+   "status": "visible"
+  },
+  "sigma:3ceb2083-a27f-449a-be33-14ec1b7cc973": {
+   "status": "visible"
+  },
+  "sigma:3da70954-0f2c-4103-adff-b7440368f50e": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:402e1e1d-ad59-47b6-bf80-1ee44985b3a7": {
+   "status": "visible"
+  },
+  "sigma:403c2cc0-7f6b-4925-9423-bfa573bed7eb": {
+   "status": "visible"
+  },
+  "sigma:41025fd7-0466-4650-a813-574aaacbe7f4": {
+   "status": "visible"
+  },
+  "sigma:41421f44-58f9-455d-838a-c398859841d4": {
+   "status": "visible"
+  },
+  "sigma:41d1058a-aea7-4952-9293-29eaaf516465": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:41d40bff-377a-43e2-8e1b-2e543069e079": {
+   "status": "visible"
+  },
+  "sigma:42205c73-75c8-4a63-9db1-e3782e06fda0": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:424273ea-7cf8-43a6-b712-375f925e481f": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:42a5f1e7-9603-4f6d-97ae-3f37d130d794": {
+   "status": "visible"
+  },
+  "sigma:42a993dd-bb3e-48c8-b372-4d6684c4106c": {
+   "status": "visible"
+  },
+  "sigma:431a1fdb-4799-4f3b-91c3-a683b003fc49": {
+   "status": "visible"
+  },
+  "sigma:438025f9-5856-4663-83f7-52f878a70a50": {
+   "status": "visible"
+  },
+  "sigma:43d91656-a9b2-4541-b7e2-6a9bd3a13f4e": {
+   "status": "visible"
+  },
+  "sigma:43e32da2-fdd0-4156-90de-50dfd62636f9": {
+   "status": "visible"
+  },
+  "sigma:43fa5350-db63-4b8f-9a01-789a427074e1": {
+   "status": "visible"
+  },
+  "sigma:44143844-0631-49ab-97a0-96387d6b2d7c": {
+   "status": "visible"
+  },
+  "sigma:44e24481-6202-4c62-9127-5a0ae8e3fe3d": {
+   "status": "visible"
+  },
+  "sigma:452bce90-6fb0-43cc-97a5-affc283139b3": {
+   "status": "visible"
+  },
+  "sigma:460479f3-80b7-42da-9c43-2cc1d54dbccd": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:46123129-1024-423e-9fae-43af4a0fa9a5": {
+   "status": "visible"
+  },
+  "sigma:46a68649-f218-4f86-aea1-16a759d81820": {
+   "status": "visible"
+  },
+  "sigma:4720b7df-40c3-48fd-bbdf-fd4b3c464f0d": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:47e0852a-cf81-4494-a8e6-31864f8c86ed": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:487c7524-f892-4054-b263-8a0ace63fc25": {
+   "status": "visible"
+  },
+  "sigma:48917adc-a28e-4f5d-b729-11e75da8941f": {
+   "status": "visible"
+  },
+  "sigma:48a61b29-389f-4032-b317-b30de6b95314": {
+   "status": "visible"
+  },
+  "sigma:48bbc537-b652-4b4e-bd1d-281172df448f": {
+   "status": "visible"
+  },
+  "sigma:48bfd177-7cf2-412b-ad77-baf923489e82": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:4916a35e-bfc4-47d0-8e25-a003d7067061": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:4931188c-178e-4ee7-a348-39e8a7a56821": {
+   "status": "visible"
+  },
+  "sigma:49329257-089d-46e6-af37-4afce4290685": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:49e5bc24-8b86-49f1-b743-535f332c2856": {
+   "status": "visible"
+  },
+  "sigma:4a6713f6-3331-11ed-a261-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:4beb6ae0-f85b-41e2-8f18-8668abc8af78": {
+   "status": "visible"
+  },
+  "sigma:4bf943c6-5146-4273-98dd-e958fd1e3abf": {
+   "status": "visible"
+  },
+  "sigma:4c54ba8f-73d2-4d40-8890-d9cf1dca3d30": {
+   "status": "visible"
+  },
+  "sigma:4d431012-2ab5-4db7-a84e-b29809da2172": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:4d7cda18-1b12-4e52-b45c-d28653210df8": {
+   "status": "visible"
+  },
+  "sigma:4d7f1827-1637-4def-8d8a-fd254f9454df": {
+   "status": "visible"
+  },
+  "sigma:4e19528a-f081-40dd-be09-90c39352bd64": {
+   "status": "visible"
+  },
+  "sigma:4edf51e1-cb83-4e1a-bc39-800e396068e3": {
+   "status": "visible"
+  },
+  "sigma:4f154fb6-27d1-4813-a759-78b93e0b9c48": {
+   "status": "visible"
+  },
+  "sigma:4fcac6eb-0287-4090-8eea-2602e4c20040": {
+   "status": "visible"
+  },
+  "sigma:51cbac1e-eee3-4a90-b1b7-358efb81fa0a": {
+   "status": "visible"
+  },
+  "sigma:51e33403-2a37-4d66-a574-1fda1782cc31": {
+   "status": "visible"
+  },
+  "sigma:526cc8bc-1cdc-48ad-8b26-f19bff969cec": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:52cad028-0ff0-4854-8f67-d25dfcbc78b4": {
+   "status": "visible"
+  },
+  "sigma:53ba33fd-3a50-4468-a5ef-c583635cfa92": {
+   "status": "visible"
+  },
+  "sigma:54f0434b-726f-48a1-b2aa-067df14516e4": {
+   "status": "visible"
+  },
+  "sigma:56c217c3-2de2-479b-990f-5c109ba8458f": {
+   "status": "visible"
+  },
+  "sigma:575dce0c-8139-4e30-9295-1ee75969f7fe": {
+   "status": "visible"
+  },
+  "sigma:587254ee-a24b-4335-b3cd-065c0f1f4baa": {
+   "status": "visible"
+  },
+  "sigma:58cb02d5-78ce-4692-b3e1-dce850aae41a": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:590a5f4c-6c8c-4f10-8307-89afe9453a9d": {
+   "status": "visible"
+  },
+  "sigma:59e938ff-0d6d-4dc3-b13f-36cc28734d4e": {
+   "status": "visible"
+  },
+  "sigma:5a105d34-05fc-401e-8553-272b45c1522d": {
+   "status": "visible"
+  },
+  "sigma:5b16df71-8615-4f7f-ac9b-6c43c0509e61": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:5b40a734-99b6-4b98-a1d0-1cea51a08ab2": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:5b80a791-ad9b-4b75-bcc1-ad4e1e89c200": {
+   "status": "visible"
+  },
+  "sigma:5bed80b6-b3e8-428e-a3ae-d3c757589e41": {
+   "status": "visible"
+  },
+  "sigma:5cddf373-ef00-4112-ad72-960ac29bac34": {
+   "status": "visible"
+  },
+  "sigma:5de03871-5d46-4539-a82d-3aa992a69a83": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:5e3cc4d8-3e68-43db-8656-eaaeefdec9cc": {
+   "status": "visible"
+  },
+  "sigma:5e95028c-5229-4214-afae-d653d573d0ec": {
+   "status": "visible"
+  },
+  "sigma:5e993621-67d4-488a-b9ae-b420d08b96cb": {
+   "status": "visible"
+  },
+  "sigma:5f699bc5-5446-4a4a-a0b7-5ef2885a3eb4": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:5f9c7f1a-7c21-4c39-b2f3-8d8006e0e51f": {
+   "status": "visible"
+  },
+  "sigma:612e47e9-8a59-43a6-b404-f48683f45bd6": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:614cf376-6651-47c4-9dcc-6b9527f749f4": {
+   "status": "visible"
+  },
+  "sigma:61a7697c-cb79-42a8-a2ff-5f0cdfae0130": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:61d0475c-173f-4844-86f7-f3eebae1c66b": {
+   "status": "visible"
+  },
+  "sigma:62b20d44-1546-4e61-afce-8e175eb9473c": {
+   "status": "visible"
+  },
+  "sigma:62b7ccc9-23b4-471e-aa15-6da3663c4d59": {
+   "status": "visible"
+  },
+  "sigma:6385697e-9f1b-40bd-8817-f4a91f40508e": {
+   "status": "visible"
+  },
+  "sigma:639c9081-f482-47d3-a0bd-ddee3d4ecd76": {
+   "status": "visible"
+  },
+  "sigma:63e3365d-4824-42d8-8b82-e56810fefa0c": {
+   "status": "visible"
+  },
+  "sigma:641a4bfb-c017-44f7-800c-2aee0184ce9b": {
+   "status": "visible"
+  },
+  "sigma:647c7b9e-d784-4fda-b9a0-45c565a7b729": {
+   "status": "visible"
+  },
+  "sigma:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819": {
+   "status": "visible"
+  },
+  "sigma:64e8e417-c19a-475a-8d19-98ea705394cc": {
+   "status": "visible"
+  },
+  "sigma:65236ec7-ace0-4f0c-82fd-737b04fd4dcb": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:6676896b-2cce-422d-82af-5a1abe65e241": {
+   "status": "visible"
+  },
+  "sigma:678eb5f4-8597-4be6-8be7-905e4234b53a": {
+   "status": "visible"
+  },
+  "sigma:67f113fa-e23d-4271-befa-30113b3e08b1": {
+   "status": "visible"
+  },
+  "sigma:686c0b4b-9dd3-4847-9077-d6c1bbe36fcb": {
+   "status": "visible"
+  },
+  "sigma:692f0bec-83ba-4d04-af7e-e884a96059b6": {
+   "status": "visible"
+  },
+  "sigma:6a5f68d1-c4b5-46b9-94ee-5324892ea939": {
+   "status": "visible"
+  },
+  "sigma:6bfb8fa7-b2e7-4f6c-8d9d-824e5d06ea9e": {
+   "status": "visible"
+  },
+  "sigma:6c0a7755-6d31-44fa-80e1-133e57752680": {
+   "status": "visible"
+  },
+  "sigma:6c130acd-0adb-4545-bcc4-2e85d0883c9a": {
+   "status": "visible"
+  },
+  "sigma:6c6c6282-7671-4fe9-a0ce-a2dcebdc342b": {
+   "status": "visible"
+  },
+  "sigma:6c8fbee5-dee8-49bc-851d-c3142d02aa47": {
+   "status": "visible"
+  },
+  "sigma:6c96fc76-0eb1-11eb-adc1-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:6f535e01-ca1f-40be-ab8d-45b19c0c8b7f": {
+   "status": "visible"
+  },
+  "sigma:6f8b3439-a203-45dc-a88b-abf57ea15ccf": {
+   "status": "visible"
+  },
+  "sigma:6fe4aa1e-0531-4510-8be2-782154b73b48": {
+   "status": "visible"
+  },
+  "sigma:7034cbbb-cc55-4dc2-8dad-36c0b942e8f1": {
+   "status": "visible"
+  },
+  "sigma:70ad0861-d1fe-491c-a45f-fa48148a300d": {
+   "status": "visible"
+  },
+  "sigma:70f00d10-60b2-4f34-b9a0-dc3df3fe762a": {
+   "status": "visible"
+  },
+  "sigma:71c432c4-e4da-4eab-ba49-e60ea9a81bca": {
+   "status": "visible"
+  },
+  "sigma:72862bf2-0eb1-11eb-adc1-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:734f8d9b-42b8-41b2-bcf5-abaf49d5a3c8": {
+   "status": "visible"
+  },
+  "sigma:73a883d0-0348-4be4-a8d8-51031c2564f8": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:73e67340-0d25-11eb-adc1-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:74403157-20f5-415d-89a7-c505779585cf": {
+   "status": "visible"
+  },
+  "sigma:74a12f18-505c-4114-8d0b-8448dd5485c6": {
+   "status": "visible"
+  },
+  "sigma:74ad4314-482e-4c3e-b237-3f7ed3b9ca8d": {
+   "status": "visible"
+  },
+  "sigma:754ed792-634f-40ae-b3bc-e0448d33f695": {
+   "status": "visible"
+  },
+  "sigma:75578840-9526-4b2a-9462-af469a45e767": {
+   "status": "visible"
+  },
+  "sigma:7595ba94-cf3b-4471-aa03-4f6baa9e5fad": {
+   "status": "visible"
+  },
+  "sigma:75bfe6e6-cd8e-429e-91d3-03921e1d7962": {
+   "status": "visible"
+  },
+  "sigma:75f7a0e2-7154-4c4d-9eae-5cdb4e0a5c13": {
+   "status": "visible"
+  },
+  "sigma:779c8c12-0eb1-11eb-adc1-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:78aa1347-1517-4454-9982-b338d6df8343": {
+   "status": "visible"
+  },
+  "sigma:78d5cab4-557e-454f-9fb9-a222bd0d5edc": {
+   "status": "visible"
+  },
+  "sigma:79f4ede3-402e-41c8-bc3e-ebbf5f162581": {
+   "status": "visible"
+  },
+  "sigma:7a02e22e-b885-4404-b38b-1ddc7e65258a": {
+   "status": "visible"
+  },
+  "sigma:7a4d9232-92fc-404d-8ce1-4c92e7caf539": {
+   "status": "visible"
+  },
+  "sigma:7a922f1b-2635-4d6c-91ef-af228b198ad3": {
+   "status": "visible"
+  },
+  "sigma:7aaaf4b8-e47c-4295-92ee-6ed40a6f60c8": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:7b434893-c57d-4f41-908d-6a17bf1ae98f": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:7b449a5e-1db5-4dd0-a2dc-4e3a67282538": {
+   "status": "visible"
+  },
+  "sigma:7b544661-69fc-419f-9a59-82ccc328f205": {
+   "status": "visible"
+  },
+  "sigma:7bdde3bf-2a42-4c39-aa31-a92b3e17afac": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:7bdf2a7c-3acc-4091-9581-0a77dad1c5b5": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:7cff77e1-9663-46a3-8260-17f2e1aa9d0a": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c": {
+   "status": "visible"
+  },
+  "sigma:7d1aaf3d-4304-425c-b7c3-162055e0b3ab": {
+   "status": "visible"
+  },
+  "sigma:7d9263bd-dc47-4a58-bc92-5474abab390c": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:7d995e63-ec83-4aa3-89d5-8a17b5c87c86": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:7e9c7999-0f9b-4d4a-a6ed-af6d553d4af4": {
+   "status": "visible"
+  },
+  "sigma:7eedcc9d-9fdb-4d94-9c54-474e8affc0c7": {
+   "status": "visible"
+  },
+  "sigma:7f2954d2-99c2-4d42-a065-ca36740f187b": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:801bd44f-ceed-4eb6-887c-11544633c0aa": {
+   "status": "visible"
+  },
+  "sigma:8028c2c3-e25a-46e3-827f-bbb5abf181d7": {
+   "status": "visible"
+  },
+  "sigma:80b708f3-d034-40e4-a6c8-d23b7a7db3d1": {
+   "status": "visible"
+  },
+  "sigma:811f459f-9231-45d4-959a-0266c6311987": {
+   "status": "visible"
+  },
+  "sigma:81325ce1-be01-4250-944f-b4789644556f": {
+   "status": "visible"
+  },
+  "sigma:843544a7-56e0-4dcc-a44f-5cc266dd97d6": {
+   "status": "visible"
+  },
+  "sigma:846b866e-2a57-46ee-8e16-85fa92759be7": {
+   "status": "visible"
+  },
+  "sigma:846c7a87-8e14-4569-9d49-ecfd4276a01c": {
+   "status": "visible"
+  },
+  "sigma:847d5ff3-8a31-4737-a970-aeae8fe21765": {
+   "status": "visible"
+  },
+  "sigma:8518ed3d-f7c9-4601-a26c-f361a4256a0c": {
+   "status": "visible"
+  },
+  "sigma:85c312b7-f44d-4a51-a024-d671c40b49fc": {
+   "status": "visible"
+  },
+  "sigma:864403a1-36c9-40a2-a982-4c9a45f7d833": {
+   "status": "visible"
+  },
+  "sigma:86588b36-c6d3-465f-9cee-8f9093e07798": {
+   "status": "visible"
+  },
+  "sigma:86b896ba-ffa1-4fea-83e3-ee28a4c915c7": {
+   "status": "visible"
+  },
+  "sigma:87911521-7098-470b-a459-9a57fc80bdfd": {
+   "status": "visible"
+  },
+  "sigma:87e3c4e8-a6a8-4ad9-bb4f-46e7ff99a180": {
+   "status": "visible"
+  },
+  "sigma:88a22f69-62f9-4b8a-aa00-6b0212f2f05a": {
+   "status": "visible"
+  },
+  "sigma:88f680b8-070e-402c-ae11-d2914f2257f1": {
+   "status": "visible"
+  },
+  "sigma:89819aa4-bbd6-46bc-88ec-c7f7fe30efa6": {
+   "status": "visible"
+  },
+  "sigma:89ca78fd-b37c-4310-b3d3-81a023f83936": {
+   "status": "visible"
+  },
+  "sigma:89f75308-5b1b-4390-b2d8-d6b2340efaf8": {
+   "status": "visible"
+  },
+  "sigma:8a582fe2-0882-4b89-a82a-da6b2dc32937": {
+   "status": "visible"
+  },
+  "sigma:8a8379b8-780b-4dbf-b1e9-31c8d112fefb": {
+   "status": "visible"
+  },
+  "sigma:8b7273a4-ba5d-4d8a-b04f-11f2900d043a": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:8c521530-5169-495d-a199-0a3a881ad24e": {
+   "status": "visible"
+  },
+  "sigma:8c7090c3-e0a0-4944-bd08-08c3a0cecf79": {
+   "status": "visible"
+  },
+  "sigma:8ca7004b-e620-4ecb-870e-86129b5b8e75": {
+   "status": "visible"
+  },
+  "sigma:8d31a8ce-46b5-4dd6-bdc3-680931f1db86": {
+   "status": "visible"
+  },
+  "sigma:8d63dadf-b91b-4187-87b6-34a1114577ea": {
+   "status": "visible"
+  },
+  "sigma:8d7e392e-9b28-49e1-831d-5949c6281228": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:8e5c03fa-b7f0-11ea-b242-07e0576828d9": {
+   "status": "visible"
+  },
+  "sigma:8f0b1fb1-9bd4-4e74-8cdf-a8de4d2adfd0": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:8ff28fdd-e2fa-4dfa-aeda-ef3d61c62090": {
+   "status": "visible"
+  },
+  "sigma:8ffc5407-52e3-478f-9596-0a7371eafe13": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:90217a70-13fc-48e4-b3db-0d836c5824ac": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:919f2ef0-be2d-4a7a-b635-eb2b41fde044": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:9292293b-8496-4715-9db6-37028dcda4b3": {
+   "status": "visible"
+  },
+  "sigma:92a974db-ab84-457f-9ec0-55db83d7a825": {
+   "status": "visible"
+  },
+  "sigma:931b6802-d6a6-4267-9ffa-526f57f22aaf": {
+   "status": "visible"
+  },
+  "sigma:93d298a1-d28f-47f1-a468-d971e7796679": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:941e5c45-cda7-4864-8cea-bbb7458d194a": {
+   "status": "visible"
+  },
+  "sigma:94771a71-ba41-4b6e-a757-b531372eaab6": {
+   "status": "visible"
+  },
+  "sigma:95022b85-ff2a-49fa-939a-d7b8f56eeb9b": {
+   "status": "visible"
+  },
+  "sigma:954f0af7-62dd-418f-b3df-a84bc2c7a774": {
+   "status": "visible"
+  },
+  "sigma:958d81aa-8566-4cea-a565-59ccd4df27b0": {
+   "status": "visible"
+  },
+  "sigma:95eadcb2-92e4-4ed1-9031-92547773a6db": {
+   "status": "visible"
+  },
+  "sigma:966e4016-627f-44f7-8341-f394905c361f": {
+   "status": "visible"
+  },
+  "sigma:96b9f619-aa91-478f-bacb-c3e50f8df575": {
+   "status": "visible"
+  },
+  "sigma:970823b7-273b-460a-8afc-3a6811998529": {
+   "status": "visible"
+  },
+  "sigma:9719a8aa-401c-41af-8108-ced7ec9cd75c": {
+   "status": "visible"
+  },
+  "sigma:97805087-93ab-4203-b5cb-287cda6aecaa": {
+   "status": "visible"
+  },
+  "sigma:9801abb8-e297-4dbf-9fbd-57dde0e830ad": {
+   "status": "visible"
+  },
+  "sigma:98054878-5eab-434c-85d4-72d4e5a3361b": {
+   "status": "visible"
+  },
+  "sigma:992a6cae-db6a-43c8-9cec-76d7195c96fc": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:994cac2b-92c2-44bf-8853-14f6ca39fbda": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:999e8307-a775-4d5f-addc-4855632335be": {
+   "status": "visible"
+  },
+  "sigma:99b7460d-c9f1-40d7-a316-1f36f61d52ee": {
+   "status": "visible"
+  },
+  "sigma:99b97608-3e21-4bfe-8217-2a127c396a0e": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:99c4658d-2c5e-4d87-828d-7c066ca537c3": {
+   "status": "visible"
+  },
+  "sigma:99cf1e02-00fb-4c0d-8375-563f978dfd37": {
+   "status": "visible"
+  },
+  "sigma:9a0b8719-cd3c-4f0a-90de-765a4cb3f5ed": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:9ac8b09b-45de-4a07-9da1-0de8c09304a3": {
+   "status": "visible"
+  },
+  "sigma:9b8d9203-4e0f-4cd9-bb06-4cc4ea6d0e9a": {
+   "status": "visible"
+  },
+  "sigma:9be34ad0-b6a7-4fbd-91cf-fc7ec1047f5f": {
+   "status": "visible"
+  },
+  "sigma:9c0295ce-d60d-40bd-bd74-84673b7592b1": {
+   "status": "visible"
+  },
+  "sigma:9c14c9fa-1a63-4a64-8e57-d19280559490": {
+   "status": "visible"
+  },
+  "sigma:9d8f9bb8-01af-4e15-a3a2-349071530530": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:9e2e51c5-c699-4794-ba5a-29f5da40ac0c": {
+   "status": "visible"
+  },
+  "sigma:9e716b33-63b2-46da-86a4-bd3c3b9b5dfb": {
+   "status": "visible"
+  },
+  "sigma:9e987c6c-4c1e-40d8-bd85-dd26fba8fdd6": {
+   "status": "visible"
+  },
+  "sigma:9eb99343-d336-4020-a3cd-67f3819e68ee": {
+   "status": "visible"
+  },
+  "sigma:9f383dc0-fdeb-4d56-acbc-9f9f4f8f20f3": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:9f4662ac-17ca-43aa-8f12-5d7b989d0101": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:9f9f92ba-5300-43a4-b435-87d1ee571688": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:9fc51a3c-81b3-4fa7-b35f-7c02cf10fd2d": {
+   "status": "visible"
+  },
+  "sigma:a0edd39f-a0c6-4c17-8141-261f958e8d8f": {
+   "status": "visible"
+  },
+  "sigma:a136cde0-61ad-4a61-9b82-8dc490e60dd2": {
+   "status": "visible"
+  },
+  "sigma:a1507d71-0b60-44f6-b17c-bf53220fdd88": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:a16980c2-0c56-4de0-9a79-17971979efdd": {
+   "status": "visible"
+  },
+  "sigma:a23791fe-8846-485a-b16b-ca691e1b03d4": {
+   "status": "visible"
+  },
+  "sigma:a238b5d0-ce2d-4414-a676-7a531b3d13d6": {
+   "status": "visible"
+  },
+  "sigma:a31eeaed-3fd5-478e-a8ba-e62c6b3f9ecc": {
+   "status": "visible"
+  },
+  "sigma:a34f79a3-8e5f-4cc3-b765-de00695452c2": {
+   "status": "visible"
+  },
+  "sigma:a3ab73f1-bd46-4319-8f06-4b20d0617886": {
+   "status": "visible"
+  },
+  "sigma:a4c90ea1-2634-4ca0-adbb-35eae169b6fc": {
+   "status": "visible"
+  },
+  "sigma:a4e3d776-f12e-42c2-8510-9e6ed1f43ec3": {
+   "status": "visible"
+  },
+  "sigma:a5a30a6e-75ca-4233-8b8c-42e0f2037d3b": {
+   "status": "visible"
+  },
+  "sigma:a5c7a43f-6009-4a8c-80c5-32abf1c53ecc": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:a62298a3-1fe0-422f-9a68-ffbcbc5a123d": {
+   "status": "visible"
+  },
+  "sigma:a62b37e0-45d3-48d9-a517-90c1a1b0186b": {
+   "status": "visible"
+  },
+  "sigma:a6a39bdb-935c-4f0a-ab77-35f4bbf44d33": {
+   "status": "visible"
+  },
+  "sigma:a746c9b8-a2fb-4ee5-a428-92bee9e99060": {
+   "status": "visible"
+  },
+  "sigma:a7df0e9e-91a5-459a-a003-4cde67c2ff5d": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:a7e6b1f9-8d2c-4f1e-9a7d-63e4c8a2bf4c": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:a7ee1722-c3c5-aeff-3212-c777e4733217": {
+   "status": "visible"
+  },
+  "sigma:a8f29a7b-b137-4446-80a0-b804272f3da2": {
+   "status": "visible"
+  },
+  "sigma:a95b9b42-1308-4735-a1af-abb1c5e6f5ac": {
+   "status": "visible"
+  },
+  "sigma:a982fc9c-6333-4ffb-a51d-addb04e8b529": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:aa0b3a82-eacc-4ec3-9150-b5a9a3e3f82f": {
+   "status": "visible"
+  },
+  "sigma:aa35a627-33fb-4d04-a165-d33b4afca3e8": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:aa3a6f94-890e-4e22-b634-ffdfd54792cc": {
+   "status": "visible"
+  },
+  "sigma:aa8e035d-7be4-48d3-a944-102aec04400d": {
+   "status": "visible"
+  },
+  "sigma:aaafa146-074c-11eb-adc1-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:aaf46cdc-934e-4284-b329-34aa701e3771": {
+   "status": "visible"
+  },
+  "sigma:ab4561b1-6c7e-48a7-ad08-087cfb9ce8f1": {
+   "status": "visible"
+  },
+  "sigma:ac175779-025a-4f12-98b0-acdaeb77ea85": {
+   "status": "visible"
+  },
+  "sigma:ac20ae82-8758-4f38-958e-b44a3140ca88": {
+   "status": "visible"
+  },
+  "sigma:acd74772-5f88-45c7-956b-6a7b36c294d2": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:ae2bdd58-0681-48ac-be7f-58ab4e593458": {
+   "status": "visible"
+  },
+  "sigma:ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71": {
+   "status": "visible"
+  },
+  "sigma:af491bca-e752-4b44-9c86-df5680533dbc": {
+   "status": "visible"
+  },
+  "sigma:af4c4609-5755-42fe-8075-4effb49f5d44": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:afd3df04-948d-46f6-ae44-25966c44b97f": {
+   "status": "visible"
+  },
+  "sigma:b1e5da3b-ca8e-4adf-915c-9921f3d85481": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:b222df08-0e07-11eb-adc1-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:b28e58e4-2a72-4fae-bdee-0fbe904db642": {
+   "status": "visible"
+  },
+  "sigma:b3512211-c67e-4707-bedc-66efc7848863": {
+   "status": "visible"
+  },
+  "sigma:b377ddab-502d-4519-9e8c-5590033d2d70": {
+   "status": "visible"
+  },
+  "sigma:b48492dc-c5ef-4572-8dff-32bc241c15c8": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:b5522a23-82da-44e5-9c8b-e10ed8955f88": {
+   "status": "visible"
+  },
+  "sigma:b64a026b-8deb-4c1d-92fd-98893209dff1": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:b66474aa-bd92-4333-a16c-298155b120df": {
+   "status": "visible"
+  },
+  "sigma:b6b49cd1-34d6-4ead-b1bf-176e9edba9a4": {
+   "status": "visible"
+  },
+  "sigma:b7155193-8a81-4d8f-805d-88de864ca50c": {
+   "status": "visible"
+  },
+  "sigma:b730a276-6b63-41b8-bcf8-55930c8fc6ee": {
+   "status": "visible"
+  },
+  "sigma:b7e2a8d4-74bb-4b78-adc9-3f92af2d4829": {
+   "status": "visible"
+  },
+  "sigma:b7ec41a4-042c-4f31-a5db-d0fcde9fa5c5": {
+   "status": "visible"
+  },
+  "sigma:b86f6dea-0b2f-41f5-bdcc-a057bd19cd6a": {
+   "status": "visible"
+  },
+  "sigma:b888e3f2-224d-4435-b00b-9dd66e9ea1f1": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:b92d1d19-f5c9-4ed6-bbd5-7476709dc389": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:b98a10af-1e1e-44a7-bab2-4cc026917648": {
+   "status": "visible"
+  },
+  "sigma:b98d0db6-511d-45de-ad02-e82a98729620": {
+   "status": "visible"
+  },
+  "sigma:b9d9cc83-380b-4ba3-8d8f-60c0e7e2930c": {
+   "status": "visible"
+  },
+  "sigma:b9f0e6f5-09b4-4358-bae4-08408705bd5c": {
+   "status": "visible"
+  },
+  "sigma:ba778144-5e3d-40cf-8af9-e28fb1df1e20": {
+   "status": "visible"
+  },
+  "sigma:bacf58c6-e199-4040-a94f-95dea0f1e45a": {
+   "status": "visible"
+  },
+  "sigma:bb58aa4a-b80b-415a-a2c0-2f65a4c81009": {
+   "status": "visible"
+  },
+  "sigma:bb780e0c-16cf-4383-8383-1e5471db6cf9": {
+   "status": "visible"
+  },
+  "sigma:bbb80e91-5746-4fbe-8898-122e2cafdbf4": {
+   "status": "visible"
+  },
+  "sigma:bc275be9-0bec-4d77-8c8f-281a2df6710f": {
+   "status": "visible"
+  },
+  "sigma:bc92ca75-cd42-4d61-9a37-9d5aa259c88b": {
+   "status": "visible"
+  },
+  "sigma:bedfc8ad-d1c7-4e37-a20e-e2b0dbee759c": {
+   "status": "visible"
+  },
+  "sigma:bf4fc428-dcc3-4bbd-99fe-2422aeee2544": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:bf72941a-cba0-41ea-b18c-9aca3925690d": {
+   "status": "visible"
+  },
+  "sigma:bf906d7b-7070-4642-8383-e404cf26eba5": {
+   "status": "visible"
+  },
+  "sigma:bf9e1387-b040-4393-9851-1598f8ecfae9": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:c0580559-a6bd-4ef6-b9b7-83703d98b561": {
+   "status": "visible"
+  },
+  "sigma:c1337eb8-921a-4b59-855b-4ba188ddcc42": {
+   "status": "visible"
+  },
+  "sigma:c1344fa2-323b-4d2e-9176-84b4d4821c88": {
+   "status": "visible"
+  },
+  "sigma:c260b6db-48ba-4b4a-a76f-2f67644e99d2": {
+   "status": "visible"
+  },
+  "sigma:c265cf08-3f99-46c1-8d59-328247057d57": {
+   "status": "visible"
+  },
+  "sigma:c2c76b77-32be-4d1f-82c9-7e544bdfe0eb": {
+   "status": "visible"
+  },
+  "sigma:c31364f7-8be6-4b77-8483-dd2b5a7b69a3": {
+   "status": "visible"
+  },
+  "sigma:c3dbbc9f-ef1d-470a-a90a-d343448d5875": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:c4eeeeae-89f4-43a7-8b48-8d1bdfa66c78": {
+   "status": "visible"
+  },
+  "sigma:c4ff1eac-84ad-44dd-a6fb-d56a92fc43a9": {
+   "status": "visible"
+  },
+  "sigma:c539afac-c12a-46ed-b1bd-5a5567c9f045": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:c5c00f49-b3f9-45a6-997e-cfdecc6e1967": {
+   "status": "visible"
+  },
+  "sigma:c6c56ada-612b-42d1-9a29-adad3c5c2c1e": {
+   "status": "visible"
+  },
+  "sigma:c6fb44c6-71f5-49e6-9462-1425d328aee3": {
+   "status": "visible"
+  },
+  "sigma:c72aca44-8d52-45ad-8f81-f96c4d3c755e": {
+   "status": "visible"
+  },
+  "sigma:c73124a7-3e89-44a3-bdc1-25fe4df754b1": {
+   "status": "visible"
+  },
+  "sigma:c7a74c80-ba5a-486e-9974-ab9e682bc5e4": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:c86133ad-4725-4bd0-8170-210788e0a7ba": {
+   "status": "visible"
+  },
+  "sigma:c8b00925-926c-47e3-beea-298fd563728e": {
+   "status": "visible"
+  },
+  "sigma:c947b146-0abc-4c87-9c64-b17e9d7274a2": {
+   "status": "visible"
+  },
+  "sigma:ca2092a1-c273-4878-9b4b-0d60115bf5ea": {
+   "status": "visible"
+  },
+  "sigma:ca8b77a9-d499-4095-b793-5d5f330d450e": {
+   "status": "visible"
+  },
+  "sigma:cafeeba3-01da-4ab4-b6c4-a31b1d9730c7": {
+   "status": "visible"
+  },
+  "sigma:cb062102-587e-4414-8efa-dbe3c7bf19c6": {
+   "status": "visible"
+  },
+  "sigma:cc08d590-8b90-413a-aff6-31d1a99678d7": {
+   "status": "visible"
+  },
+  "sigma:cc36992a-4671-4f21-a91d-6c2b72a2edf5": {
+   "status": "visible"
+  },
+  "sigma:cc7abbd0-762b-41e3-8a26-57ad50d2eea3": {
+   "status": "visible"
+  },
+  "sigma:cd0f7229-d16f-42de-8fe3-fba365fbcb3a": {
+   "status": "visible"
+  },
+  "sigma:cd1f961e-0b96-436b-b7c6-38da4583ec00": {
+   "status": "visible"
+  },
+  "sigma:cd219ff3-fa99-45d4-8380-a7d15116c6dc": {
+   "status": "visible"
+  },
+  "sigma:ce6e34ca-966d-41c9-8d93-5b06c8b97a06": {
+   "status": "visible"
+  },
+  "sigma:ce72ef99-22f1-43d4-8695-419dcb5d9330": {
+   "status": "visible"
+  },
+  "sigma:cea72823-df4d-4567-950c-0b579eaf0846": {
+   "status": "visible"
+  },
+  "sigma:d02e8cf5-6099-48cf-9bfc-1eec2d0c7b18": {
+   "status": "visible"
+  },
+  "sigma:d059842b-6b9d-4ed1-b5c3-5b89143c6ede": {
+   "status": "visible"
+  },
+  "sigma:d13c43f0-f66b-4279-8b2c-5912077c1780": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:d223b46b-5621-4037-88fe-fda32eead684": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:d29ada0f-af45-4f27-8f32-f7b77c3dbc4e": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:d2b749ee-4225-417e-b20e-a8d2193cbb84": {
+   "status": "visible"
+  },
+  "sigma:d3abac66-f11c-4ed0-8acb-50cc29c97eed": {
+   "status": "visible"
+  },
+  "sigma:d4498716-1d52-438f-8084-4a603157d131": {
+   "status": "visible"
+  },
+  "sigma:d52d2e87-eb03-4fac-961d-eb616da79788": {
+   "status": "visible"
+  },
+  "sigma:d5eb7432-fda4-4bba-a37f-ffa74d9ed639": {
+   "status": "visible"
+  },
+  "sigma:d67572a0-e2ec-45d6-b8db-c100d14b8ef2": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:d7662ff6-9e97-4596-a61d-9839e32dee8d": {
+   "status": "visible"
+  },
+  "sigma:d7a95147-145f-4678-b85d-d1ff4a3bb3f6": {
+   "status": "visible"
+  },
+  "sigma:d7bcd677-645d-4691-a8d4-7a5602b780d1": {
+   "status": "visible"
+  },
+  "sigma:d99b79d2-0a6f-4f46-ad8b-260b6e17f982": {
+   "status": "visible"
+  },
+  "sigma:db92dd33-a3ad-49cf-8c2c-608c3e30ace0": {
+   "status": "visible"
+  },
+  "sigma:dcd74b95-3f36-4ed9-9598-0490951643aa": {
+   "status": "visible"
+  },
+  "sigma:dcf2db1f-f091-425b-a821-c05875b8925a": {
+   "status": "visible"
+  },
+  "sigma:dd2a821e-3b07-4d3b-a9ac-929fe4c6ca0c": {
+   "status": "visible"
+  },
+  "sigma:dd80db93-6ec2-4f4c-a017-ad40da6ffe81": {
+   "status": "visible"
+  },
+  "sigma:de41232e-12e8-49fa-86bc-c05c7e722df9": {
+   "status": "visible"
+  },
+  "sigma:dee4af55-1f22-4e1d-a9d2-4bdc7ecb472a": {
+   "status": "visible"
+  },
+  "sigma:e0a41412-c69a-446f-8e6e-0e6d7483dad7": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:e0d6c087-2d1c-47fd-8799-3904103c5a98": {
+   "status": "visible"
+  },
+  "sigma:e0f8ab85-0ac9-423b-a73a-81b3c7b1aa97": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:e1118a8f-82f5-44b3-bb6b-8a284e5df602": {
+   "status": "visible"
+  },
+  "sigma:e1561947-b4e3-4a74-9bdd-83baed21bdb5": {
+   "status": "visible"
+  },
+  "sigma:e1693bc8-7168-4eab-8718-cdcaa68a1738": {
+   "status": "visible"
+  },
+  "sigma:e1aa95de-610a-427d-b9e7-9b46cfafbe6a": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:e218595b-bbe7-4ee5-8a96-f32a24ad3468": {
+   "status": "visible"
+  },
+  "sigma:e312efd0-35a1-407f-8439-b8d434b438a6": {
+   "status": "visible"
+  },
+  "sigma:e32d4572-9826-4738-b651-95fa63747e8a": {
+   "status": "visible"
+  },
+  "sigma:e3818659-5016-4811-a73c-dde4679169d2": {
+   "status": "visible"
+  },
+  "sigma:e4ed6030-ffe5-4e6a-8a8a-ab3c1ab9d94e": {
+   "status": "visible"
+  },
+  "sigma:e507feb7-5f73-4ef6-a970-91bb6f6d744f": {
+   "status": "visible"
+  },
+  "sigma:e5144106-8198-4f6e-bfc2-0a551cc8dd94": {
+   "status": "visible"
+  },
+  "sigma:e54f5149-6ba3-49cf-b153-070d24679126": {
+   "status": "visible"
+  },
+  "sigma:e55a5195-4724-480e-a77e-3ebe64bd3759": {
+   "status": "visible"
+  },
+  "sigma:e6c54d94-498c-4562-a37c-b469d8e9a275": {
+   "status": "visible"
+  },
+  "sigma:e6cb92b4-b470-4eb8-8a9d-d63e8583aae0": {
+   "status": "visible"
+  },
+  "sigma:e6ce8457-68b1-485b-9bdd-3c2b5d679aa9": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:e8a95b5e-c891-46e2-b33a-93937d3abc31": {
+   "status": "visible"
+  },
+  "sigma:e9c8808f-4cfb-4ba9-97d4-e5f3beaa244d": {
+   "status": "visible"
+  },
+  "sigma:e9f55347-2928-4c06-88e5-1a7f8169942e": {
+   "status": "visible"
+  },
+  "sigma:eb2d07d4-49cb-4523-801a-da002df36602": {
+   "status": "visible"
+  },
+  "sigma:ebdf49d8-b89c-46c9-8fdf-2c308406f6bd": {
+   "status": "visible"
+  },
+  "sigma:ec7c4e9b-9bc9-47c7-a32f-b53b598da642": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:ecbc5e16-58e0-4521-9c60-eb9a7ea4ad34": {
+   "status": "visible"
+  },
+  "sigma:ed5d72a6-f8f4-479d-ba79-02f6a80d7471": {
+   "status": "visible"
+  },
+  "sigma:ed74fe75-7594-4b4b-ae38-e38e3fd2eb23": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:ed965133-513f-41d9-a441-e38076a0798f": {
+   "status": "visible"
+  },
+  "sigma:edc2f8ae-2412-4dfd-b9d5-0c57727e70be": {
+   "status": "visible"
+  },
+  "sigma:ee218c12-627a-4d27-9e30-d6fb2fe22ed2": {
+   "status": "visible"
+  },
+  "sigma:ee5e119b-1f75-4b34-add8-3be976961e39": {
+   "status": "visible"
+  },
+  "sigma:ee9ca27c-9bd7-4cee-9b01-6e906be7cae3": {
+   "status": "visible"
+  },
+  "sigma:eee00933-a761-4cd0-be70-c42fe91731e7": {
+   "status": "visible"
+  },
+  "sigma:f0507c0f-a3a2-40f5-acc6-7f543c334993": {
+   "status": "visible"
+  },
+  "sigma:f0767f15-0fb3-44b9-851e-e8d9a6d0005d": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:f0b70adb-0075-43b0-9745-e82a1c608fcc": {
+   "status": "visible"
+  },
+  "sigma:f0f7be61-9cf5-43be-9836-99d6ef448a18": {
+   "status": "visible"
+  },
+  "sigma:f1531fa4-5b84-4342-8f68-9cf3fdbd83d4": {
+   "status": "visible"
+  },
+  "sigma:f241cf1b-3a6b-4e1a-b4f9-133c00dd95ca": {
+   "status": "visible"
+  },
+  "sigma:f2485272-a156-4773-82d7-1d178bc4905b": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:f26c6093-6f14-4b12-800f-0fcb46f5ffd0": {
+   "status": "visible"
+  },
+  "sigma:f2c64357-b1d2-41b7-849f-34d2682c0fad": {
+   "status": "visible"
+  },
+  "sigma:f331aa1f-8c53-4fc3-b083-cc159bc971cb": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:f376c8a7-a2d0-4ddc-aa0c-16c17236d962": {
+   "status": "visible"
+  },
+  "sigma:f37b4bce-49d0-4087-9f5b-58bffda77316": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:f3c89218-8c3d-4ba9-9974-f1d8e6a1b4a6": {
+   "status": "visible"
+  },
+  "sigma:f40017b3-cb2e-4335-ab5d-3babf679c1de": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:f44800ac-38ec-471f-936e-3fa7d9c53100": {
+   "status": "visible"
+  },
+  "sigma:f548a603-c9f2-4c89-b511-b089f7e94549": {
+   "status": "visible"
+  },
+  "sigma:f57f8d16-1f39-4dcb-a604-6c73d9b54b3d": {
+   "status": "visible"
+  },
+  "sigma:f62176f3-8128-4faa-bf6c-83261322e5eb": {
+   "status": "visible"
+  },
+  "sigma:f63508a0-c809-4435-b3be-ed819394d612": {
+   "status": "visible"
+  },
+  "sigma:f6de9536-0441-4b3f-a646-f4e00f300ffd": {
+   "status": "visible"
+  },
+  "sigma:f72aa3e8-49f9-4c7d-bd74-f8ab84ff9bbb": {
+   "status": "visible"
+  },
+  "sigma:f7385ee2-0e0c-11eb-adc1-0242ac120002": {
+   "status": "visible"
+  },
+  "sigma:f772cee9-b7c2-4cb2-8f07-49870adc02e0": {
+   "status": "visible"
+  },
+  "sigma:f7b5f842-a6af-4da5-9e95-e32478f3cd2f": {
+   "status": "visible"
+  },
+  "sigma:f88e112a-21aa-44bd-9b01-6ee2a2bbbed1": {
+   "status": "visible"
+  },
+  "sigma:fa00b701-44c6-4679-994d-5a18afa8a707": {
+   "status": "visible"
+  },
+  "sigma:fa2559c8-1197-471d-9cdd-05a0273d4522": {
+   "status": "visible"
+  },
+  "sigma:fb50eb7a-5ab1-43ae-bcc9-091818cb8424": {
+   "status": "visible"
+  },
+  "sigma:fb843269-508c-4b76-8b8d-88679db22ce7": {
+   "status": "visible"
+  },
+  "sigma:fb9d3ff7-7348-46ab-af8c-b55f5fbf39b4": {
+   "status": "visible"
+  },
+  "sigma:fc0e89b5-adb0-43c1-b749-c12a10ec37de": {
+   "status": "visible"
+  },
+  "sigma:fc4f4817-0c53-4683-a4ee-b17a64bc1039": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:fcddca7c-b9c0-4ddf-98da-e1e2d18b0157": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:fdb62a13-9a81-4e5c-a38f-ea93a16f6d7c": {
+   "status": "visible"
+  },
+  "sigma:fdd84c68-a1f6-47c9-9477-920584f94905": {
+   "status": "visible"
+  },
+  "sigma:fe21810c-2a8c-478f-8dd3-5a287fb2a0e0": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:ff0f2b05-09db-4095-b96d-1b75ca24894a": {
+   "status": "not_visible",
+   "reason": "channel_missing"
+  },
+  "sigma:ff2fff64-4cd6-4a2b-ba7d-e28a30bbe66b": {
+   "status": "visible"
+  },
+  "sigma:ffa28e60-bdb1-46e0-9f82-05f7a61cc06e": {
+   "status": "visible"
+  }
+ }
+}
