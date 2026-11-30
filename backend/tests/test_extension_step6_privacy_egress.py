@@ -109,6 +109,7 @@ assert.deepEqual(Object.keys(REASON_LABELS.ar).sort(), Object.keys(REASON_LABELS
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding='utf-8',
         check=False,
     )
     assert proc.returncode == 0, proc.stderr or proc.stdout
@@ -250,6 +251,7 @@ assert.equal(JSON.stringify(backing).includes('example.com'), false);
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding='utf-8',
         check=False,
     )
     assert proc.returncode == 0, proc.stderr or proc.stdout
@@ -348,6 +350,7 @@ console.log(JSON.stringify({{ capturedFetch, backing }}));
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding='utf-8',
         check=False,
     )
     assert prep_proc.returncode == 0, prep_proc.stderr
@@ -481,6 +484,7 @@ console.log(JSON.stringify({{ backing, bannerArgs, vm }}));
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding='utf-8',
         check=False,
     )
     assert verify_proc.returncode == 0, verify_proc.stderr
