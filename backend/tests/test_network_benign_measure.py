@@ -434,6 +434,10 @@ def test_end_to_end_on_invented_evtx_and_firewall_logs(
     assert BAD_IP not in pending_str and GOOD_IP not in pending_str and "example.com" not in pending_str
     assert pending["rules"]["N1"]["findings"] == 1
     assert pending["lists"]["feodo_tracker"]["findings"] == 1
+    # No indicator store is configured in tests: N3 is reported not run, never silently empty.
+    assert pending["indicator_store_hashes"] is None
+    assert pending["coverage"]["not_run"]["N3"] == "indicator_store_unavailable"
+    assert not re.search(r"\d{4}-\d{2}-\d{2}", pending_str)
 
     labels = json.loads((out_dir / "labels.json").read_text(encoding="utf-8"))
     for rule_id in labels["rules"]:
@@ -449,3 +453,123 @@ def test_end_to_end_on_invented_evtx_and_firewall_logs(
     assert labelled["rules"]["N1"]["on_device_days"]["medium_or_higher_labels"] == {"benign_explained": 1}
     assert labelled["lists"]["feodo_tracker"]["labels"] == {"benign_explained": 1}
     assert labelled["lists"]["feodo_tracker"]["security_product_confirmed"] == 0
+
+
+# Review additions --------------------------------------------------------------------------
+
+def test_frozen_inputs_verify_on_the_committed_freeze() -> None:
+    freeze = tool.verify_frozen_inputs()
+    assert freeze["url_model"]["candidate"] == "ee0ba9f0077c1fd140aa"
+
+
+CR, LF = bytes([13]), bytes([10])
+
+
+@pytest.fixture
+def frozen_copy(tmp_path: Path):
+    freeze = json.loads(tool.FREEZE_PATH.read_text(encoding="utf-8"))
+    names = set(freeze["inputs"]) | {"data/network-blocklists-lock.json"}
+    for amendment in freeze.get("amendments") or []:
+        names |= set(amendment.get("inputs") or {})
+    for name in names:
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes((ROOT / name).read_bytes())
+    freeze_path = tmp_path / "FREEZE.json"
+    freeze_path.write_text(json.dumps(freeze), encoding="utf-8")
+    return tmp_path, freeze_path, freeze
+
+
+def test_an_edited_frozen_input_stops_the_measurement(frozen_copy) -> None:
+    root, freeze_path, _ = frozen_copy
+    assert tool.verify_frozen_inputs(freeze_path, root)
+    target = root / "backend/app/engines/network_windows/detections.py"
+    target.write_bytes(target.read_bytes() + b"  # edited")
+    with pytest.raises(SystemExit, match="frozen_input_mismatch:backend/app/engines/network_windows/detections.py"):
+        tool.verify_frozen_inputs(freeze_path, root)
+
+
+def test_a_changed_blocklist_lock_or_broken_amendment_chain_stops_the_measurement(frozen_copy) -> None:
+    root, freeze_path, freeze = frozen_copy
+    lock = root / "data/network-blocklists-lock.json"
+    raw = lock.read_bytes()
+    # Flip line endings: the LF hash (frozen input) is unchanged, the raw-byte lock hash is not.
+    lock.write_bytes(raw.replace(CR + LF, LF) if CR in raw else raw.replace(LF, CR + LF))
+    with pytest.raises(SystemExit, match="blocklist_lock_mismatch"):
+        tool.verify_frozen_inputs(freeze_path, root)
+    freeze["amendments"] = [{"inputs": {"requirements-runtime.txt": {"previous_sha256_lf": "0" * 64,
+                                                                      "sha256_lf": "1" * 64}}}]
+    freeze_path.write_text(json.dumps(freeze), encoding="utf-8")
+    with pytest.raises(SystemExit, match="freeze_amendment_chain_broken"):
+        tool.verify_frozen_inputs(freeze_path, root)
+
+
+def test_a_url_model_other_than_the_frozen_pin_stops_before_any_log_is_read(tmp_path, monkeypatch) -> None:
+    from app.engines.network_windows import detections, engine
+    monkeypatch.setattr(engine, "load_url_scorer",
+                        lambda: engine.UrlScorer(detections.N4_URL_CANDIDATE, 0.5, lambda u: 0.0))
+    monkeypatch.setattr(tool, "verify_popular_list", lambda *a, **k: Path("unused"))
+    monkeypatch.setattr(engine, "load_popular", lambda path: (lambda name: None))
+    monkeypatch.setattr(tool, "discover_log_files", lambda logs: pytest.fail("logs read before the pin check"))
+    with pytest.raises(SystemExit, match="url_model_pin_mismatch"):
+        tool.measure(tmp_path)
+
+
+def test_log_files_are_classified_by_source_and_unrelated_files_ignored(tmp_path: Path) -> None:
+    for name in ("dns.evtx", "Sysmon-Operational.evtx", "pfirewall.log", "pfirewall.log.old", "snap-1.jsonl",
+                 "README.txt", "notes.log"):
+        (tmp_path / name).write_bytes(b"")
+    found = tool.discover_log_files(tmp_path)
+    assert [p.name for p in found["dns_evtx"]] == ["dns.evtx"]
+    assert [p.name for p in found["sysmon_evtx"]] == ["Sysmon-Operational.evtx"]
+    assert [p.name for p in found["firewall_logs"]] == ["pfirewall.log", "pfirewall.log.old"]
+    assert [p.name for p in found["snapshots"]] == ["snap-1.jsonl"]
+    from app.engines.network_windows.readers import read_import
+    import inspect
+    assert set(found) <= set(inspect.signature(read_import).parameters)
+
+
+def test_the_indicator_store_is_read_like_the_engine(monkeypatch) -> None:
+    import app.core.database as database
+    from app.engines.network_windows import store
+
+    class Session:
+        def __enter__(self):
+            return "db"
+
+        def __exit__(self, *exc):
+            return False
+
+    monkeypatch.setattr(database, "SessionLocal", Session)
+    monkeypatch.setattr(store, "indicator_domain_hashes", lambda db: frozenset({"h1", "h2"}) if db == "db" else None)
+    assert tool.load_indicator_hashes() == frozenset({"h1", "h2"})
+    monkeypatch.setattr(store, "indicator_domain_hashes", lambda db: (_ for _ in ()).throw(RuntimeError("no table")))
+    assert tool.load_indicator_hashes() is None
+
+
+def test_labelled_aggregates_pass_through_the_network_gates_reader() -> None:
+    """Runs only where evaluation/network_gates.py exists (feat/network-gates)."""
+    gates_path = ROOT / "evaluation" / "network_gates.py"
+    if not gates_path.is_file():
+        pytest.skip("evaluation/network_gates.py is not on this branch")
+    spec = importlib.util.spec_from_file_location("network_gates_for_measure", gates_path)
+    gates = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gates)
+    res, days, findings, agg = _sample_corpus()
+    applied = tool.apply_labels(tool.serialise_findings(findings, days), {
+        "rules": {"N1": {"label": "unexplained", "security_product_confirmed": 0}, "N5": {"label": "benign_explained"}},
+        "lists": {"feodo_tracker": {"label": "unexplained", "security_product_confirmed": 0}},
+    })
+    for kind in ("rules", "lists"):
+        for item, updates in applied[kind].items():
+            agg[kind][item]["labels"] = updates["labels"]
+            agg[kind][item]["on_device_days"].update(updates["on_device_days"])
+            if "security_product_confirmed" in updates:
+                agg[kind][item]["security_product_confirmed"] = updates["security_product_confirmed"]
+    agg = json.loads(json.dumps(agg))
+    for kind in ("rules", "lists"):
+        for item, entry in agg[kind].items():
+            expected = gates.item_counts(item, entry, item in ("N1", "feodo_tracker"))
+            on = entry["on_device_days"]
+            assert expected["false_alarms"] == sum(v for k, v in on["labels"].items() if k != "suspected_malicious")
+    with pytest.raises(gates.GateError, match="labels_pending"):
+        gates.item_counts("N5", json.loads(json.dumps(_sample_corpus()[3]["rules"]["N5"])), False)
