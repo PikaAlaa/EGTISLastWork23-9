@@ -1,0 +1,37 @@
+{
+ "schema": "host-cpu-v1",
+ "events": 100000,
+ "runs_seconds": [
+  65.292,
+  62.942,
+  61.082,
+  58.221,
+  56.609
+ ],
+ "events_parsed_per_run": [
+  100069,
+  100069,
+  100069,
+  100069,
+  100069
+ ],
+ "files_parsed_per_run": [
+  2757,
+  2757,
+  2757,
+  2757,
+  2757
+ ],
+ "source": "development-half sample files in manifest order, cycled",
+ "rules_evaluated": {
+  "native": 12,
+  "sigma": 544
+ },
+ "timed": "parsing plus evaluation (native and every Sigma candidate); conversion excluded",
+ "machine": {
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpus": 32,
+  "python": "3.12.10",
+  "system": "Windows 11"
+ }
+}
