@@ -85,7 +85,7 @@ rich==15.0.0
 scikit-learn==1.9.0
 scipy==1.18.1
 setuptools==84.0.0
-signify==0.7.1
+signify==0.8.1
 six==1.17.0
 slowapi==0.1.10
 sqlalchemy==2.1.4
