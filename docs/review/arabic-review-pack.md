@@ -9,7 +9,7 @@ becomes visible to users only after its catalogue entry is marked `reviewed` wit
 date (docs/design/core-v2.md §2.3); this pack does not change any status.
 
 - Recommended actions: `recommended-actions-v1`, 73 texts (73 draft).
-- Console strings: 158 keys added since `034137c` (main just before the console redesign, PR #40), out of 638 keys now.
+- Console strings: 225 keys added since `034137c` (main just before the console redesign, PR #40), out of 705 keys now.
 - Placeholders such as `{{count}}` must stay unchanged in both languages.
 
 ## 1. Recommended actions (recommended-actions-v1)
@@ -90,7 +90,7 @@ date (docs/design/core-v2.md §2.3); this pack does not change any status.
 | 72 | kind_default | `url_phishing` |  | user | draft | Treat the link as suspicious and do not enter any details on it. | <span dir="rtl">تعامل مع الرابط على أنه مشبوه ولا تدخل أي بيانات فيه.</span> | |
 | 73 | fallback | `fallback` |  | user | draft | Review this finding before acting on it. If you are unsure, ask your IT support. | <span dir="rtl">راجع هذه النتيجة قبل اتخاذ أي إجراء. إذا لم تكن متأكدًا، اسأل الدعم الفني.</span> | |
 
-## 2. Console strings added since the redesign (158)
+## 2. Console strings added since the redesign (225)
 
 | # | Key | English | Arabic | Verdict |
 | --- | --- | --- | --- | --- |
@@ -252,3 +252,70 @@ date (docs/design/core-v2.md §2.3); this pack does not change any status.
 | 156 | `devices.reason.incident_resolved_false_positive` | excluded: incident resolved false positive | <span dir="rtl">مستبعدة: حُسمت الحادثة على أنها إنذار خاطئ</span> | |
 | 157 | `devices.aboutHeading` | What this score is | <span dir="rtl">ما هذه الدرجة</span> | |
 | 158 | `devices.about` | A count of what ETIS engines reported on this device recently, weighted by severity and confidence. It is not a probability that the device is compromised, it does not include checks ETIS did not run, and a score of 0 does not mean the device is safe. Its weights are fixed design choices, not fitted to data. A device that is itself compromised can report false findings about itself. | <span dir="rtl">عدّ لما رصدته محركات النظام على هذا الجهاز مؤخرًا، موزون بالخطورة ودرجة الثقة. ليست احتمالًا لاختراق الجهاز، ولا تشمل فحوصًا لم يُجرِها النظام، والدرجة صفر لا تعني أن الجهاز آمن. أوزانها اختيارات تصميمية ثابتة وليست مضبوطة على بيانات. والجهاز المخترَق نفسه قد يبلغ عن نتائج كاذبة عن نفسه.</span> | |
+| 159 | `lan.tab` | Devices (LAN) | <span dir="rtl">الأجهزة (الشبكة المحلية)</span> | |
+| 160 | `lan.riskTab` | Risk by device | <span dir="rtl">المخاطر حسب الجهاز</span> | |
+| 161 | `lan.tabsLabel` | Device views | <span dir="rtl">عروض الأجهزة</span> | |
+| 162 | `lan.intro` | These are the computers paired with this server through the ETIS Windows agent. They appear only by a server-side pseudonym: computer names, user names and file paths never reach this page. “Not visible” means the agent could not look there. That is different from finding nothing. | <span dir="rtl">هذه هي الحواسيب المقترنة بهذا الخادم عبر وكيل ETIS على ويندوز. تظهر بمعرّف مستعار من الخادم فقط، ولا تصل أسماء الأجهزة ولا أسماء المستخدمين ولا مسارات الملفات إلى هذه الصفحة. عبارة «غير مرئي» تعني أن الوكيل لم يستطع الاطلاع على المصدر، وهذا يختلف عن عدم وجود نتائج.</span> | |
+| 163 | `lan.empty` | No agent is paired yet. Create a pairing invitation on the server, then run the agent on a PC (see the pairing guide). | <span dir="rtl">لم يقترن أي وكيل بعد. أنشئ دعوة اقتران على الخادم، ثم شغّل الوكيل على جهاز (راجع دليل الاقتران).</span> | |
+| 164 | `lan.listLabel` | Paired devices | <span dir="rtl">الأجهزة المقترنة</span> | |
+| 165 | `lan.device` | Device | <span dir="rtl">الجهاز</span> | |
+| 166 | `lan.deviceTitle` | Device | <span dir="rtl">الجهاز</span> | |
+| 167 | `lan.status` | Status | <span dir="rtl">الحالة</span> | |
+| 168 | `lan.statusLabel.active` | Active | <span dir="rtl">نشط</span> | |
+| 169 | `lan.statusLabel.stale` | No report for 24 hours | <span dir="rtl">لا تقرير منذ ٢٤ ساعة</span> | |
+| 170 | `lan.statusLabel.revoked` | Revoked | <span dir="rtl">أُلغي اقترانه</span> | |
+| 171 | `lan.lastSeen` | Last seen | <span dir="rtl">آخر ظهور</span> | |
+| 172 | `lan.never` | Never | <span dir="rtl">لم يظهر بعد</span> | |
+| 173 | `lan.agentVersion` | Agent version | <span dir="rtl">إصدار الوكيل</span> | |
+| 174 | `lan.findings` | Findings | <span dir="rtl">النتائج</span> | |
+| 175 | `lan.openIncidents` | Open incidents | <span dir="rtl">الحوادث المفتوحة</span> | |
+| 176 | `lan.coverage` | Coverage | <span dir="rtl">التغطية</span> | |
+| 177 | `lan.noReport` | No coverage reported yet | <span dir="rtl">لم تُبلَّغ التغطية بعد</span> | |
+| 178 | `lan.noGaps` | No gaps reported | <span dir="rtl">لا ثغرات مبلَّغ عنها</span> | |
+| 179 | `lan.gaps_one` | {{count}} gap | <span dir="rtl">ثغرة واحدة</span> | |
+| 180 | `lan.gaps_other` | {{count}} gaps | <span dir="rtl">{{count}} ثغرة</span> | |
+| 181 | `lan.staleNote` | No batch or heartbeat has arrived from this device for more than 24 hours. Its last report may be out of date. | <span dir="rtl">لم تصل أي دفعة أو نبضة من هذا الجهاز منذ أكثر من ٢٤ ساعة، وقد يكون آخر تقرير له قديمًا.</span> | |
+| 182 | `lan.pairedAt` | Paired | <span dir="rtl">تاريخ الاقتران</span> | |
+| 183 | `lan.noticeAccepted` | Notice accepted | <span dir="rtl">الإشعار المقبول</span> | |
+| 184 | `lan.revokedAt` | Revoked | <span dir="rtl">تاريخ إلغاء الاقتران</span> | |
+| 185 | `lan.lastBatch` | Last batch | <span dir="rtl">آخر دفعة</span> | |
+| 186 | `lan.batchLine` | {{accepted}} findings accepted, {{duplicates}} duplicates | <span dir="rtl">النتائج المقبولة: {{accepted}}، المكرّرة: {{duplicates}}</span> | |
+| 187 | `lan.noBatch` | No batch has been received yet. | <span dir="rtl">لم تصل أي دفعة بعد.</span> | |
+| 188 | `lan.coverageHeading` | Coverage by engine | <span dir="rtl">التغطية لكل محرك</span> | |
+| 189 | `lan.coverageNote` | “Not visible” means the agent could not read that source or run that rule. It is never shown as zero findings or as clean. | <span dir="rtl">عبارة «غير مرئي» تعني أن الوكيل لم يستطع قراءة هذا المصدر أو تشغيل هذه القاعدة. لا تُعرض أبدًا كصفر نتائج ولا كدليل على السلامة.</span> | |
+| 190 | `lan.notReported` | This engine has not reported coverage yet. | <span dir="rtl">لم يُبلِّغ هذا المحرك بتغطيته بعد.</span> | |
+| 191 | `lan.nothingToReport` | Nothing to report for this engine. | <span dir="rtl">لا شيء للإبلاغ عنه لهذا المحرك.</span> | |
+| 192 | `lan.sources` | Sources | <span dir="rtl">المصادر</span> | |
+| 193 | `lan.rules` | Rules | <span dir="rtl">القواعد</span> | |
+| 194 | `lan.health` | Engine health | <span dir="rtl">حالة المحرك</span> | |
+| 195 | `lan.sourceStatus.read` | Read ({{records}} records) | <span dir="rtl">تمت القراءة (السجلات: {{records}})</span> | |
+| 196 | `lan.sourceStatus.unreadable_or_absent` | Not visible | <span dir="rtl">غير مرئي</span> | |
+| 197 | `lan.sourceStatus.not_configured` | Not configured | <span dir="rtl">غير مهيأ</span> | |
+| 198 | `lan.detectionStatus.visible` | Visible | <span dir="rtl">مرئية</span> | |
+| 199 | `lan.detectionStatus.partial` | Partly visible | <span dir="rtl">مرئية جزئيًا</span> | |
+| 200 | `lan.detectionStatus.not_visible` | Not visible | <span dir="rtl">غير مرئية</span> | |
+| 201 | `lan.detectionStatus.no_baseline` | No baseline yet | <span dir="rtl">لا خط أساس بعد</span> | |
+| 202 | `lan.detectionStatus.inactive` | Not active | <span dir="rtl">غير مفعّلة</span> | |
+| 203 | `lan.healthCode.engine_not_configured` | Engine not set up on this PC | <span dir="rtl">المحرك غير مُعدّ على هذا الجهاز</span> | |
+| 204 | `lan.healthCode.engine_unavailable` | Engine unavailable on this PC | <span dir="rtl">المحرك غير متاح على هذا الجهاز</span> | |
+| 205 | `lan.healthCode.engine_error` | The engine failed to run | <span dir="rtl">تعذّر تشغيل المحرك</span> | |
+| 206 | `lan.healthCode.source_not_visible` | A source could not be read | <span dir="rtl">تعذّرت قراءة أحد المصادر</span> | |
+| 207 | `lan.healthCode.source_absent` | A source is missing | <span dir="rtl">أحد المصادر غير موجود</span> | |
+| 208 | `lan.healthCode.findings_dropped_privacy_check` | Some findings were dropped by the privacy check | <span dir="rtl">أُسقطت بعض النتائج بسبب فحص الخصوصية</span> | |
+| 209 | `lan.healthCode.indicator_store_unavailable` | Domain lookup (rule N3) is not available on the agent | <span dir="rtl">البحث عن النطاقات (القاعدة N3) غير متاح على الوكيل</span> | |
+| 210 | `lan.healthCode.local_state_corrupt` | The agent's local state is damaged | <span dir="rtl">الحالة المحلية للوكيل تالفة</span> | |
+| 211 | `lan.queueHeading` | Offline queue on the PC | <span dir="rtl">طابور الانتظار على الجهاز</span> | |
+| 212 | `lan.queueNone` | The agent has not reported its queue yet. | <span dir="rtl">لم يُبلِّغ الوكيل عن طابوره بعد.</span> | |
+| 213 | `lan.queueLoss` | Findings were dropped on the PC because its offline queue filled up. Dropped batches: {{batches}}. Dropped findings: {{findings}}. | <span dir="rtl">أُسقطت نتائج على الجهاز لأن طابور الانتظار امتلأ. الدفعات المُسقطة: {{batches}}. النتائج المُسقطة: {{findings}}.</span> | |
+| 214 | `lan.queueWaiting` | Waiting to be sent: {{batches}} batches, {{findings}} findings. | <span dir="rtl">بانتظار الإرسال — الدفعات: {{batches}}، النتائج: {{findings}}.</span> | |
+| 215 | `lan.queueExpired` | Expired findings: {{findings}}. Batches the server refused: {{rejected}}. | <span dir="rtl">النتائج المنتهية الصلاحية: {{findings}}. الدفعات التي رفضها الخادم: {{rejected}}.</span> | |
+| 216 | `lan.findingsHeading` | Latest findings | <span dir="rtl">أحدث النتائج</span> | |
+| 217 | `lan.noFindings` | No findings from this device yet. | <span dir="rtl">لا نتائج من هذا الجهاز بعد.</span> | |
+| 218 | `lan.observed` | Observed | <span dir="rtl">وقت الرصد</span> | |
+| 219 | `lan.revoke` | Revoke device | <span dir="rtl">إلغاء اقتران الجهاز</span> | |
+| 220 | `lan.revokeTitle` | Revoke this device? | <span dir="rtl">هل تريد إلغاء اقتران هذا الجهاز؟</span> | |
+| 221 | `lan.revokeBody` | This agent will stop sending to the server and will need a new pairing invitation to work again. Findings it already sent are kept and marked “From a revoked device”. Nothing is deleted, and nothing is done to the PC itself. | <span dir="rtl">سيتوقف هذا الوكيل عن الإرسال إلى الخادم، وسيحتاج إلى دعوة اقتران جديدة ليعمل مرة أخرى. تبقى النتائج التي أرسلها من قبل محفوظة وتُعلَّم بعبارة «من جهاز أُلغي اقترانه». لا يُحذف أي شيء، ولا يُنفَّذ أي إجراء على الجهاز نفسه.</span> | |
+| 222 | `lan.revokeConfirm` | Revoke | <span dir="rtl">إلغاء الاقتران</span> | |
+| 223 | `lan.cancel` | Cancel | <span dir="rtl">تراجع</span> | |
+| 224 | `lan.revokeDone` | The device was revoked. | <span dir="rtl">أُلغي اقتران الجهاز.</span> | |
+| 225 | `lan.revokeFailed` | The device could not be revoked. Try again. | <span dir="rtl">تعذّر إلغاء اقتران الجهاز. حاول مرة أخرى.</span> | |
