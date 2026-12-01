@@ -32,6 +32,12 @@ const ROUTES = [
   [/^\/api\/recommended-actions$/, ['GET']],
   [/^\/api\/device-risk$/, ['GET']],
   [/^\/api\/device-risk\/detail$/, ['GET']],
+  // Windows agent devices (design windows-agent-lan-v1 §5.3, §10 step 8). List and detail are read-only.
+  // The only write is revoking one device, which stops its token and keeps its findings. Pairing invitations,
+  // label changes and purges are not reachable from the browser, and /api/agent/* and /agent/v1/* never are.
+  [/^\/api\/devices$/, ['GET']],
+  [/^\/api\/devices\/\d{1,10}$/, ['GET']],
+  [/^\/api\/devices\/\d{1,10}\/revoke$/, ['POST']],
 ];
 
 // Returns 'allowed', 'method_not_allowed' or 'not_found'.

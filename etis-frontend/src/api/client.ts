@@ -24,6 +24,7 @@ import type {
 import type { MalwareHealth, MalwareScanDetail, MalwareScansResponse } from './malwareTypes';
 import type { NetworkHealth, NetworkImportDetail, NetworkImportsResponse } from './networkTypes';
 import type { DeviceRiskDetail, DeviceRiskList } from './deviceRiskTypes';
+import type { LanDevice, LanDeviceDetail, LanDeviceList } from './deviceTypes';
 
 const BASE_URL = '/api';
 
@@ -213,6 +214,22 @@ export function getDeviceRiskList(limit = 100, offset = 0): Promise<DeviceRiskLi
 
 export function getDeviceRiskDetail(deviceRef: string): Promise<DeviceRiskDetail> {
   return request<DeviceRiskDetail>(`/device-risk/detail${buildQueryString({ device_ref: deviceRef })}`);
+}
+
+// ---- Paired Windows agent devices (design windows-agent-lan-v1 §5.3, §10 step 8) ----
+// List and detail are read-only. The one write is revoking a single device: it stops that agent from sending and
+// keeps its findings. Invitations, label changes and purges are not reachable from the browser.
+
+export function getLanDevices(limit = 50, offset = 0): Promise<LanDeviceList> {
+  return request<LanDeviceList>(`/devices${buildQueryString({ limit, offset })}`);
+}
+
+export function getLanDevice(id: number, limit = 10): Promise<LanDeviceDetail> {
+  return request<LanDeviceDetail>(`/devices/${id}${buildQueryString({ limit })}`);
+}
+
+export function revokeLanDevice(id: number): Promise<LanDevice> {
+  return sendJson<LanDevice>(`/devices/${id}/revoke`, 'POST', {});
 }
 
 // ---- network.windows imports (design network-windows-v1 §6.7): read-only; imports start only from the local command ----
