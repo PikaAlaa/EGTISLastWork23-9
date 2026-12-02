@@ -97,6 +97,8 @@ def call(port, method, path, body=None, headers=None):
     # Core v2 (design core-v2 §2.4, §3.5): read-only, GET only.
     ('GET', '/api/recommended-actions'), ('GET', '/api/device-risk?limit=50&offset=0'),
     ('GET', f'/api/device-risk/detail?device_ref={INVENTED_REF}'),
+    # Windows agent devices (design windows-agent-lan-v1 §5.3, §10 step 8): list and detail are GET; revoke is the only write.
+    ('GET', '/api/devices?limit=50&offset=0'), ('GET', '/api/devices/12?limit=10'), ('POST', '/api/devices/12/revoke'),
 ])
 def test_listed_routes_are_forwarded_with_server_key(proxy, method, path):
     Stub.seen.clear()
@@ -123,7 +125,19 @@ def test_listed_routes_are_forwarded_with_server_key(proxy, method, path):
     ('POST', '/api/recommended-actions', 405), ('DELETE', '/api/recommended-actions', 405),
     ('POST', '/api/device-risk', 405), ('PATCH', '/api/device-risk/detail', 405), ('PUT', '/api/device-risk', 405),
     ('GET', '/api/recommended-actions/blacklist_exact', 404), ('GET', f'/api/device-risk/{INVENTED_REF}', 404),
-    ('GET', '/api/device-risk/detail/x', 404), ('GET', '/api/devices', 404), ('GET', '/api/devices/1', 404),
+    ('GET', '/api/device-risk/detail/x', 404),
+    # Devices: no create, edit or delete from the browser; invitations and purges are not exposed at all.
+    ('POST', '/api/devices', 405), ('PUT', '/api/devices', 405), ('PATCH', '/api/devices/12', 405),
+    ('DELETE', '/api/devices/12', 405), ('POST', '/api/devices/12', 405), ('GET', '/api/devices/12/revoke', 405),
+    ('PUT', '/api/devices/12/revoke', 405), ('DELETE', '/api/devices/12/revoke', 405),
+    ('POST', '/api/devices/pairing-invites', 404), ('GET', '/api/devices/pairing-invites', 404),
+    ('POST', '/api/devices/12/purge-findings', 404), ('PATCH', '/api/devices/12/label', 404),
+    ('GET', '/api/devices/abc', 404), ('POST', '/api/devices/abc/revoke', 404), ('POST', '/api/devices/12/revoke/x', 404),
+    ('GET', '/api/devices/12/../x', 404),
+    # The agent's own routes are never reachable through the browser proxy.
+    ('POST', '/api/agent/v1/pair', 404), ('POST', '/api/agent/v1/batches', 404), ('POST', '/api/agent/v1/heartbeat', 404),
+    ('POST', '/api/agent/v1/unpair', 404), ('GET', '/api/agent/v1/batches', 404), ('POST', '/api/agent', 404),
+    ('POST', '/agent/v1/pair', 405), ('POST', '/agent/v1/batches', 405), ('GET', '/agent/v1/pair', 404),
 ])
 def test_unlisted_paths_and_methods_are_refused_without_forwarding(proxy, method, path, expected):
     Stub.seen.clear()
@@ -137,6 +151,22 @@ def test_host_and_origin_checks_still_apply(proxy):
     assert call(proxy, 'PATCH', '/api/incidents/1', {'note': 'x'},
                 headers={'Origin': 'http://evil.example'})[0] == 403
     assert Stub.seen == []
+
+
+def test_the_device_routes_keep_the_host_and_origin_checks(proxy):
+    Stub.seen.clear()
+    assert call(proxy, 'GET', '/api/devices', headers={'Host': 'evil.example'})[0] == 403
+    assert call(proxy, 'GET', '/api/devices/12', headers={'Host': 'evil.example'})[0] == 403
+    assert call(proxy, 'POST', '/api/devices/12/revoke', {}, headers={'Origin': 'http://evil.example'})[0] == 403
+    assert Stub.seen == [], 'nothing may reach the backend from a foreign host or origin'
+
+
+def test_revoke_is_forwarded_with_the_server_key_and_no_browser_credentials(proxy):
+    Stub.seen.clear()
+    status, _ = call(proxy, 'POST', '/api/devices/12/revoke', {})
+    assert status == 200
+    (forwarded,) = Stub.seen
+    assert forwarded['path'] == '/devices/12/revoke' and forwarded['key'] == KEY
 
 
 def test_console_paths_serve_the_single_page_app(proxy):
