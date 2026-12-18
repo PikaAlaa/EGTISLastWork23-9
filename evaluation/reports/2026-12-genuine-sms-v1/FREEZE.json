@@ -1,0 +1,8 @@
+{
+ "frozen": "2026-12-18",
+ "release_commit": "14cfb303fc8771cef8d55c7c7b4e7ccbd48ba40f",
+ "files": {
+  "rule.md": "008ec3693a655637d3fa27b4b5184a9b33e005bec03eb163797beacc5982127b",
+  "data/private/genuine-sms-v1/messages.json": "66a04ea98d76b1ccf66853e9ec5aa921b4408c0ee1a128698ca42af67b3cbc5c"
+ }
+}
