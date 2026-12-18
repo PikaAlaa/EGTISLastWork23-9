@@ -17,3 +17,11 @@ createRoot(document.getElementById('root')!).render(
     <Root />
   </StrictMode>,
 );
+
+// Installable app (docs/design/pwa-v1.md): register the shell-only service worker in production builds.
+// Browsers allow it on https:// and on localhost; on plain http:// over the LAN it is simply skipped.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => { /* the console still works without it */ });
+  });
+}

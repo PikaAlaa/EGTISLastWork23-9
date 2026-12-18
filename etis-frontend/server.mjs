@@ -27,10 +27,11 @@ function allowed(identity){
  const item=limits.get(identity)||{at:now,count:0};if(now-item.at>=60000){item.at=now;item.count=0;}
  item.count++;limits.set(identity,item);return item.count<=perMinute;
 }
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon',
+ '.webmanifest':'application/manifest+json','.woff2':'font/woff2','.woff':'font/woff','.json':'application/json'};
 const server=http.createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
- res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'");
+ res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-ancestors 'none'");
  try{
   const hostname=new URL('http://'+req.headers.host).hostname;
   const allowedHosts=(process.env.ETIS_ALLOWED_HOSTS||'127.0.0.1,localhost,[::1]').split(',');
@@ -62,6 +63,7 @@ const server=http.createServer(async(req,res)=>{
   if(SPA_PATHS.has(url.pathname))target=path.join(dist,'index.html');
   if(!fs.existsSync(target)||!fs.statSync(target).isFile()){res.writeHead(404);res.end();return;}
   res.setHeader('Content-Type',mime[path.extname(target)]||'application/octet-stream');
+  if(url.pathname==='/sw.js')res.setHeader('Cache-Control','no-cache');
   fs.createReadStream(target).pipe(res);
  }catch{res.writeHead(502,{'Content-Type':'application/json'});res.end('{"detail":"service_unavailable"}');}
 });

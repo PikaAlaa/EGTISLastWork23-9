@@ -1,0 +1,25 @@
+{
+  "name": "ETIS — Egyptian Threat Intelligence System",
+  "short_name": "ETIS",
+  "description": "Check a message or link for phishing on your own ETIS server. Share any SMS, email or link to ETIS.",
+  "id": "/scan",
+  "start_url": "/scan",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#F5EDDC",
+  "theme_color": "#0E1A3A",
+  "categories": ["security", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/scan",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}

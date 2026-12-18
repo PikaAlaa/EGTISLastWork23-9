@@ -14,6 +14,7 @@ import { EngineBreakdownCard } from '../components/EngineBreakdownCard';
 import { IndicatorValue } from '../components/IndicatorValue';
 import { VerdictCard } from '../components/VerdictCard';
 import { ExtensionPairingPanel } from '../components/ExtensionPairingPanel';
+import { readShared } from '../pwa/share';
 
 export function ScanPage() {
  const {t}=useTranslation();
@@ -23,6 +24,13 @@ export function ScanPage() {
  const [result,setResult]=useState<AnalyzeResponse|null>(null);
  const mounted=useRef(true);
  useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false}},[]);
+ // Share → ETIS: fill the form from a phone's share sheet, then drop the values from the address bar.
+ useEffect(()=>{
+  const shared=readShared(window.location.search);
+  if(!shared)return;
+  setUrl(shared.url);setText(shared.text);
+  history.replaceState(null,'',window.location.pathname);
+ },[]);
  async function handleSubmit(e?:React.FormEvent){
   e?.preventDefault();
   if(!url.trim()&&!text.trim()){setError('inputRequired');return;}
