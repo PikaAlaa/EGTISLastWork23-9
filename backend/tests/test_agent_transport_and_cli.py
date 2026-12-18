@@ -559,7 +559,7 @@ def paired(tmp_path, *run_replies, collectors=None):
 
 def queue_status(tmp_path):
     """Open the agent's queue, read its status and close it again (an open file blocks deletion on Windows)."""
-    queue = AgentQueue(tmp_path / 'ETIS-Agent' / 'queue.db')
+    queue = AgentQueue(tmp_path / 'ETIS-Agent' / 'queue.db', clock=lambda: NOW)
     try:
         return queue.status()
     finally:
@@ -604,7 +604,7 @@ def test_an_unreachable_server_keeps_the_batches_and_a_later_run_resends_the_sam
     code, text = go('run')
     assert code == 3 and 'stopped: server_unreachable' in text and 'still_queued=1' in text
     first_id = sent_batches(server)[0].batch_id
-    queue = AgentQueue(tmp_path / 'ETIS-Agent' / 'queue.db')
+    queue = AgentQueue(tmp_path / 'ETIS-Agent' / 'queue.db', clock=lambda: NOW)
     (item,) = queue.pending()
     assert item.attempts == 1 and item.last_error == 'server_unreachable'
     queue.close()
@@ -640,7 +640,7 @@ def test_a_permanent_rejection_removes_the_batch_and_is_counted_not_retried(tmp_
     go, server = paired(tmp_path, Response(status, {'error': error, 'detail': error}))
     code, text = go('run')
     assert code == 0 and 'rejected_by_server=1' in text and 'still_queued=0' in text
-    queue = AgentQueue(tmp_path / 'ETIS-Agent' / 'queue.db')
+    queue = AgentQueue(tmp_path / 'ETIS-Agent' / 'queue.db', clock=lambda: NOW)
     assert queue.status().local_rejected_batches_count == 1
     assert queue.diagnostics()[0]['code'] == error
     queue.close()
