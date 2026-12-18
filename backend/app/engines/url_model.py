@@ -3,11 +3,11 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-import hashlib
 
 import joblib
 import tldextract
 from app.core.url_utils import parse_url
+from app.engines.artifact_integrity import verify_trusted
 from app.engines.url_features import url_features, phresh_features, shortcut_features
 
 ARTIFACT = Path(__file__).resolve().parents[3] / "ml" / "models" / "url_host_v3.joblib"
@@ -18,8 +18,9 @@ PSL = Path(__file__).resolve().parents[3] / "evaluation" / "reports" / "2026-10-
 def _load():
     if not ARTIFACT.is_file():
         return None
+    sha = verify_trusted(ARTIFACT)  # refuse a replaced or unknown pickle before joblib runs it
     artifact = joblib.load(ARTIFACT)
-    artifact["artifact_sha256"] = hashlib.sha256(ARTIFACT.read_bytes()).hexdigest()
+    artifact["artifact_sha256"] = sha
     return artifact
 
 
