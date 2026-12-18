@@ -1,0 +1,90 @@
+{
+ "run": 1,
+ "status": "failed setup - not a measurement",
+ "reason": "isolated database had an empty blacklist, so every message with a link was INCOMPLETE (blacklist_empty); a real install always has feed snapshots",
+ "per_message": [
+  {
+   "id": "G01",
+   "label": "legitimate",
+   "verdict": "INCOMPLETE",
+   "decisive_reason": "blacklist_empty",
+   "supporting_signals": []
+  },
+  {
+   "id": "G02",
+   "label": "legitimate",
+   "verdict": "INCOMPLETE",
+   "decisive_reason": "blacklist_empty",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ]
+  },
+  {
+   "id": "G03",
+   "label": "legitimate",
+   "verdict": "LOW",
+   "decisive_reason": "no_warning_signs",
+   "supporting_signals": []
+  },
+  {
+   "id": "G04",
+   "label": "phishing",
+   "verdict": "MEDIUM",
+   "decisive_reason": "text_keywords",
+   "supporting_signals": [
+    "text_keywords",
+    "text_model_high_uncorroborated"
+   ]
+  },
+  {
+   "id": "G05",
+   "label": "phishing",
+   "verdict": "INCOMPLETE",
+   "decisive_reason": "blacklist_empty",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ]
+  },
+  {
+   "id": "G06",
+   "label": "legitimate",
+   "verdict": "INCOMPLETE",
+   "decisive_reason": "blacklist_empty",
+   "supporting_signals": []
+  },
+  {
+   "id": "G07",
+   "label": "phishing",
+   "verdict": "INCOMPLETE",
+   "decisive_reason": "blacklist_empty",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ]
+  },
+  {
+   "id": "G08",
+   "label": "phishing",
+   "verdict": "INCOMPLETE",
+   "decisive_reason": "blacklist_empty",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ]
+  },
+  {
+   "id": "G09",
+   "label": "legitimate",
+   "verdict": "INCOMPLETE",
+   "decisive_reason": "blacklist_empty",
+   "supporting_signals": []
+  },
+  {
+   "id": "G10",
+   "label": "legitimate",
+   "verdict": "INCOMPLETE",
+   "decisive_reason": "blacklist_empty",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ]
+  }
+ ]
+}
