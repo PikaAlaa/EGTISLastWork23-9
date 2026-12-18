@@ -2,7 +2,7 @@
 // Devices are shown only by their stored srv: pseudonym; this page never shows a computer name,
 // user name, address or path. The score is a fixed count of what ETIS engines reported, not a
 // verdict or a probability, and nothing on this page acts on a device.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
@@ -13,11 +13,13 @@ import {
   Link,
   Paper,
   Stack,
+  Tab,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
+  Tabs,
   Typography,
 } from '@mui/material';
 import DevicesOtherOutlinedIcon from '@mui/icons-material/DevicesOtherOutlined';
@@ -29,6 +31,7 @@ import { RecommendedActions } from '../components/RecommendedActions';
 import { ScanSurface } from '../components/ScanSurface';
 import { SeverityChip, Timestamp } from '../components/SocChips';
 import { ConsoleTableRow } from '../components/ConsoleTableRow';
+import { LanDevices } from '../components/LanDevices';
 
 const PAGE_SIZE = 50;
 
@@ -45,7 +48,27 @@ function openIncident(id: number) {
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
+type DevicesView = 'risk' | 'lan';
+
 export function DevicesPage() {
+  const { t } = useTranslation();
+  const [view, setView] = useState<DevicesView>('risk');
+  const id = useId();
+  return (
+    <Box sx={{ py: 4, maxWidth: 1200, mx: 'auto' }}>
+      <Typography variant="h1" component="h1" gutterBottom>{t('nav.devices')}</Typography>
+      <Tabs value={view} onChange={(_, next: DevicesView) => setView(next)} aria-label={t('lan.tabsLabel')} sx={{ mb: 4 }}>
+        <Tab value="risk" label={t('lan.riskTab')} id={`${id}-risk`} aria-controls={`${id}-risk-panel`} />
+        <Tab value="lan" label={t('lan.tab')} id={`${id}-lan`} aria-controls={`${id}-lan-panel`} />
+      </Tabs>
+      <Box role="tabpanel" id={`${id}-${view}-panel`} aria-labelledby={`${id}-${view}`}>
+        {view === 'risk' ? <RiskView /> : <LanDevices />}
+      </Box>
+    </Box>
+  );
+}
+
+function RiskView() {
   const { t } = useTranslation();
   const [devices, setDevices] = useState<DeviceRiskSummary[]>([]);
   const [total, setTotal] = useState(0);
@@ -71,8 +94,7 @@ export function DevicesPage() {
   }, [offset, retry]);
 
   return (
-    <Box sx={{ py: 4, maxWidth: 1200, mx: 'auto' }}>
-      <Typography variant="h1" component="h1" gutterBottom>{t('nav.devices')}</Typography>
+    <Box>
       <Typography color="text.secondary" sx={{ mb: 5 }}>{t('devices.intro')}</Typography>
 
       {loading && <CircularProgress size={24} aria-label={t('scan.loading')} />}

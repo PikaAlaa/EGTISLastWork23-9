@@ -17,7 +17,7 @@ test('parity detects a key missing in one locale', () => {
 });
 
 test('every literal key used by the new core v2 console code exists in both locales', () => {
-  const files = ['src/pages/DevicesPage.tsx', 'src/components/RecommendedActions.tsx', 'src/components/IndicatorValue.tsx'];
+  const files = ['src/pages/DevicesPage.tsx', 'src/components/LanDevices.tsx', 'src/components/RecommendedActions.tsx', 'src/components/IndicatorValue.tsx'];
   const arKeys = keySet(ar);
   const enKeys = keySet(en);
   const used = new Set();
