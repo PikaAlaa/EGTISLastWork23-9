@@ -98,6 +98,80 @@
 @keyframes etis-radar-spin { to { transform: rotate(360deg); } }
 
 /* ---------- Reduced motion: movement becomes fades ---------- */
+
+/* Egyptian redesign: guardian motion (src/components/GuardianSvg.tsx) */
+.gd-float{animation:gdFloat 5s ease-in-out infinite}
+.gd-shadow{transform-box:fill-box;transform-origin:center;animation:gdShadow 5s ease-in-out infinite}
+.gd-blink{transform-box:fill-box;transform-origin:center;animation:gdBlink 6s ease-in-out infinite}
+.gd-pupil{animation:gdPupil 4.5s ease-in-out infinite}
+.gd-scan{animation:gdScan 2.8s linear infinite}
+.gd-pulse{animation:gdPulse 2.4s ease-in-out infinite}
+.gd-shine{animation:gdShine 7s ease-in-out infinite}
+.gd-ring{animation:gdRing 9s linear infinite}
+.gd-ring2{animation:gdRing 14s linear infinite reverse}
+.gd-talk{transform-box:fill-box;transform-origin:center;animation:gdTalk 1.6s ease-in-out infinite}
+.gd-rise{animation:gdRise 8s linear infinite;opacity:0}
+.gd-rise.d2{animation-delay:2.6s}.gd-rise.d3{animation-delay:5.2s}
+.gd-rays{transform-box:view-box;transform-origin:150px 122px;animation:gdSpin 24s linear infinite, gdPulse 1.8s ease-in-out infinite}
+.gd-flicker{animation:gdFlicker 2.2s steps(1) infinite}
+.gd-flare{transform-box:fill-box;transform-origin:center;animation:gdFlare 3.2s ease-in-out infinite}
+.gd-alarm{animation:gdAlarm 1.8s ease-in-out infinite}
+.bg-drift{animation:bgDrift 60s linear infinite}
+.bg-sweep{animation:bgSweep 11s ease-in-out infinite}
+@keyframes gdSpin{to{transform:rotate(360deg)}}
+@keyframes gdFlicker{0%,100%{opacity:1}12%{opacity:.4}14%{opacity:1}62%{opacity:.6}64%{opacity:1}}
+@keyframes gdFlare{0%,100%{transform:scaleX(.35);opacity:.4}50%{transform:scaleX(1);opacity:1}}
+@keyframes gdAlarm{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.0), inset 0 0 30px rgba(255,59,48,.15)}50%{box-shadow:0 0 34px 4px rgba(255,59,48,.55), inset 0 0 60px rgba(255,59,48,.35)}}
+@keyframes bgDrift{to{transform:translateY(-296px)}}
+@keyframes bgSweep{0%{transform:translateX(-60%)}100%{transform:translateX(160%)}}
+@keyframes gdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes gdShadow{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.86);opacity:.35}}
+@keyframes gdBlink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+@keyframes gdPupil{0%,100%{transform:translateX(-2.5px)}50%{transform:translateX(2.5px)}}
+@keyframes gdScan{0%{transform:translateY(0);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translateY(38px);opacity:0}}
+@keyframes gdPulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes gdShine{0%,55%{transform:translateX(-260px)}85%,100%{transform:translateX(260px)}}
+@keyframes gdRing{to{stroke-dashoffset:-400}}
+@keyframes gdTalk{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}
+@keyframes gdRise{0%{transform:translateY(0);opacity:0}15%{opacity:.75}80%{opacity:.4}100%{transform:translateY(-150px);opacity:0}}
+
+
+/* Carved hieroglyph wall (src/components/HieroglyphWall.tsx) */
+.etis-wall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.etis-wall__svg { position: absolute; inset: 0; display: block; }
+.etis-wall__glyph { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.etis-wall__shadow { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.etis-wall--dark .etis-wall__glyph, .etis-wall--dark .etis-wall__line { stroke: #D4AF37; }
+.etis-wall--dark .etis-wall__shadow { stroke: #02061A; }
+.etis-wall--dark .etis-wall__svg { opacity: 0.2; }
+.etis-wall--light .etis-wall__glyph, .etis-wall--light .etis-wall__line { stroke: #9C7A22; }
+.etis-wall--light .etis-wall__shadow { stroke: #FFFFFF; }
+.etis-wall--light .etis-wall__svg { opacity: 0.14; }
+.etis-wall__line { stroke-width: 1; fill: none; }
+.etis-wall__line--thin { stroke-width: 0.6; opacity: 0.6; }
+.etis-wall__drift { animation: bgDrift 60s linear infinite; }
+.etis-wall__sweep { position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; transform: translateX(-60%);
+  background: linear-gradient(100deg, rgba(255,250,230,0) 0%, rgba(255,236,170,.5) 50%, rgba(255,250,230,0) 100%);
+  animation: bgSweep 11s ease-in-out infinite; }
+[data-mode='dark'] .etis-wall__sweep { background: linear-gradient(100deg, rgba(212,175,55,0) 0%, rgba(212,175,55,.08) 50%, rgba(212,175,55,0) 100%); }
+.etis-page-bg { position: relative; isolation: isolate; min-height: 100vh; }
+.etis-page-bg > :not(.etis-wall) { position: relative; z-index: 1; }
+
+/* Header: gold zig-zag border and cartouche logo */
+.etis-zig { height: 10px; background:
+  linear-gradient(135deg, #0E1A3A 25%, transparent 25%) -5px 0 / 10px 10px,
+  linear-gradient(225deg, #0E1A3A 25%, transparent 25%) -5px 0 / 10px 10px,
+  linear-gradient(315deg, #D4AF37 25%, transparent 25%) 0 0 / 10px 10px,
+  linear-gradient(45deg, #D4AF37 25%, #0E1A3A 25%) 0 0 / 10px 10px; }
+.etis-cartouche { display: inline-flex; align-items: center; gap: 8px; border: 2px solid #D4AF37; border-radius: 999px;
+  padding: 4px 18px 4px 12px; position: relative; }
+.etis-cartouche::after { content: ''; position: absolute; inset-inline-end: -7px; top: 50%; width: 4px; height: 24px;
+  margin-top: -12px; background: #D4AF37; border-radius: 2px; }
+.etis-cartouche__name { font-family: Marcellus, Cairo, serif; font-size: 22px; letter-spacing: 4px; color: #D4AF37; line-height: 1; }
+.etis-guardian-panel { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; background: #0E1A3A; }
+.etis-guardian-panel > :not(.etis-wall) { position: relative; z-index: 1; }
+.etis-guardian-panel[data-state='danger'] { animation: gdAlarm 1.8s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .etis-page-in, .etis-bot__face, .etis-bot__tip { animation: etis-fade-in var(--etis-base) linear both !important; }
   .etis-lift:hover { transform: none; }
@@ -119,3 +193,8 @@
 [data-motion='reduced'] .etis-scan__sweep::before, [data-motion='reduced'] .etis-scan__sweep::after { display: none; }
 [data-motion='reduced'] .etis-scan[data-status='scanning'] .etis-radar__sweep { animation: etis-fade-pulse 1.6s ease-in-out infinite alternate !important; }
 @keyframes etis-fade-pulse { from { opacity: 0.35; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-float, .gd-shadow, .gd-blink, .gd-pupil, .gd-scan, .gd-pulse, .gd-shine, .gd-ring, .gd-ring2, .gd-talk, .gd-rise, .gd-rays, .gd-flicker, .gd-flare, .etis-wall__drift, .etis-wall__sweep, .etis-guardian-panel[data-state='danger'] { animation: none !important; }
+}
+[data-motion='reduced'] .gd-float, [data-motion='reduced'] .gd-shadow, [data-motion='reduced'] .gd-blink, [data-motion='reduced'] .gd-pupil, [data-motion='reduced'] .gd-scan, [data-motion='reduced'] .gd-pulse, [data-motion='reduced'] .gd-shine, [data-motion='reduced'] .gd-ring, [data-motion='reduced'] .gd-ring2, [data-motion='reduced'] .gd-talk, [data-motion='reduced'] .gd-rise, [data-motion='reduced'] .gd-rays, [data-motion='reduced'] .gd-flicker, [data-motion='reduced'] .gd-flare, [data-motion='reduced'] .etis-wall__drift, [data-motion='reduced'] .etis-wall__sweep, [data-motion='reduced'] .etis-guardian-panel[data-state='danger'] { animation: none !important; }

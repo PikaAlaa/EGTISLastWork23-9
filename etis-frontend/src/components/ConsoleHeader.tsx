@@ -5,7 +5,6 @@ import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import TranslateIcon from '@mui/icons-material/Translate';
 import { TOKENS, type ColorMode } from '../theme/tokens';
-import { EtisBot } from './EtisBot';
 
 interface HeaderProps {
   mode: ColorMode;
@@ -22,10 +21,17 @@ export function ConsoleHeader({ mode, page, onNavigate, onToggleMode }: HeaderPr
       <a className="etis-skip-link" href="#console-panel">{t('common.skipToContent')}</a>
       <Toolbar sx={{ gap: 2, flexWrap: 'wrap', py: 2 }}>
         <Stack direction="row" spacing={2} sx={{ alignItems: 'center', flexGrow: 1, minWidth: 0 }}>
-          <EtisBot size={30} decorative />
+          <span className="etis-cartouche" aria-hidden="true">
+            <svg width="20" height="24" viewBox="0 0 26 30" aria-hidden="true" focusable="false">
+              <path d="M13 1 L24 5 L24 14 C24 22 19 27 13 29 C7 27 2 22 2 14 L2 5 Z" fill="none" stroke="#D4AF37" strokeWidth="2" />
+              <path d="M6 14 Q13 8 20 14 Q13 19 6 14 Z" fill="#2FA4A0" />
+              <circle cx="13" cy="14" r="2.3" fill="#0E1A3A" />
+            </svg>
+            <span className="etis-cartouche__name" aria-hidden="true">ETIS</span>
+          </span>
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="h6" component="div" sx={{ lineHeight: 1.2 }}>{t('app.title')}</Typography>
-            <Typography variant="caption" sx={{ opacity: 0.8, display: { xs: 'none', sm: 'block' } }}>{t('app.subtitle')}</Typography>
+            <Typography variant="caption" sx={{ color: TOKENS[mode].accentOnNavy, display: { xs: 'none', sm: 'block' } }}>{t('app.subtitle')}</Typography>
           </Box>
         </Stack>
         <Tooltip title={t(mode === 'light' ? 'app.darkTheme' : 'app.lightTheme')}>
@@ -46,6 +52,7 @@ export function ConsoleHeader({ mode, page, onNavigate, onToggleMode }: HeaderPr
             value={key} icon={<Icon />} iconPosition="start" label={t(`nav.${key}`)} />)}
         </Tabs>
       </Box>
+      <div className="etis-zig" aria-hidden="true" />
     </AppBar>
   );
 }

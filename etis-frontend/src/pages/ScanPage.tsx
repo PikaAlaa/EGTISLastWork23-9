@@ -7,7 +7,7 @@ import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import PsychologyOutlinedIcon from '@mui/icons-material/PsychologyOutlined';
 import { ScanSurface } from '../components/ScanSurface';
-import { EtisBot } from '../components/EtisBot';
+import { GuardianPanel } from '../components/GuardianPanel';
 import { botStateFor } from '../components/botState';
 import { VerdictChip } from '../components/VerdictChip';
 import { EngineBreakdownCard } from '../components/EngineBreakdownCard';
@@ -36,7 +36,7 @@ export function ScanPage() {
   } finally {if(mounted.current)setLoading(false);}
  }
  const status = loading ? 'scanning' : result?.verdict ?? 'idle';
- const bot = <EtisBot state={botStateFor(status === 'INCOMPLETE' ? 'idle' : status)} size={result ? 56 : 92} tip={!result} />;
+ const bot = <GuardianPanel state={botStateFor(status === 'INCOMPLETE' ? 'idle' : status)} size={result ? 110 : 200} tip={!result} compact={!!result} />;
  return <Box>
   <Typography variant="h1" component="h1" gutterBottom>{t('nav.scan')}</Typography>
   <Typography color="text.secondary">{t('scan.intro')}</Typography>

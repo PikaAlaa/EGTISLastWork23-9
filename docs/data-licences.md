@@ -366,3 +366,14 @@ For PhiUSIIL, omitting `--input` downloads the pinned official UCI ZIP, verifies
 GramBeddings is not yet present. The [authors’ form](https://docs.google.com/forms/d/e/1FAIpQLScuwosnH9JIJYKUeTeR26xxiG6bWXhxYoHjoNSketW5MrCUxQ/viewform) states “free for academic purposes” and releases the download after personal details. Attach the authors’ ZIP and accompanying terms; public redistribution permission is separate. The code repository’s MIT licence is not assumed to cover that external dataset.
 
 The six-member AAST team must choose its project-code licence and copyright holders. Nothing here chooses one for the team.
+
+## Console fonts (December 2026, Egyptian redesign)
+
+| Font | Package | Licence | Use |
+| --- | --- | --- | --- |
+| Cairo | `@fontsource/cairo` 5.3.1 | SIL Open Font License 1.1 | Arabic and body text |
+| Marcellus | `@fontsource/marcellus` 5.3.1 | SIL Open Font License 1.1 | Latin headings, cartouche |
+| IBM Plex Mono | `@fontsource/ibm-plex-mono` 5.3.2 | SIL Open Font License 1.1 | Data values |
+
+The fonts are bundled into the built console; no font is fetched from a CDN at runtime.
+The OFL text ships inside each package (`node_modules/@fontsource/*/LICENSE`).

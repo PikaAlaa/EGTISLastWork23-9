@@ -4,6 +4,8 @@ import { cssVars, MOTION, RADIUS, TOKENS, TYPE_SCALE, type ColorMode } from './t
 /**
  * Console redesign v1 theme (docs/design/console-redesign-v1.md).
  */
+const HEADING_FONT = ['Marcellus', 'Cairo', 'Georgia', 'serif'].join(',');
+
 export function createConsoleTheme(mode: ColorMode, direction: Direction) {
   const t = TOKENS[mode];
   const px = (n: number) => `${n / 16}rem`;
@@ -26,9 +28,9 @@ export function createConsoleTheme(mode: ColorMode, direction: Direction) {
     typography: {
       fontFamily: ['Cairo', 'system-ui', 'Segoe UI', 'sans-serif'].join(','),
       fontSize: 15,
-      h1: { fontSize: px(TYPE_SCALE.h1), fontWeight: 700, lineHeight: 1.25 },
-      h2: { fontSize: px(TYPE_SCALE.h2), fontWeight: 700, lineHeight: 1.3 },
-      h3: { fontSize: px(TYPE_SCALE.h3), fontWeight: 600, lineHeight: 1.35 },
+      h1: { fontFamily: HEADING_FONT, fontSize: px(TYPE_SCALE.h1), fontWeight: 400, lineHeight: 1.25 },
+      h2: { fontFamily: HEADING_FONT, fontSize: px(TYPE_SCALE.h2), fontWeight: 400, lineHeight: 1.3 },
+      h3: { fontFamily: HEADING_FONT, fontSize: px(TYPE_SCALE.h3), fontWeight: 400, lineHeight: 1.35 },
       h4: { fontSize: px(TYPE_SCALE.lead), fontWeight: 600, lineHeight: 1.4 },
       h5: { fontSize: px(TYPE_SCALE.lead), fontWeight: 600, lineHeight: 1.4 },
       h6: { fontSize: px(TYPE_SCALE.body + 1), fontWeight: 600, lineHeight: 1.45 },

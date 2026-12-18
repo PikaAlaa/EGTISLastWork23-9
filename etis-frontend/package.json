@@ -17,6 +17,9 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/marcellus": "^5.3.1",
     "@mui/icons-material": "^9.2.0",
     "@mui/material": "^9.2.0",
     "i18next": "^26.3.6",

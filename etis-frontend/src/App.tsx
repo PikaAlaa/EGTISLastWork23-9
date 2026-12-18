@@ -5,6 +5,7 @@ import { ThemeProvider, CssBaseline, Box, CircularProgress, Container, useMediaQ
 import type { ComponentType } from 'react';
 import { ConsoleHeader } from './components/ConsoleHeader';
 import { PageLoadBoundary } from './components/PageLoadBoundary';
+import { HieroglyphWall } from './components/HieroglyphWall';
 import { pageFromPath, type PageKey } from './navigation';
 import { createConsoleTheme } from './theme/consoleTheme';
 import type { ColorMode } from './theme/tokens';
@@ -77,6 +78,8 @@ export default function App() {
     <CacheProvider value={cache}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        <div className="etis-page-bg" data-mode={mode}>
+        <HieroglyphWall tone={mode === 'light' ? 'light' : 'dark'} drift />
         <ConsoleHeader page={activePage} mode={mode} onNavigate={navigate} onToggleMode={toggleMode} />
         <Container key={activePage} maxWidth="lg" component="main" className="etis-page-in"
           sx={{ px: { xs: 4, sm: 6 }, pt: { xs: 5, sm: 8 }, pb: 12 }}>
@@ -91,6 +94,7 @@ export default function App() {
             </PageLoadBoundary>
           </div>
         </Container>
+        </div>
       </ThemeProvider>
     </CacheProvider>
   );
