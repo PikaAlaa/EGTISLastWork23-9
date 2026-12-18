@@ -6,6 +6,32 @@ per-rule owner review, 24 November 2026). The §4 rule and the per-file techniqu
 were frozen on 24 November 2026 in `evaluation/reports/2026-11-host-v1/` before any
 measurement; amendment 3 was re-frozen there, also before any measurement.
 
+### Amendment 5 (18 December 2026, approved by the owner, before any re-measurement)
+
+Dated amendment, written after the step 9 gate run of 1 December 2026 and before any
+re-measurement. It changes nothing in the frozen rule except what §4.7.5 allows: it is the
+owner-approved amendment that §4.7.5 requires before gate 4 may be measured again. Like
+amendment 4, it keeps the frozen §4 text (`selection_rule.md`) byte for byte, so `FREEZE.json`
+is unchanged.
+
+1. **Reason.** The step 9 CPU runs (`evaluation/reports/2026-11-host-v1/step9/cpu.json`,
+   p95 65.292 s > 60 s) overlapped a full pytest run on the same PC, as recorded in that
+   folder's `RESULTS.md`. The background load makes the measurement unfit to decide gate 4.
+2. **Exactly one re-measurement of gate 4 only.** Same producer
+   (`evaluation/host_gate_inputs.py cpu`), same 100,000 events, same 5 runs, same samples,
+   candidates, rules, thresholds, windows, labels and code, plus only the quiet-machine
+   check below. Gates 1–3 and every other input stay exactly as committed on 1 December.
+3. **Quiet machine.** With `--amendment-5`, before each of the 5 runs the producer measures
+   the whole computer's CPU use over 5 seconds and refuses to time the run if it is above
+   15 %. The value before each run is written into the new `cpu.json`. The owner closes
+   tests, builds, scans and browsers first.
+4. **Final whatever it shows.** `evaluation/host_gates.py` is then run once, unchanged. If
+   the p95 is ≤ 60 s the step 9 decision is recomputed from the unchanged gates; if not,
+   nothing ships and the report says so. There is no further re-measurement.
+5. **Nothing is deleted.** The 1 December `cpu.json` and `shipped_manifest.json` are kept,
+   renamed with the suffix `-superseded-2026-12-01`, and `RESULTS.md` keeps the old table
+   marked as superseded.
+
 ### Amendment 1 (24 November 2026, approved by the owner, before any measurement)
 
 1. **Benign corpus.** The team-built VM corpus is replaced by the **owner's own Windows PC

@@ -190,10 +190,54 @@ def cpu_run(paths: list[Path], candidates, events: int, read=None, clock=time.pe
     return {'seconds': clock() - start, 'events_parsed': parsed, 'files_parsed': parsed_files}
 
 
-def cpu(paths: list[Path], candidates, events: int, runs: int, read=None) -> dict:
+# Amendment 5 (18 December 2026): the single gate 4 re-measurement only starts on a quiet machine.
+QUIET_LIMIT_PERCENT = 15.0     # whole-computer CPU use over the sampling window, before each run
+QUIET_WINDOW_SECONDS = 5.0
+
+
+def _system_cpu_times():
+    """(idle, total) CPU time of the whole computer, from the operating system, no extra package."""
+    if os.name == 'nt':
+        import ctypes
+        from ctypes import wintypes
+        idle, kernel, user = wintypes.FILETIME(), wintypes.FILETIME(), wintypes.FILETIME()
+        if not ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(idle), ctypes.byref(kernel), ctypes.byref(user)):
+            raise SystemExit('cpu_quiet_check_unavailable')
+        as_int = lambda ft: (ft.dwHighDateTime << 32) | ft.dwLowDateTime
+        return as_int(idle), as_int(kernel) + as_int(user)       # kernel time already includes idle
+    with open('/proc/stat', encoding='ascii') as handle:
+        fields = [int(v) for v in handle.readline().split()[1:]]
+    return fields[3] + fields[4], sum(fields)
+
+
+def system_cpu_percent(window: float = QUIET_WINDOW_SECONDS, times=_system_cpu_times, sleep=time.sleep) -> float:
+    """Whole-computer CPU use in percent over `window` seconds."""
+    idle0, total0 = times()
+    sleep(window)
+    idle1, total1 = times()
+    total = total1 - total0
+    return 0.0 if total <= 0 else round(100.0 * (1 - (idle1 - idle0) / total), 1)
+
+
+def require_quiet(measure=system_cpu_percent, limit: float = QUIET_LIMIT_PERCENT) -> float:
+    """Refuse to time a run while other work keeps the computer busy (amendment 5)."""
+    busy = measure()
+    if busy > limit:
+        raise SystemExit(f'cpu_machine_busy: {busy}% > {limit}% - close other programs (tests, builds, scans, '
+                         'browsers) and run again')
+    return busy
+
+
+def cpu(paths: list[Path], candidates, events: int, runs: int, read=None, quiet=None) -> dict:
     from app.engines.host.detections import NATIVE_RULES
-    results = [cpu_run(paths, candidates, events, read) for _ in range(runs)]
-    return {'schema': SCHEMA_CPU, 'events': events, 'runs_seconds': [round(r['seconds'], 3) for r in results],
+    results, background = [], []
+    for _ in range(runs):
+        if quiet is not None:
+            background.append(quiet())
+        results.append(cpu_run(paths, candidates, events, read))
+    extra = {'amendment': 5, 'background_cpu_percent_before_each_run': background,
+             'quiet_limit_percent': QUIET_LIMIT_PERCENT} if quiet is not None else {}
+    return {**extra, 'schema': SCHEMA_CPU, 'events': events, 'runs_seconds': [round(r['seconds'], 3) for r in results],
             'events_parsed_per_run': [r['events_parsed'] for r in results],
             'files_parsed_per_run': [r['files_parsed'] for r in results],
             'source': 'development-half sample files in manifest order, cycled',
@@ -221,6 +265,8 @@ def main(argv=None) -> int:
     cpu_p.add_argument('--samples-root', type=Path, required=True)
     cpu_p.add_argument('--events', type=int, default=100_000)
     cpu_p.add_argument('--runs', type=int, default=5)
+    cpu_p.add_argument('--amendment-5', action='store_true',
+                       help='the single owner-approved re-measurement: check the machine is quiet before each run')
     for p in (dev, unit, cpu_p):
         p.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
@@ -245,7 +291,8 @@ def main(argv=None) -> int:
         print(json.dumps({k: result[k] for k in ('samples', 'samples_parsed', 'parse_failures', 'sigma_candidates')}))
         return 0
     paths = [sample_path(args.samples_root, directory, e) for e in entries]
-    result = cpu(paths, selection.candidates, args.events, args.runs)
+    result = cpu(paths, selection.candidates, args.events, args.runs,
+                 quiet=require_quiet if args.amendment_5 else None)
     _write(args.out, result)
     print(json.dumps({'runs_seconds': result['runs_seconds']}))
     return 0

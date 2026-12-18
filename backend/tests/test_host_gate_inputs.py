@@ -134,3 +134,32 @@ def test_cpu_parses_until_the_event_count_and_times_each_run(files):
     assert run['seconds'] == 1 and run['events_parsed'] == 62 and run['files_parsed'] == 5
     with pytest.raises(SystemExit, match='cpu_no_readable_files'):
         tool.cpu_run([base / broken['paths'][0]], candidates(), 1)
+
+
+# Amendment 5: quiet-machine check before the single gate 4 re-measurement (invented numbers only)
+
+def test_amendment_5_refuses_a_busy_machine():
+    with pytest.raises(SystemExit, match='cpu_machine_busy'):
+        tool.require_quiet(measure=lambda: 42.0)
+
+
+def test_amendment_5_accepts_a_quiet_machine_and_records_the_load():
+    assert tool.require_quiet(measure=lambda: 3.5) == 3.5
+
+
+def test_amendment_5_system_cpu_percent_uses_idle_and_total_times():
+    samples = iter([(100, 200), (175, 300)])          # 75 idle out of 100 -> 25 % busy
+    assert tool.system_cpu_percent(window=0, times=lambda: next(samples), sleep=lambda _s: None) == 25.0
+
+
+def test_amendment_5_cpu_records_background_load_per_run(monkeypatch):
+    monkeypatch.setattr(tool, 'cpu_run', lambda *a, **k: {'seconds': 1.0, 'events_parsed': 10, 'files_parsed': 1})
+    loads = iter([2.0, 3.0])
+    result = tool.cpu([], [], 10, 2, quiet=lambda: next(loads))
+    assert result['amendment'] == 5 and result['background_cpu_percent_before_each_run'] == [2.0, 3.0]
+    assert result['runs_seconds'] == [1.0, 1.0]
+
+
+def test_without_amendment_5_flag_the_output_is_unchanged(monkeypatch):
+    monkeypatch.setattr(tool, 'cpu_run', lambda *a, **k: {'seconds': 1.0, 'events_parsed': 10, 'files_parsed': 1})
+    assert 'amendment' not in tool.cpu([], [], 10, 1)

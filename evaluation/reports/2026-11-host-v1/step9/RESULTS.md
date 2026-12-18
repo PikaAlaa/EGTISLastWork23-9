@@ -1,5 +1,12 @@
 # Host engine v1 — step 9 gate results (1 December 2026)
 
+> **18 December 2026:** host amendment 5 (`docs/design/host-engine-v1.md`, top) allows exactly
+> one quiet-machine re-measurement of gate 4 because these CPU runs overlapped a full pytest
+> run. Until that re-measurement is committed, the result below stands. Command for the owner
+> (nothing else running, Chrome closed):
+>
+> `python evaluation/host_gate_inputs.py cpu --amendment-5 --samples-root ..\ETIS\data\external\evtx-attack-samples --out <step9>/cpu.json`
+
 **Outcome: nothing ships.** Gate 4 (CPU) failed: p95 over 5 runs = **65.292 s** > 60 s.
 Under §4.7.5 no rule is removed automatically. A re-measurement needs a dated amendment that
 the owner approves, and none has been made. Selection used only the development half. The
