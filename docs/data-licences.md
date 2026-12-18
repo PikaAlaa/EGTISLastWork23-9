@@ -150,7 +150,7 @@ Licence/terms: read from each package's PyPI metadata for the pinned version on 
 | --- | --- | --- | --- | --- |
 | thrember (EMBER2024 repository) | 0.1.0 @ 0ef753e8 | commit 2025-08-22 | Apache-2.0 (repository LICENSE; the pyproject has no licence field) | permissive |
 | pefile | 2024.8.26 | 2024-08-26 | MIT | permissive |
-| signify | 0.8.1 | 2025-08-16 | MIT | permissive |
+| signify | 0.7.1 (amendment 7; was 0.8.1) | 2024-09-11 | MIT | permissive |
 | polars | 2.1.0 | 2026-10-25 | MIT | permissive |
 | polars-runtime-32 | 2.1.0 | 2026-10-25 | MIT | permissive |
 | tqdm | 4.70.1 | 2026-09-11 | MPL-2.0 AND MIT | **weak copyleft (MPL-2.0, file-level)** |
@@ -173,7 +173,7 @@ Licence/terms: read from each package's PyPI metadata for the pinned version on 
 
 oscrypto is installed from upstream commit [wbond/oscrypto@1547f535](https://github.com/wbond/oscrypto/tree/1547f535001ba568b239b8797465536759c742a3) (2023-08-23) instead of PyPI 1.3.0. On Linux, oscrypto finds libcrypto's version with a regex, and 1.3.0's regex (`\b(\d\.\d\.\d[a-z]*)\b`) cannot parse a version with a two-digit part, such as OpenSSL 3.0.13 on GitHub's Ubuntu runners. Importing signify, and so thrember, then fails with `LibraryNotFoundError`. At that commit, `oscrypto/_openssl/_libcrypto_ctypes.py` and `_libcrypto_cffi.py` use `\b(\d+\.\d+\.\d+[a-z]*)\b`, which parses 3.0.13 and 3.5.9 (read on 2026-11-26). Windows is unaffected, because oscrypto uses CNG there.
 
-Flags: tqdm and mscerts are MPL-2.0. That is weak, file-level copyleft: using them unmodified as separate dependencies needs no change to ETIS's own licence, but anyone redistributing them must keep their source available under MPL-2.0 and keep the licence notices. Nothing in this set is GPL or non-commercial. signify is pinned below its newest release (0.9.3) because 0.9.0 removed the API this thrember commit calls.
+Flags: tqdm and mscerts are MPL-2.0. That is weak, file-level copyleft: using them unmodified as separate dependencies needs no change to ETIS's own licence, but anyone redistributing them must keep their source available under MPL-2.0 and keep the licence notices. Nothing in this set is GPL or non-commercial. signify is pinned below its newest release (0.9.3) because 0.9.0 removed the API this thrember commit calls. Since malware amendment 7 (1 December 2026) the pin is 0.7.1, thrember's declared minimum: in 0.8.x `SignedData.certificates` is a `CertificateStore` that cannot be sliced, which thrember's Authenticode features do, so signed files failed extraction (owner-PC run 1). 0.7.1 is published on PyPI as a source distribution only (SHA-256 `501073db65aadce6c651f2a8c626d7e47d6eb50b37b874e062fca9c52427e2b2`), under the same MIT licence and with the same dependencies as 0.8.1.
 
 Public redistribution: These are code libraries installed with pip, used unmodified as separate dependencies; ETIS does not copy or vendor their source. They are kept out of `requirements-runtime.txt`, so the phishing runtime, Docker image and installer do not include them. `LICENSE` remains the team's decision.
 
