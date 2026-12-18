@@ -1,0 +1,133 @@
+{
+ "run": 2,
+ "amendment": 1,
+ "per_message": [
+  {
+   "id": "G01",
+   "label": "legitimate",
+   "verdict": "LOW",
+   "decisive_reason": "no_warning_signs",
+   "supporting_signals": [],
+   "analysis_complete": true,
+   "text_probability": 0.0017,
+   "link_count": 1,
+   "brand_on_link": []
+  },
+  {
+   "id": "G02",
+   "label": "legitimate",
+   "verdict": "MEDIUM",
+   "decisive_reason": "text_model_high_uncorroborated",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ],
+   "analysis_complete": true,
+   "text_probability": 0.1121,
+   "link_count": 1,
+   "brand_on_link": []
+  },
+  {
+   "id": "G03",
+   "label": "legitimate",
+   "verdict": "LOW",
+   "decisive_reason": "no_warning_signs",
+   "supporting_signals": [],
+   "analysis_complete": true,
+   "text_probability": 0.0902,
+   "link_count": 0,
+   "brand_on_link": []
+  },
+  {
+   "id": "G04",
+   "label": "phishing",
+   "verdict": "MEDIUM",
+   "decisive_reason": "text_keywords",
+   "supporting_signals": [
+    "text_keywords",
+    "text_model_high_uncorroborated"
+   ],
+   "analysis_complete": true,
+   "text_probability": 0.984,
+   "link_count": 0,
+   "brand_on_link": []
+  },
+  {
+   "id": "G05",
+   "label": "phishing",
+   "verdict": "MEDIUM",
+   "decisive_reason": "text_model_high_uncorroborated",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ],
+   "analysis_complete": true,
+   "text_probability": 1.0,
+   "link_count": 1,
+   "brand_on_link": []
+  },
+  {
+   "id": "G06",
+   "label": "legitimate",
+   "verdict": "LOW",
+   "decisive_reason": "no_warning_signs",
+   "supporting_signals": [],
+   "analysis_complete": true,
+   "text_probability": 0.0136,
+   "link_count": 1,
+   "brand_on_link": []
+  },
+  {
+   "id": "G07",
+   "label": "phishing",
+   "verdict": "MEDIUM",
+   "decisive_reason": "text_model_high_uncorroborated",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ],
+   "analysis_complete": true,
+   "text_probability": 0.9993,
+   "link_count": 1,
+   "brand_on_link": []
+  },
+  {
+   "id": "G08",
+   "label": "phishing",
+   "verdict": "MEDIUM",
+   "decisive_reason": "text_model_high_uncorroborated",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ],
+   "analysis_complete": true,
+   "text_probability": 0.9398,
+   "link_count": 1,
+   "brand_on_link": []
+  },
+  {
+   "id": "G09",
+   "label": "legitimate",
+   "verdict": "LOW",
+   "decisive_reason": "no_warning_signs",
+   "supporting_signals": [],
+   "analysis_complete": true,
+   "text_probability": 0.008,
+   "link_count": 1,
+   "brand_on_link": [
+    "Orange Egypt"
+   ]
+  },
+  {
+   "id": "G10",
+   "label": "legitimate",
+   "verdict": "MEDIUM",
+   "decisive_reason": "text_model_high_uncorroborated",
+   "supporting_signals": [
+    "text_model_high_uncorroborated"
+   ],
+   "analysis_complete": true,
+   "text_probability": 0.9877,
+   "link_count": 1,
+   "brand_on_link": [
+    "Orange Egypt"
+   ]
+  }
+ ]
+}
