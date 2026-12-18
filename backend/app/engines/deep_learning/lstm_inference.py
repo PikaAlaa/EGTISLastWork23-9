@@ -22,8 +22,10 @@ def _load_artifacts():
             import tensorflow as tf
             _inference=tf.function(lambda values:_model(values,training=False),reduce_retracing=True)
         if _tokenizer is None:
+            from app.engines.artifact_integrity import verify_trusted
+            verify_trusted(TOKENIZER_PATH)  # refuse a replaced or unknown pickle before unpickling it
             with TOKENIZER_PATH.open('rb') as stream:
-                _tokenizer = pickle.load(stream)
+                _tokenizer = pickle.load(stream)  # nosec B301 - SHA-256 pinned above
 
 def calculate_lstm_phishing_score(text: str) -> dict:
     if not isinstance(text, str) or not text.strip():

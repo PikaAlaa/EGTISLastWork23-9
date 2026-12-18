@@ -1,14 +1,14 @@
-import hashlib
 from functools import lru_cache
 import joblib
-from pathlib import Path
 from app.core.settings import settings
 from app.core.text_utils import normalize_arabic_text, text_windows
+from app.engines.artifact_integrity import verify_trusted
 
 @lru_cache(maxsize=2)
 def load_character_model(path):
+    sha=verify_trusted(path)  # refuse a replaced or unknown pickle before joblib runs it
     artifact=joblib.load(path)
-    artifact['version']=hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16]
+    artifact['version']=sha[:16]
     return artifact
 
 def score_text(text):

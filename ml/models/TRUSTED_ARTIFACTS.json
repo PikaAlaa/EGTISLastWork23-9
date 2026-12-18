@@ -1,0 +1,9 @@
+{
+  "purpose": "SHA-256 of the only pickle-based model files ETIS will load (backend/app/engines/artifact_integrity.py). Adding a hash here is a release decision.",
+  "pinned": "2026-12-18",
+  "artifacts": [
+    {"path": "ml/models/deployed_char.joblib", "sha256": "023808d71047b76b5b62e535ce512fddd8e3b1268af90a0a9c98e92b5fb13d83"},
+    {"path": "ml/models/url_host_v3.joblib", "sha256": "1b964f155ef290beeb2487f7f5804a8ab9587ee6864260664af0802964c10e52"},
+    {"path": "ml/data/tokenizer.pkl", "sha256": "836478ed604ee570d05e3c71f27aae34cc70f8c2f6a7c77ba6f13bab8aeca10e"}
+  ]
+}
