@@ -131,6 +131,18 @@
    "previous_selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
    "selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
    "measurements_before_amendment": "none"
+  },
+  {
+   "amendment": 3,
+   "date": "2026-12-19",
+   "section": "4.4, 4.13",
+   "file": "amendment-3.md",
+   "file_sha256": "30977bc47eac85e665ede5aef2688436db9c02524240c8295f013430554dc03b",
+   "summary": "owner decision before any measurement: the DNS-Client log rolled over (only 14-19 Dec left) and firewall logging was off; keep the frozen rule, extend the benign window to a single 23 Dec export (N recorded as found), turn firewall logging on now; no rule text, gate, constant or code changes",
+   "approved_by": "owner",
+   "previous_selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "measurements_before_amendment": "none"
   }
  ]
 }
