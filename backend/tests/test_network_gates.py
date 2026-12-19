@@ -432,8 +432,8 @@ def test_missing_coverage_stops_the_gates(change, code):
 
 def test_the_amendment_text_and_record_are_checked(frozen_copy):
     report = frozen_copy / tool.REPORT
-    for name in ('amendment-1.md', 'amendment-2.md'):
-        shutil.copyfile(ROOT / tool.REPORT / name, report / name)
+    for path in sorted((ROOT / tool.REPORT).glob('amendment-*.md')):
+        shutil.copyfile(path, report / path.name)
     assert tool.verify_frozen(frozen_copy)
     (report / 'amendment-2.md').write_text('edited', encoding='utf-8')
     with pytest.raises(tool.GateError, match='amendment_file_mismatch'):
@@ -450,4 +450,12 @@ def test_amendment_2_is_recorded_before_any_measurement():
     entry = next(a for a in freeze['amendments'] if a['amendment'] == 2)
     assert entry['measurements_before_amendment'] == 'none' and entry['date'] == '2026-11-30'
     assert entry['selection_rule_sha256'] == freeze['files']['selection_rule.md']['sha256']
+    assert 'Before any measurement' in (ROOT / tool.REPORT / entry['file']).read_text(encoding='utf-8')
+
+def test_amendment_3_is_recorded_before_any_measurement_and_keeps_the_rule():
+    freeze = json.loads((ROOT / tool.REPORT / 'FREEZE.json').read_text(encoding='utf-8'))
+    entry = next(a for a in freeze['amendments'] if a['amendment'] == 3)
+    assert entry['measurements_before_amendment'] == 'none' and entry['date'] == '2026-12-19'
+    assert entry['selection_rule_sha256'] == freeze['files']['selection_rule.md']['sha256']
+    assert 'inputs' not in entry                     # no code or frozen input changes
     assert 'Before any measurement' in (ROOT / tool.REPORT / entry['file']).read_text(encoding='utf-8')
