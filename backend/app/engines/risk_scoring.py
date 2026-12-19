@@ -2,6 +2,7 @@
 
 Scores are indicator strengths, never calibrated probabilities or additive points.
 """
+import os
 import time
 from app.core.exceptions import InvalidScanInputError
 from app.core.url_utils import parse_url, extract_links, MAX_LINKS, MAX_TEXT_LENGTH
@@ -11,6 +12,7 @@ from app.engines.rule_based.url_pattern_analyzer import calculate_url_pattern_sc
 from app.engines.rule_based.arabic_keyword_detector import calculate_arabic_keyword_phishing_score
 from app.engines.rule_based.english_keyword_detector import calculate_english_keyword_phishing_score
 from app.engines.threat_intel.blacklist_lookup import calculate_blacklist_reputation_score, blacklist_health, SHARED_HOSTING_DOMAINS
+from app.engines.sender_checks import has_easy_money_offer, has_hidden_or_foreign_contact
 from app.engines.text_model import score_text
 from app.models.brand import EgyptianBrand, BrandDomain
 from app.core.brand_contacts import official_contact
@@ -153,8 +155,17 @@ def calculate_final_risk_score(text=None, url=None, db=None, sender_type=None):
     if url_model_high and (secret_request or any((item.get('brand') or {}).get('decisive') for item in links)):
         decisive.append('url_model_corroborated')
     corroborated_text = bool(links and has_url_side_evidence(links)) or secret_request or urgent_contact
-    if text_high and corroborated_text:
+    # Candidate sender-consistency v1 (docs/design/sender-consistency-v1.md). OFF unless
+    # ETIS_SENDER_POLICY=sender-consistency-v1; it ships only if its frozen gates pass.
+    candidate = os.getenv('ETIS_SENDER_POLICY') == 'sender-consistency-v1'
+    if candidate and text_high and not corroborated_text and has_easy_money_offer(text) \
+            and has_hidden_or_foreign_contact(links):
+        decisive.append('text_high_job_scam_pattern')          # C1
+    elif text_high and corroborated_text:
         decisive.append('text_high_corroborated')
+    elif text_high and candidate and links and all(item.get('verified_official_host') for item in links) \
+            and not secret_request and not urgent_contact:
+        pass                                                   # C2: only official links, text model alone
     elif text_high:
         supporting.append('text_model_high_uncorroborated')
     unavailable = sorted(set(unavailable))

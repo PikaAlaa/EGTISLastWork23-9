@@ -52,3 +52,28 @@ def test_checks_never_change_the_verdict(client, db):
     assert with_checks['verdict'] == plain['verdict']
     assert with_checks['decisive_reason'] == plain['decisive_reason']
     assert with_checks['supporting_signals'] == plain['supporting_signals']
+
+
+# Candidate sender-consistency v1 rules: OFF by default (invented messages only)
+
+def _verdict(monkeypatch, db, text, policy):
+    from app.engines.risk_scoring import calculate_final_risk_score
+    if policy:
+        monkeypatch.setenv('ETIS_SENDER_POLICY', 'sender-consistency-v1')
+    else:
+        monkeypatch.delenv('ETIS_SENDER_POLICY', raising=False)
+    return calculate_final_risk_score(text=text, db=db, sender_type='mobile_number')
+
+
+def test_candidate_policy_is_off_by_default(monkeypatch, db):
+    text = JOB_AR + ' https://wa.me/999000111222'
+    assert 'text_high_job_scam_pattern' not in _verdict(monkeypatch, db, text, False)['supporting_signals']
+
+
+def test_candidate_c1_only_raises_with_offer_and_hidden_or_foreign_contact(monkeypatch, db):
+    from app.engines.sender_checks import has_easy_money_offer, has_hidden_or_foreign_contact
+    assert has_easy_money_offer(JOB_AR) and not has_easy_money_offer('عرض خصم على المشتريات')
+    assert has_hidden_or_foreign_contact([FOREIGN_WA]) and has_hidden_or_foreign_contact([SHORT])
+    assert not has_hidden_or_foreign_contact([EGYPT_WA, OFFICIAL])
+    on = _verdict(monkeypatch, db, 'مرحبا كيف حالك https://wa.me/999000111222', True)
+    assert 'text_high_job_scam_pattern' not in on['supporting_signals']
