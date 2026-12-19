@@ -14,7 +14,10 @@ export interface AnalyzeResponse {
   text_finding: {score: number; probability: number; model: string; version: string; windows: number} | null;
   analysis_complete: boolean; checks_unavailable: string[]; policy_version: string;
   timing_ms: number; saved: boolean; save_error: string | null;
+  /** Explanation only: never changes the verdict (backend/app/engines/sender_checks.py). */
+  sender_checks?: SenderCheck[];
 }
+export interface SenderCheck { code: string; tone: 'reassuring' | 'warning'; brands?: string[] }
 // ---- GET /threats ----
 
 export interface ThreatEntry {

@@ -45,3 +45,13 @@ These would need a new frozen, dated rule measured on new data before any change
 2. A mobile-number sender + a WhatsApp link to a foreign country code + a salary or "earn
    per day" offer could count as corroboration (would have raised G05 and G07).
 3. More genuine Egyptian SMS, collected with consent, are needed before any accuracy claim.
+
+## Follow-up (19 December 2026): shown as explanation only
+
+`backend/app/engines/sender_checks.py` now shows these observations beside the verdict in the
+console ("Sender checks"): links that all go to the brand's verified website from a company
+sender, a WhatsApp link to a non-Egyptian number, a shortened link, a job or easy-money offer, a
+personal-number sender, and the combined job-scam pattern. They are **explanation only**: a
+test (`backend/tests/test_sender_checks.py`) checks that the verdict, decisive reason and
+supporting signals are identical with and without them. Turning any of them into a verdict rule
+still needs a new frozen rule and new data.

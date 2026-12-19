@@ -96,16 +96,80 @@
   },
   "soc": {
     "indicatorType": "النوع",
-    "severity": { "info": "معلومة", "low": "منخفضة", "medium": "متوسطة", "high": "عالية", "critical": "حرجة" },
-    "status": { "open": "مفتوحة", "investigating": "قيد التحقيق", "resolved": "تم الحل" },
-    "resolution": { "true_positive": "تهديد مؤكد", "false_positive": "إنذار كاذب", "benign": "غير ضارة", "duplicate": "مكررة" },
-    "domain": { "phishing": "التصيد الاحتيالي", "malware": "البرمجيات الخبيثة", "network": "الشبكة", "host": "الأجهزة" },
-    "confidence": { "confirmed": "مؤكدة", "corroborated": "مدعومة بدليل مستقل", "single_signal": "إشارة واحدة", "undetermined": "غير محددة" },
-    "kind": { "sms_phishing": "تصيد عبر رسالة", "url_phishing": "تصيد عبر رابط", "known_bad_hash": "ملف ضار معروف", "yara_match": "تطابق قاعدة YARA", "ml_suspicious_pe": "برنامج مشبوه (النموذج)", "known_bad_destination": "وجهة ضارة معروفة", "phishing_domain_lookup": "استعلام عن نطاق تصيد", "suspicious_domain": "نطاق مشبوه", "beaconing": "إرسال نبضات", "unusual_port": "منفذ غير معتاد", "dns_tunnelling_signs": "علامات أنفاق DNS", "rare_destination": "وجهة نادرة" },
-    "type": { "domain": "نطاق", "url": "رابط", "ip": "عنوان IP", "hash": "بصمة ملف", "phone": "رقم هاتف", "email": "بريد إلكتروني" },
-    "role": { "delivery_link": "الرابط المرسل", "link_host": "مضيف الرابط", "lookalike_domain": "نطاق مشابه", "contact_phone": "رقم للتواصل", "contact_email": "بريد للتواصل", "remote_endpoint": "الطرف البعيد", "resolved_name": "الاسم المستعلم عنه", "connecting_process": "العملية المتصلة" },
-    "sourceKind": { "scan": "فحص", "feed": "قائمة تهديدات", "analyst": "محلل", "community": "بلاغ مجتمعي", "sensor": "مستشعر", "import": "استيراد" },
-    "matrix": { "enterprise": "المؤسسات", "mobile": "الأجهزة المحمولة" }
+    "severity": {
+      "info": "معلومة",
+      "low": "منخفضة",
+      "medium": "متوسطة",
+      "high": "عالية",
+      "critical": "حرجة"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "investigating": "قيد التحقيق",
+      "resolved": "تم الحل"
+    },
+    "resolution": {
+      "true_positive": "تهديد مؤكد",
+      "false_positive": "إنذار كاذب",
+      "benign": "غير ضارة",
+      "duplicate": "مكررة"
+    },
+    "domain": {
+      "phishing": "التصيد الاحتيالي",
+      "malware": "البرمجيات الخبيثة",
+      "network": "الشبكة",
+      "host": "الأجهزة"
+    },
+    "confidence": {
+      "confirmed": "مؤكدة",
+      "corroborated": "مدعومة بدليل مستقل",
+      "single_signal": "إشارة واحدة",
+      "undetermined": "غير محددة"
+    },
+    "kind": {
+      "sms_phishing": "تصيد عبر رسالة",
+      "url_phishing": "تصيد عبر رابط",
+      "known_bad_hash": "ملف ضار معروف",
+      "yara_match": "تطابق قاعدة YARA",
+      "ml_suspicious_pe": "برنامج مشبوه (النموذج)",
+      "known_bad_destination": "وجهة ضارة معروفة",
+      "phishing_domain_lookup": "استعلام عن نطاق تصيد",
+      "suspicious_domain": "نطاق مشبوه",
+      "beaconing": "إرسال نبضات",
+      "unusual_port": "منفذ غير معتاد",
+      "dns_tunnelling_signs": "علامات أنفاق DNS",
+      "rare_destination": "وجهة نادرة"
+    },
+    "type": {
+      "domain": "نطاق",
+      "url": "رابط",
+      "ip": "عنوان IP",
+      "hash": "بصمة ملف",
+      "phone": "رقم هاتف",
+      "email": "بريد إلكتروني"
+    },
+    "role": {
+      "delivery_link": "الرابط المرسل",
+      "link_host": "مضيف الرابط",
+      "lookalike_domain": "نطاق مشابه",
+      "contact_phone": "رقم للتواصل",
+      "contact_email": "بريد للتواصل",
+      "remote_endpoint": "الطرف البعيد",
+      "resolved_name": "الاسم المستعلم عنه",
+      "connecting_process": "العملية المتصلة"
+    },
+    "sourceKind": {
+      "scan": "فحص",
+      "feed": "قائمة تهديدات",
+      "analyst": "محلل",
+      "community": "بلاغ مجتمعي",
+      "sensor": "مستشعر",
+      "import": "استيراد"
+    },
+    "matrix": {
+      "enterprise": "المؤسسات",
+      "mobile": "الأجهزة المحمولة"
+    }
   },
   "incidents": {
     "intro": "تجمع الحوادث نتائج الفحوص التي تشترك في مؤشر واحد. تُسجَّل إجراءات المحلل هنا محليًا ولا تغيّر أي نتيجة فحص.",
@@ -163,7 +227,10 @@
     "sources": "رُصد بواسطة",
     "techniques": "تقنيات ATT&CK",
     "related": "حوادث مرتبطة",
-    "relation": { "related": "مرتبطة بـ", "merged_into": "رابط دمج" },
+    "relation": {
+      "related": "مرتبطة بـ",
+      "merged_into": "رابط دمج"
+    },
     "events": "سجل النشاط",
     "action": {
       "created": "إنشاء الحادثة",
@@ -175,7 +242,10 @@
       "campaign_assigned": "عُيّنت لحملة",
       "findings_expired": "الاحتفاظ بالبيانات"
     },
-    "actor": { "etis": "ETIS", "local-operator": "محلل محلي" },
+    "actor": {
+      "etis": "ETIS",
+      "local-operator": "محلل محلي"
+    },
     "errors": {
       "resolution_required": "اختر نوع الحل قبل إغلاق الحادثة.",
       "reopen_note_required": "اكتب ملاحظة توضح سبب إعادة فتح الحادثة.",
@@ -828,5 +898,16 @@
     "cancel": "تراجع",
     "revokeDone": "أُلغي اقتران الجهاز.",
     "revokeFailed": "تعذّر إلغاء اقتران الجهاز. حاول مرة أخرى."
+  },
+  "senderChecks": {
+    "heading": "فحص المُرسِل",
+    "note": "دليل إضافي فقط. هذه الفحوص لا تغيّر النتيجة، واسم المُرسِل يمكن تزويره.",
+    "links_match_official_domain": "كل الروابط تؤدي إلى الموقع الرسمي لـ {{brands}}.",
+    "links_match_official_domain_nobrand": "كل الروابط تؤدي إلى موقع رسمي موثّق.",
+    "whatsapp_foreign_number": "رابط واتساب يؤدي إلى رقم هاتف خارج مصر.",
+    "shortened_link": "رابط مختصر يُخفي وجهته الحقيقية.",
+    "job_or_easy_money_offer": "الرسالة تعرض وظيفة أو مكسبًا سهلًا بمبلغ محدد.",
+    "personal_number_sender": "أُرسلت من رقم موبايل شخصي، وليس من اسم شركة.",
+    "job_scam_pattern": "رقم شخصي + عرض وظيفة بمكسب سهل + رابط مخفي أو أجنبي = نمط شائع لنصب الوظائف."
   }
 }

@@ -96,16 +96,80 @@
   },
   "soc": {
     "indicatorType": "Type",
-    "severity": { "info": "Info", "low": "Low", "medium": "Medium", "high": "High", "critical": "Critical" },
-    "status": { "open": "Open", "investigating": "Investigating", "resolved": "Resolved" },
-    "resolution": { "true_positive": "Confirmed threat", "false_positive": "False alarm", "benign": "Benign", "duplicate": "Duplicate" },
-    "domain": { "phishing": "Phishing", "malware": "Malware", "network": "Network", "host": "Host" },
-    "confidence": { "confirmed": "Confirmed", "corroborated": "Corroborated", "single_signal": "Single signal", "undetermined": "Undetermined" },
-    "kind": { "sms_phishing": "SMS phishing", "url_phishing": "URL phishing", "known_bad_hash": "Known malicious file", "yara_match": "YARA rule match", "ml_suspicious_pe": "Suspicious program (model)", "known_bad_destination": "Known malicious destination", "phishing_domain_lookup": "Phishing domain lookup", "suspicious_domain": "Suspicious domain", "beaconing": "Beaconing", "unusual_port": "Unusual port", "dns_tunnelling_signs": "DNS tunnelling signs", "rare_destination": "Rare destination" },
-    "type": { "domain": "Domain", "url": "URL", "ip": "IP address", "hash": "File hash", "phone": "Phone number", "email": "Email" },
-    "role": { "delivery_link": "Delivery link", "link_host": "Link host", "lookalike_domain": "Lookalike domain", "contact_phone": "Contact phone", "contact_email": "Contact email", "remote_endpoint": "Remote endpoint", "resolved_name": "Resolved name", "connecting_process": "Connecting process" },
-    "sourceKind": { "scan": "Scan", "feed": "Threat feed", "analyst": "Analyst", "community": "Community report", "sensor": "Sensor", "import": "Import" },
-    "matrix": { "enterprise": "Enterprise", "mobile": "Mobile" }
+    "severity": {
+      "info": "Info",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "status": {
+      "open": "Open",
+      "investigating": "Investigating",
+      "resolved": "Resolved"
+    },
+    "resolution": {
+      "true_positive": "Confirmed threat",
+      "false_positive": "False alarm",
+      "benign": "Benign",
+      "duplicate": "Duplicate"
+    },
+    "domain": {
+      "phishing": "Phishing",
+      "malware": "Malware",
+      "network": "Network",
+      "host": "Host"
+    },
+    "confidence": {
+      "confirmed": "Confirmed",
+      "corroborated": "Corroborated",
+      "single_signal": "Single signal",
+      "undetermined": "Undetermined"
+    },
+    "kind": {
+      "sms_phishing": "SMS phishing",
+      "url_phishing": "URL phishing",
+      "known_bad_hash": "Known malicious file",
+      "yara_match": "YARA rule match",
+      "ml_suspicious_pe": "Suspicious program (model)",
+      "known_bad_destination": "Known malicious destination",
+      "phishing_domain_lookup": "Phishing domain lookup",
+      "suspicious_domain": "Suspicious domain",
+      "beaconing": "Beaconing",
+      "unusual_port": "Unusual port",
+      "dns_tunnelling_signs": "DNS tunnelling signs",
+      "rare_destination": "Rare destination"
+    },
+    "type": {
+      "domain": "Domain",
+      "url": "URL",
+      "ip": "IP address",
+      "hash": "File hash",
+      "phone": "Phone number",
+      "email": "Email"
+    },
+    "role": {
+      "delivery_link": "Delivery link",
+      "link_host": "Link host",
+      "lookalike_domain": "Lookalike domain",
+      "contact_phone": "Contact phone",
+      "contact_email": "Contact email",
+      "remote_endpoint": "Remote endpoint",
+      "resolved_name": "Resolved name",
+      "connecting_process": "Connecting process"
+    },
+    "sourceKind": {
+      "scan": "Scan",
+      "feed": "Threat feed",
+      "analyst": "Analyst",
+      "community": "Community report",
+      "sensor": "Sensor",
+      "import": "Import"
+    },
+    "matrix": {
+      "enterprise": "Enterprise",
+      "mobile": "Mobile"
+    }
   },
   "incidents": {
     "intro": "Incidents group findings from scans that share an indicator. Analyst actions here are recorded locally and never change any scan verdict.",
@@ -159,7 +223,10 @@
     "sources": "Seen by",
     "techniques": "ATT&CK techniques",
     "related": "Related incidents",
-    "relation": { "related": "Related to", "merged_into": "Merge link" },
+    "relation": {
+      "related": "Related to",
+      "merged_into": "Merge link"
+    },
     "events": "Activity log",
     "action": {
       "created": "Incident created",
@@ -171,7 +238,10 @@
       "campaign_assigned": "Assigned to a campaign",
       "findings_expired": "Retention"
     },
-    "actor": { "etis": "ETIS", "local-operator": "Local analyst" },
+    "actor": {
+      "etis": "ETIS",
+      "local-operator": "Local analyst"
+    },
     "errors": {
       "resolution_required": "Choose a resolution before resolving.",
       "reopen_note_required": "Write a note explaining why the incident is reopened.",
@@ -800,5 +870,16 @@
     "cancel": "Cancel",
     "revokeDone": "The device was revoked.",
     "revokeFailed": "The device could not be revoked. Try again."
+  },
+  "senderChecks": {
+    "heading": "Sender checks",
+    "note": "Extra evidence only. These checks do not change the verdict, and a sender name can be faked.",
+    "links_match_official_domain": "Every link goes to the official website of {{brands}}.",
+    "links_match_official_domain_nobrand": "Every link goes to a verified official website.",
+    "whatsapp_foreign_number": "A WhatsApp link leads to a phone number outside Egypt.",
+    "shortened_link": "A shortened link hides where it really goes.",
+    "job_or_easy_money_offer": "It offers a job or easy money with a fixed amount.",
+    "personal_number_sender": "It was sent from a personal mobile number, not a company name.",
+    "job_scam_pattern": "Personal number + easy-money job offer + hidden or foreign link is a common job-scam pattern."
   }
 }
