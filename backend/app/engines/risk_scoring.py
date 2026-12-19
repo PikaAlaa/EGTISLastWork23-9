@@ -155,10 +155,12 @@ def calculate_final_risk_score(text=None, url=None, db=None, sender_type=None):
     if url_model_high and (secret_request or any((item.get('brand') or {}).get('decisive') for item in links)):
         decisive.append('url_model_corroborated')
     corroborated_text = bool(links and has_url_side_evidence(links)) or secret_request or urgent_contact
-    # Candidate sender-consistency v1 (docs/design/sender-consistency-v1.md). OFF unless
-    # ETIS_SENDER_POLICY=sender-consistency-v1; it ships only if its frozen gates pass.
+    # Sender-consistency v1 (docs/design/sender-consistency-v1.md). C1 passed its frozen gate
+    # on the Zenodo Egyptian SMS evaluation (evaluation/reports/2026-12-sender-consistency-v1/)
+    # and runs by default. C2 failed its gate and stays OFF unless
+    # ETIS_SENDER_POLICY=sender-consistency-v1 (evaluation comparator only).
     candidate = os.getenv('ETIS_SENDER_POLICY') == 'sender-consistency-v1'
-    if candidate and text_high and not corroborated_text and has_easy_money_offer(text) \
+    if text_high and not corroborated_text and has_easy_money_offer(text) \
             and has_hidden_or_foreign_contact(links):
         decisive.append('text_high_job_scam_pattern')          # C1
     elif text_high and corroborated_text:

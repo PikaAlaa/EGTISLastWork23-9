@@ -54,7 +54,8 @@ def test_checks_never_change_the_verdict(client, db):
     assert with_checks['supporting_signals'] == plain['supporting_signals']
 
 
-# Candidate sender-consistency v1 rules: OFF by default (invented messages only)
+# Sender-consistency v1: C1 shipped by default after its frozen gate passed; C2 failed and
+# stays behind ETIS_SENDER_POLICY (invented messages only)
 
 def _verdict(monkeypatch, db, text, policy):
     from app.engines.risk_scoring import calculate_final_risk_score
@@ -65,9 +66,29 @@ def _verdict(monkeypatch, db, text, policy):
     return calculate_final_risk_score(text=text, db=db, sender_type='mobile_number')
 
 
-def test_candidate_policy_is_off_by_default(monkeypatch, db):
-    text = JOB_AR + ' https://wa.me/999000111222'
-    assert 'text_high_job_scam_pattern' not in _verdict(monkeypatch, db, text, False)['supporting_signals']
+def _high_text(_text):
+    return {'probability': 0.99, 'score': 99, 'high_threshold': 0.9, 'low_threshold': 0.2, 'model': 'test-fixture'}
+
+
+def test_c1_runs_by_default_without_the_policy_variable(monkeypatch, db):
+    from app.engines import risk_scoring
+    monkeypatch.setattr(risk_scoring, 'score_text', _high_text)
+    monkeypatch.setattr(risk_scoring, 'score_url', lambda _url: None)
+    out = _verdict(monkeypatch, db, JOB_AR + ' https://wa.me/999000111222', False)
+    assert out['verdict'] == 'HIGH' and out['decisive_reason'] == 'text_high_job_scam_pattern'
+    plain = _verdict(monkeypatch, db, 'مرحبا كيف حالك https://wa.me/999000111222', False)
+    assert plain['verdict'] == 'MEDIUM' and 'text_high_job_scam_pattern' not in plain['supporting_signals']
+
+
+def test_c2_stays_off_by_default(monkeypatch, db):
+    from app.engines import risk_scoring
+    monkeypatch.setattr(risk_scoring, 'score_text', _high_text)
+    monkeypatch.setattr(risk_scoring, 'score_url', lambda _url: None)
+    text = 'عرض خاص على الباقات https://www.orange.eg/offers'      # registered brand's verified domain
+    off = _verdict(monkeypatch, db, text, False)
+    assert off['checked_links'][0]['verified_official_host']
+    assert off['verdict'] == 'MEDIUM' and 'text_model_high_uncorroborated' in off['supporting_signals']
+    assert _verdict(monkeypatch, db, text, True)['verdict'] == 'LOW'   # comparator only, behind the variable
 
 
 def test_candidate_c1_only_raises_with_offer_and_hidden_or_foreign_contact(monkeypatch, db):

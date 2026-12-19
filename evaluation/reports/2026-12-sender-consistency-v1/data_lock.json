@@ -1,0 +1,18 @@
+{
+ "record": "zenodo 10.5281/zenodo.24934692 v1.0.0",
+ "licence": "CC BY 4.0",
+ "files": {
+  "README.md": {
+   "sha256": "8c6d0542947b6eaf50547fa8c6e4fe002e14e0acd248e6ee3c5336aed585bea5",
+   "bytes": 8845
+  },
+  "ARA_SMS_Dataset_Final.csv": {
+   "sha256": "32cf9ca6f209c8c73e203424b3c51c91b785827af639c2a8f0537c5026b591d0",
+   "bytes": 2734590
+  },
+  "splits_holdout10_cv5_seed42.npz": {
+   "sha256": "f27c6df243f1b78aa470dec1e4fb6b9a25f2217841ca7f424dbf79ac2372a399",
+   "bytes": 428595
+  }
+ }
+}
