@@ -103,3 +103,6 @@ data/external/network-blocklists/
 
 # Demo smoke screenshots and recorded walkthrough videos (scripts/demo_smoke.mjs, scripts/record_demo.mjs).
 demo-output/
+
+# Zenodo Egyptian SMS dataset (CC BY 4.0), downloaded on the owner PC only
+data/external/egypt-sms-zenodo-24934692/

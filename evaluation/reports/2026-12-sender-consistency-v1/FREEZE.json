@@ -1,0 +1,11 @@
+{
+ "frozen": "2026-12-19",
+ "note": "frozen before the dataset was downloaded or seen",
+ "files": {
+  "rule.md": "711b2790016a52392375e5851ee942c21b1a1169708a9147d679c1a981a3ccab",
+  "docs/design/sender-consistency-v1.md": "6f6132f9f0e291809a1f9848b6812da51d02783b8c0fd4196def1995852dcb32",
+  "sender_consistency_eval.py": "b539e1bcc8d28cecfc5e6db126b576b66643686e680f570b2f6d6f3272baeb73",
+  "backend/app/engines/risk_scoring.py": "91b2647efc08c1c3d9953029e8f8a9bde7ce344d3d334a3c7e8b5c205ade497f",
+  "backend/app/engines/sender_checks.py": "ea366ad985b6eb48db87f9e6f481ae4bb5100e3ffb730466638ed249e755a2cc"
+ }
+}

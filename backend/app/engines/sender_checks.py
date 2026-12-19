@@ -43,6 +43,18 @@ def _whatsapp_number(link: dict) -> str | None:
     return digits.group(1) if digits else None
 
 
+def has_easy_money_offer(text: str | None) -> bool:
+    """A job or easy-money offer with a stated amount (Arabic or English)."""
+    text = text or ''
+    return bool(_OFFER.search(text)) and bool(_MONEY.search(text))
+
+
+def has_hidden_or_foreign_contact(links: list[dict]) -> bool:
+    """A shortened link, or a WhatsApp link to a non-Egyptian number."""
+    return any(_host(link) in SHORTENER_HOSTS for link in links) or any(
+        n and not n.startswith(EGYPT_PREFIX) for n in (_whatsapp_number(link) for link in links))
+
+
 def sender_checks(text: str | None, sender_type: str | None, links: list[dict]) -> list[dict]:
     """Return explanation-only checks: [{'code': ..., 'tone': 'reassuring' | 'warning'}]."""
     text = text or ''

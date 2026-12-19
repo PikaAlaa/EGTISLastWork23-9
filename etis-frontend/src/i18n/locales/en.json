@@ -380,7 +380,8 @@
     "text_high_corroborated": "The message contains a strong phishing signal, confirmed by independent evidence.",
     "text_model_high_uncorroborated": "The message contains a strong phishing signal, but no independent evidence confirms it. Verify it.",
     "url_model": "The link model rates this link as suspicious. Verify it.",
-    "url_model_corroborated": "The link model rates this link as suspicious, confirmed by brand impersonation or a request for secrets."
+    "url_model_corroborated": "The link model rates this link as suspicious, confirmed by brand impersonation or a request for secrets.",
+    "text_high_job_scam_pattern": "The message has a strong phishing signal and a job or easy-money offer that sends you to a shortened link or a foreign WhatsApp number."
   },
   "pattern": {
     "ip_address_host": "IP address destination",

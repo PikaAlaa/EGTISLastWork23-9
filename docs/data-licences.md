@@ -377,3 +377,13 @@ The six-member AAST team must choose its project-code licence and copyright hold
 
 The fonts are bundled into the built console; no font is fetched from a CDN at runtime.
 The OFL text ships inside each package (`node_modules/@fontsource/*/LICENSE`).
+
+## Arabic SMS Spam Dataset (Egypt), Zenodo 24934692 — December 2026
+
+| Item | Value |
+| --- | --- |
+| Source | Saad, M. A.; Aborizka, M.; Kamel, M.; Dahroug, A. (AASTMT). *Arabic SMS Spam Dataset for Machine Learning, Deep Learning, and Cybersecurity Research*, v1.0.0, Zenodo, DOI 10.5281/zenodo.24934692 |
+| Licence | CC BY 4.0 (attribution required; cite the DOI) |
+| Contents | 28,429 real SMS from phones in Egypt, July 2020–October 2023; 25,105 ham, 3,324 spam; personal details masked |
+| Use in ETIS | Evaluation only (sender-consistency v1 and the first real-world false-alarm measurement); never training |
+| Storage | `data/external/egypt-sms-zenodo-24934692/` on the owner PC, ignored by git; only counts are committed |
