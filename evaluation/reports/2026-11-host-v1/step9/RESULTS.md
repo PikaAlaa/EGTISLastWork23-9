@@ -1,17 +1,62 @@
-# Host engine v1 — step 9 gate results (1 December 2026)
+# Host engine v1 — step 9 gate results (1 December 2026, gate 4 re-measured 19 December 2026)
 
-> **18 December 2026:** host amendment 5 (`docs/design/host-engine-v1.md`, top) allows exactly
-> one quiet-machine re-measurement of gate 4 because these CPU runs overlapped a full pytest
-> run. Until that re-measurement is committed, the result below stands. Command for the owner
-> (nothing else running, Chrome closed):
->
-> `python evaluation/host_gate_inputs.py cpu --amendment-5 --samples-root ..\ETIS\data\external\evtx-attack-samples --out <step9>/cpu.json`
+## Current outcome (19 December 2026, after the amendment 5 re-measurement)
 
-**Outcome: nothing ships.** Gate 4 (CPU) failed: p95 over 5 runs = **65.292 s** > 60 s.
-Under §4.7.5 no rule is removed automatically. A re-measurement needs a dated amendment that
-the owner approves, and none has been made. Selection used only the development half. The
-report half has not been measured. This is exposed development evidence. The benign corpus is
-**one owner PC, one user's habits**.
+**Outcome: 14 rules ship (6 native, 8 Sigma).** Host amendment 5
+(`docs/design/host-engine-v1.md`, top) allowed exactly one quiet-machine re-measurement of
+gate 4, because the 1 December CPU runs overlapped a full pytest run. That single
+re-measurement passed: p95 over 5 runs = **28.787 s** ≤ 60 s. `evaluation/host_gates.py` was
+then run **once, unchanged** (identical to `main`), with every other input exactly as
+committed on 1 December. Amendment 5 item 4 makes this result final: there is no further
+re-measurement. Selection used only the development half. The report half has not been
+measured. This is exposed development evidence. The benign corpus is **one owner PC, one
+user's habits**, N = 9 host-days (fewer than 14).
+
+Command (Python `.venv`, `PYTHONUTF8=1`, run from the repository root):
+
+```
+python evaluation/host_gate_inputs.py cpu --amendment-5 --samples-root ..\ETIS\data\external\evtx-attack-samples --out <step9>/cpu.json
+python evaluation/host_gates.py --benign evaluation/reports/2026-11-host-v1/owner_pc_aggregates.json --development <step9>/development_aggregates.json --unit-tests <step9>/unit_tests.json --cpu <step9>/cpu.json --out <step9>/shipped_manifest.json
+```
+
+### Gate 4 — CPU, re-measured under amendment 5 (`cpu.json`) — PASSED
+
+| Run | 1 | 2 | 3 | 4 | 5 | p95 (nearest rank = slowest) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Seconds | 27.910 | 28.787 | 27.321 | 27.508 | 28.407 | **28.787** (limit 60) |
+| Whole-PC CPU % in the 5 s before the run (limit 15) | 2.1 | 2.0 | 6.3 | 2.2 | 2.5 | |
+
+Same measurement as on 1 December: 2,757 development-file reads per run, 100,069 events
+parsed, the first 100,000 evaluated by all 12 native rules and all 544 Sigma candidates,
+conversion excluded. Machine: Intel64 Family 6 Model 183, 32 logical CPUs, Windows 11,
+Python 3.12.10. Before the run, browsers, Zoom, Teams, the Xbox app, Codex and OneDrive
+syncing were closed or stopped. No tests, builds or scans were running.
+
+### Shipped set (`shipped_manifest.json` → `native_rules`, `sigma_rules`)
+
+These are exactly the 14 rules listed below under "The 14 rules that pass gates 1–3".
+Gate 3 total = 0 ≤ 9, so gate 3 removed nothing.
+
+- Native: H2, H4, H7, H8, H9, H11 (H2, H9 and H11 are `unvalidated_on_samples` with
+  confidence capped at `single_signal`; H4, H7 and H8 are validated on samples).
+- Sigma (8): the plink port forwarding, RDP localhost login, RDP reverse tunnel, suspicious
+  scheduled task update, PowerShell credential prompt, wscript/cscript/mshta dropper, audit
+  log cleared and mshta LethalHTA rules listed in the table below.
+
+`excluded` (542): `gate2_evidence` 426, `not_visible_on_benign_corpus` 113,
+`gate1_false_alarms` 3 (H6, H13, `posh_ps_web_request_cmd_and_cmdlets.yml`).
+`suspected_malicious` = 0.
+
+## Superseded: original 1 December 2026 result
+
+Kept as amendment 5 item 5 requires. The 1 December files are
+`cpu-superseded-2026-12-01.json` and `shipped_manifest-superseded-2026-12-01.json`. The gate 1–3
+analysis below did not change. Only gate 4 and the outcome are superseded.
+
+~~**Outcome: nothing ships.** Gate 4 (CPU) failed: p95 over 5 runs = **65.292 s** > 60 s.~~
+(superseded). Under §4.7.5 no rule was removed automatically. Selection used only the
+development half. The report half has not been measured. This is exposed development
+evidence. The benign corpus is **one owner PC, one user's habits**.
 
 `evaluation/host_gates.py` was run **once** and unchanged, against the frozen rule
 (`selection_rule.md` SHA-256 `56fefddf…a6a4`, amendments 3 and 4 verified through `FREEZE.json`).
@@ -23,8 +68,10 @@ No rule, threshold, window, constant or label was changed.
 | --- | --- | --- |
 | `development_aggregates.json` | Development half: per candidate, the samples (content SHA-256) it alerted on, each file imported on its own | `evaluation/host_gate_inputs.py development` |
 | `unit_tests.json` | Per native rule, pass/fail of its invented tests in `backend/tests/test_host_detections.py` | `evaluation/host_gate_inputs.py unit-tests` |
-| `cpu.json` | 100,000 events, 5 timed runs (parsing plus evaluation) | `evaluation/host_gate_inputs.py cpu` |
-| `shipped_manifest.json` | Output of `host_gates.py` (§4.6): status, per-rule gates, exclusions | `evaluation/host_gates.py` |
+| `cpu.json` | Amendment 5 re-measurement (19 Dec): 100,000 events, 5 timed runs, background CPU before each | `evaluation/host_gate_inputs.py cpu --amendment-5` |
+| `shipped_manifest.json` | Output of `host_gates.py` (§4.6) on the re-measured `cpu.json`: status `shipped` | `evaluation/host_gates.py` |
+| `cpu-superseded-2026-12-01.json` | 1 December CPU runs (overlapped pytest), superseded | `evaluation/host_gate_inputs.py cpu` |
+| `shipped_manifest-superseded-2026-12-01.json` | 1 December gate output (nothing shipped), superseded | `evaluation/host_gates.py` |
 
 `--benign` was the committed `../owner_pc_aggregates.json`, used without modification.
 
@@ -56,11 +103,11 @@ python evaluation/host_gates.py --benign evaluation/reports/2026-11-host-v1/owne
 
 ## Gate results (`shipped_manifest.json` → `per_rule`, `gates`, `excluded`, `not_visible`)
 
-Each rule in `excluded` (all 556 entries) has the reason `gate4_cpu_limit`. That is the first
+In the superseded 1 December manifest, each rule in `excluded` (all 556 entries) has the reason `gate4_cpu_limit`. That is the first
 reason `host_gates.py` reports when gate 4 fails, and it hides each rule's own gate outcome. The
 per-rule outcomes below come from `per_rule`.
 
-### Gate 4 — CPU (`gates.gate4`, `cpu.json`) — FAILED
+### Gate 4 — CPU, 1 December (`cpu-superseded-2026-12-01.json`) — FAILED, superseded by the amendment 5 re-measurement above
 
 | Run | 1 | 2 | 3 | 4 | 5 | p95 (nearest rank = slowest) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -80,8 +127,9 @@ CPUs, Windows 11, Python 3.12.10.
 - **Many small files:** the input was many small files (about 36 events each, so per-file
   open/hash/header overhead counts 2,757 times).
 
-All three make the measurement slower. None of them is in the frozen rule, and I did not
-re-measure (§4.7.5).
+All three make the measurement slower. None of them is in the frozen rule. Amendment 5 then
+allowed the single quiet-machine re-measurement reported at the top. The full pool and the
+many small files were kept unchanged in it.
 
 ### Visibility (§4.9, `not_visible`) — 113 never ship
 
@@ -113,14 +161,14 @@ Across the pool, 34 Sigma candidates alerted on at least one development file.
 
 ### Gate 3 — shipped-set limit (`gates.gate3_total_shipped`, `gate3_removed_in_order`)
 
-The set was not formed because gate 4 failed. For information only (not a result under the rule):
-the 14 visible rules that pass gates 1 and 2 have a combined gate-3 count of 0 ≤ 9, so gate 3
+On 1 December the set was not formed because gate 4 failed. After the re-measurement it was
+formed: gate 3 total = 0 ≤ 9, nothing removed. The 14 visible rules that pass gates 1 and 2 have a combined gate-3 count of 0 ≤ 9, so gate 3
 would have removed none of them.
 
-## Informational only: what gates 1–3 alone would let through
+## The 14 rules that pass gates 1–3 (shipped since the 19 December re-measurement)
 
-This section does not ship anything. It shows what an owner-approved CPU re-measurement would
-be deciding about.
+Written on 1 December as information only. After gate 4 passed under amendment 5, this is
+exactly the shipped set in `shipped_manifest.json`.
 
 | Rule | Level | Gate 2 basis |
 | --- | --- | --- |
@@ -155,7 +203,7 @@ Paths are relative to the release's extracted tree. Authors and file SHA-256s ar
 
 ## Not done
 
-- The report half has not been measured. That comes after a shipped-rule manifest exists, and
-  none does.
-- The owner still has to decide whether to write an amendment for a CPU re-measurement
-  (§4.7.5).
+- The report half has not been measured. A shipped-rule manifest now exists (19 December), so
+  that is the next step.
+- ~~The owner still has to decide whether to write an amendment for a CPU re-measurement~~:
+  done (amendment 5, 18 December; re-measured 19 December).

@@ -1,12 +1,21 @@
 {
+ "amendment": 5,
+ "background_cpu_percent_before_each_run": [
+  2.1,
+  2.0,
+  6.3,
+  2.2,
+  2.5
+ ],
+ "quiet_limit_percent": 15.0,
  "schema": "host-cpu-v1",
  "events": 100000,
  "runs_seconds": [
-  65.292,
-  62.942,
-  61.082,
-  58.221,
-  56.609
+  27.91,
+  28.787,
+  27.321,
+  27.508,
+  28.407
  ],
  "events_parsed_per_run": [
   100069,
