@@ -1,0 +1,63 @@
+{
+ "columns_used": {
+  "text": "Message",
+  "label": "Label"
+ },
+ "messages": 28429,
+ "pass_A_current": {
+  "ham": 25105,
+  "spam": 3324,
+  "ham_flagged": 474,
+  "ham_high": 0,
+  "spam_flagged": 985,
+  "spam_high": 63,
+  "incomplete": 2,
+  "errors": 0
+ },
+ "pass_B_candidate": {
+  "ham": 25105,
+  "spam": 3324,
+  "ham_flagged": 474,
+  "ham_high": 0,
+  "spam_flagged": 860,
+  "spam_high": 67,
+  "incomplete": 2,
+  "errors": 0
+ },
+ "holdout_A": {
+  "ham": 2511,
+  "spam": 332,
+  "ham_flagged": 52,
+  "ham_high": 0,
+  "spam_flagged": 95,
+  "spam_high": 5,
+  "incomplete": 0,
+  "errors": 0
+ },
+ "holdout_B": {
+  "ham": 2511,
+  "spam": 332,
+  "ham_flagged": 52,
+  "ham_high": 0,
+  "spam_flagged": 83,
+  "spam_high": 5,
+  "incomplete": 0,
+  "errors": 0
+ },
+ "changes": {
+  "C1|spam|MEDIUM->HIGH": 4,
+  "C2|spam|MEDIUM->LOW": 125
+ },
+ "C1": {
+  "ham_raised": 0,
+  "spam_raised": 4
+ },
+ "C2": {
+  "ham_lowered": 0,
+  "spam_lowered": 125
+ },
+ "gates": {
+  "C1_ships": true,
+  "C2_ships": false
+ }
+}
