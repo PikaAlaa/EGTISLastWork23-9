@@ -1,0 +1,7 @@
+# INVENTED demo track (not a real voyage): Port Said, then a spoofed jump west of Alexandria.
+time,lat,lon,speed_kmh
+2026-12-01T06:00:00Z,31.2650,32.3000,15
+2026-12-01T06:00:30Z,31.2655,32.3040,15
+2026-12-01T06:01:00Z,31.2660,32.3080,15
+2026-12-01T06:01:30Z,31.1500,29.6000,15
+2026-12-01T06:02:00Z,31.2670,32.3160,15

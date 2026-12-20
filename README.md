@@ -1,4 +1,31 @@
-# ETIS — reviewed October implementation
+# ETIS — Egypt-Specific Threat Intelligence System
+
+ETIS is a local, defensive threat-intelligence system built around attacks that actually happen in
+Egypt. It runs on one PC or a small LAN, in Arabic and English, and sends nothing to outside analysis
+services. Changes by version: [CHANGELOG.md](CHANGELOG.md). Setup: [SETUP.md](SETUP.md).
+Demo: [docs/demo/DEMO-SCRIPT.md](docs/demo/DEMO-SCRIPT.md).
+
+**What ETIS adds that Windows and phones do not already do**
+
+| Part | What it does | Status |
+|---|---|---|
+| SMS / message and URL analysis | Arabic and English phishing verdicts (LOW / MEDIUM / HIGH / INCOMPLETE) with reasons; a text-only HIGH needs corroboration; Egyptian brand registry; sender checks | Ships |
+| Egypt threat landscape | 15 sourced Egyptian attack methods (CBE, Ministry of Interior, Egypt Post, NTRA, Citizen Lab, MARAD/ICAO…), linked to ATT&CK and to ETIS checks; scans show which one a message resembles | Ships (explanation only) |
+| GPS track check | Software-only signs of jamming or spoofing in a recorded GPX/NMEA/CSV track | Ships (detection only) |
+| Host engine | Windows event-log rules (6 native + 8 Sigma) → findings → incidents | Ships, 14 rules |
+| Network engine | Exported Windows DNS / firewall / Sysmon logs: block-listed addresses, beaconing, DGA, tunnelling | Results due 23 Dec |
+| File scanner | 5,175 YARA rules as a second opinion beside Windows Defender; matches become incidents | Ships (YARA only) |
+| Incidents, ATT&CK, STIX | Correlation by shared indicators, ATT&CK v20.0 coverage, offline STIX 2.1 export | Ships |
+| Windows agent, LAN devices, device risk | Paired agents send findings; explainable device-risk score | Ships |
+| Browser extension, installable app | Check links from the browser; "Share to ETIS" on phones | Ships |
+
+Privacy: message text and URLs are never stored (hashes and reason codes only); URLs are inert strings
+and are never visited; device names become keyed pseudonyms.
+
+---
+
+## Development history
+
 
 **30 November core v2 and LAN agent server:** ETIS can share incidents as an offline
 STIX 2.1 bundle (TLP:AMBER, redistributable values only: `data/scripts/export_stix.py`),

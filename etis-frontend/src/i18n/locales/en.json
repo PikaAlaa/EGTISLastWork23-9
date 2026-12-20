@@ -400,7 +400,7 @@
     "openphish": "OpenPhish"
   },
   "files": {
-    "intro": "Results of local file scans run on this PC with data/scripts/scan_files.py. ETIS only reads files: it never runs, moves or deletes them, and never stores or shows a path or file name.",
+    "intro": "A second opinion beside Windows Defender, not a replacement: Defender already scans files in real time. ETIS adds 5,175 YARA rules and turns matches into incidents with ATT&CK mapping, which free Defender does not. Results of local file scans run on this PC with data/scripts/scan_files.py. ETIS only reads files: it never runs, moves or deletes them, and never stores or shows a path or file name.",
     "findHelp": "To locate a flagged file on this PC, copy its path_ref and run:",
     "noScans": "No file scans yet. Scans are started only from the local command:",
     "scans": "File scans",

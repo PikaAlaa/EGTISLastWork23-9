@@ -167,6 +167,7 @@ def _parse_nmea(text: str) -> list[dict]:
 
 
 def _parse_csv(text: str) -> list[dict]:
+    text = '\n'.join(line for line in text.splitlines() if not line.lstrip().startswith('#'))
     reader = csv.DictReader(io.StringIO(text))
     names = {(n or '').strip().lower(): n for n in (reader.fieldnames or [])}
     lat = next((names[k] for k in ('lat', 'latitude') if k in names), None)
@@ -193,7 +194,7 @@ def parse_track(content: str, fmt: str | None = None) -> list[dict]:
     if len(content.encode('utf-8')) > MAX_BYTES:
         raise TrackError('track_too_large')
     head = content.lstrip()[:200]
-    fmt = fmt or ('gpx' if head.startswith('<') else 'nmea' if head.startswith('$') else 'csv')
+    fmt = fmt or ('gpx' if head.startswith('<') else 'nmea' if head.startswith('$') else 'csv')  # '#' comment lines are CSV
     parser = {'gpx': _parse_gpx, 'nmea': _parse_nmea, 'csv': _parse_csv}.get(fmt)
     if parser is None:
         raise TrackError('unknown_format')

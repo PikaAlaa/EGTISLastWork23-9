@@ -89,3 +89,10 @@ def test_api_endpoint(client):
     assert out.status_code == 200 and out.json()['status'] == 'consistent'
     bad = client.post('/gps/check', json={'content': 'nothing useful'})
     assert bad.status_code == 422 and bad.json()['detail'] == 'csv_needs_lat_lon_columns'
+
+
+def test_demo_track_is_flagged_and_csv_comments_are_ignored():
+    from pathlib import Path
+    track = (Path(__file__).resolve().parents[2] / 'docs' / 'demo' / 'invented-gps-track.csv').read_text(encoding='utf-8')
+    out = check_track(track, mode='ship')
+    assert out['status'] == 'do_not_trust' and 'port_said_suez' in out['known_interference_areas']
