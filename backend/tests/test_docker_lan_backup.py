@@ -75,8 +75,9 @@ def test_prune_expired_backups_removes_only_files_older_than_retention(tmp_path:
 
     old_dump = backup_dir / "etis-db-20261001T000000Z.dump"
     old_manifest = backup_dir / "etis-db-20261001T000000Z.dump.manifest.json"
-    fresh_dump = backup_dir / "etis-db-20261127T000000Z.dump"
-    fresh_manifest = backup_dir / "etis-db-20261127T000000Z.dump.manifest.json"
+    today = datetime.now(timezone.utc).strftime("%Y%m%dT000000Z")   # fresh relative to the real date
+    fresh_dump = backup_dir / f"etis-db-{today}.dump"
+    fresh_manifest = backup_dir / f"etis-db-{today}.dump.manifest.json"
 
     for p in (old_dump, old_manifest, fresh_dump, fresh_manifest):
         p.write_bytes(b"test")

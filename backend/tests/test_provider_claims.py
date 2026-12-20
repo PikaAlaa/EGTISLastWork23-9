@@ -195,7 +195,7 @@ def test_attack_is_behavior_based_and_never_verdict_based(tmp_path):
 
 
 def test_health_and_input_failures_are_engine_local(tmp_path):
-    instance = engine(tmp_path)
+    instance = engine(tmp_path, lambda p: p['entries'][0].update(review_due_at='2026-12-25'))
     assert instance.health({'today': NOW.date()}) == {'available': True, 'reason': None}
     assert not instance.health({'today': NOW.date() + timedelta(days=40)})['available']
     assert ProviderClaimEngine().health({}) == {'available': False, 'reason': 'provider_registry_empty'}

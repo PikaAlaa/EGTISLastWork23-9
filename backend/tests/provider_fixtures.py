@@ -35,7 +35,7 @@ def invented_provider():
                       note_digest=hashlib.sha256(b'invented-source-note').hexdigest())],
         coverage=dict(domains='documented_complete', sender_ids='documented_complete',
                       sms_short_codes='documented_complete', hotlines='documented_complete'),
-        verified_at='2026-11-25', review_due_at='2026-12-25', status='example_only')
+        verified_at='2026-11-25', review_due_at='2099-12-31', status='example_only')  # far future: tests must not expire with the real date
 
 
 def invented_registry():

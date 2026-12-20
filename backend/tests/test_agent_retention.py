@@ -152,7 +152,9 @@ def test_expired_invitations_are_removed_and_import_findings_untouched(client, d
                          observed_at=datetime(2026, 1, 1), created_at=datetime(2026, 1, 1), source_kind='import',
                          source_ref='network_windows_imports:7'))
     db.commit()
-    result = retention.delete_expired_agent_findings(db, host_days=1, malware_days=1, network_days=1, now=NOW)
+    # The invite is created with the real clock, so 'now' must be after its real expiry, not the fixed NOW.
+    later = datetime.utcnow() + timedelta(days=30)
+    result = retention.delete_expired_agent_findings(db, host_days=1, malware_days=1, network_days=1, now=later)
     assert result['pairing_invites'] == 1 and db.query(DevicePairingToken).count() == 0
     assert db.query(FindingRecord).count() == 1        # standalone import Findings follow their own retention
 
