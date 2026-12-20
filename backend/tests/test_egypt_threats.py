@@ -1,6 +1,8 @@
 """Egypt threat landscape matches are explanation only (all messages here are invented for tests)."""
 import json
 
+import pytest
+
 from app.engines import egypt_threats
 from app.engines.egypt_threats import egypt_threat_matches, load_catalog, normalize
 
@@ -22,9 +24,11 @@ def test_catalog_loads_and_every_entry_is_sourced_and_mapped():
 
 def test_attack_ids_exist_in_bundled_attack_data():
     known = set()
+    folder = egypt_threats.CATALOG_PATH.parents[3] / 'data' / 'external' / 'attack'
+    if not (folder / 'enterprise-attack-20.0.json').exists():
+        pytest.skip('ATT&CK v20.0 not installed (python data/scripts/fetch_attack.py)')
     for name in ('enterprise', 'mobile'):
-        bundle = json.loads((egypt_threats.CATALOG_PATH.parents[3] / 'data' / 'external' / 'attack'
-                             / f'{name}-attack-20.0.json').read_text(encoding='utf-8'))
+        bundle = json.loads((folder / f'{name}-attack-20.0.json').read_text(encoding='utf-8'))
         for obj in bundle['objects']:
             if obj.get('type') == 'attack-pattern' and not obj.get('revoked'):
                 known.update(r['external_id'] for r in obj.get('external_references', []) if r.get('external_id'))
