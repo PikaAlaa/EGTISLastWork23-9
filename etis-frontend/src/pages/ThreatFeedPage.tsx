@@ -20,6 +20,7 @@ import {
 
 import { getThreats, ApiError } from '../api/client';
 import { IndicatorValue } from '../components/IndicatorValue';
+import { EgyptLandscape } from '../components/EgyptLandscape';
 import type { ThreatEntry } from '../api/types';
 
 const PAGE_SIZE = 20;
@@ -80,6 +81,8 @@ export function ThreatFeedPage() {
       <Typography variant="h1" component="h1" gutterBottom>
         {t('nav.threats')}
       </Typography>
+
+      <EgyptLandscape />
 
       <Paper variant="outlined" className="etis-filters">
         <TextField

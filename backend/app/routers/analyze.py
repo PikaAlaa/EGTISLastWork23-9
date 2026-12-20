@@ -11,6 +11,7 @@ from app.core.rate_limit import limiter
 from app.engines.risk_scoring import calculate_final_risk_score
 from app.engines.phishing_findings import phishing_findings
 from app.engines.sender_checks import sender_checks
+from app.engines.egypt_threats import egypt_threat_matches
 from app.models.scan import ScanRequest, ScanResult
 from app.services.findings import record_findings
 from app.services.provider_findings import record_provider_scan
@@ -38,12 +39,15 @@ class AnalyzeResponse(BaseModel):
     save_error: str | None
     # Explanation only (app/engines/sender_checks.py): never changes the verdict above.
     sender_checks: list[dict] = []
+    # Explanation only (app/engines/egypt_threats.py): documented Egyptian scam methods the message resembles.
+    egypt_threats: list[dict] = []
 
 @router.post('', response_model=AnalyzeResponse, dependencies=[Depends(verify_api_key)])
 @limiter.limit(settings.rate_limit)
 def analyze(request: Request, payload: AnalyzeRequest, db: Session = Depends(get_db_session)):
     result = calculate_final_risk_score(text=payload.text, url=payload.url, db=db, sender_type=payload.sender_type)
     checks = sender_checks(payload.text, payload.sender_type, result.get('checked_links') or [])
+    egypt = egypt_threat_matches(payload.text, result.get('checked_links') or [])
     try:
         digest = lambda value: hashlib.sha256(value.encode('utf-8')).hexdigest() if value else None
         scan = ScanRequest(url_hash=digest(payload.url), text_hash=digest(payload.text),
@@ -72,4 +76,5 @@ def analyze(request: Request, payload: AnalyzeRequest, db: Session = Depends(get
         logger.warning('scan_persistence_failed')
         result.update(saved=False, save_error='scan_not_saved')
     result['sender_checks'] = checks
+    result['egypt_threats'] = egypt
     return result

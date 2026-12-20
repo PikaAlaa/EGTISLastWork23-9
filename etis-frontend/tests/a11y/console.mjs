@@ -38,6 +38,7 @@ async function auditRoute(page, route, language, mode, base) {
     scan: main.getByText(t.extensionPairing.statusUnpaired, { exact: true }),
     stats: main.getByRole('heading', { name: t.stats.bySourceHeading }),
     attack: technique,
+    gps: main.getByRole('button', { name: t.gps.submit }),
   };
   await (ready[route] ?? row).waitFor();
   await page.waitForLoadState('networkidle');
@@ -56,6 +57,11 @@ async function auditRoute(page, route, language, mode, base) {
       await main.getByLabel(t.indicators.value, { exact: true }).fill(url);
       await main.getByRole('button', { name: t.indicators.search }).click();
       detail = main.getByText(t.indicators.firstSeen, { exact: false }).first();
+      break;
+    case 'gps':
+      await main.getByLabel(t.gps.trackLabel, { exact: true }).fill('time,lat,lon\n2026-12-01T10:00:00Z,30.0444,31.2357');
+      await main.getByRole('button', { name: t.gps.submit }).click();
+      detail = main.getByRole('heading', { name: t.gps.resultHeading });
       break;
     case 'attack':
       await technique.click();

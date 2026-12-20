@@ -89,3 +89,13 @@ def list_threats(
             for e in entries
         ],
     }
+
+@router.get("/egypt-landscape", dependencies=[Depends(verify_api_key)])
+def egypt_landscape():
+    """Read-only Egypt threat catalog (design egypt-threat-landscape-v1). Public, sourced reference data."""
+    from app.engines.egypt_threats import load_catalog
+    catalog = load_catalog()
+    keep = ('id', 'name_en', 'name_ar', 'audience', 'channels', 'how_en', 'how_ar', 'signs_en', 'signs_ar',
+            'do_en', 'do_ar', 'attack', 'etis_checks', 'sources')
+    return {'catalog_version': catalog['catalog_version'], 'sources_checked': catalog.get('sources_checked'),
+            'entries': [{k: e.get(k) for k in keep} for e in catalog['entries']]}

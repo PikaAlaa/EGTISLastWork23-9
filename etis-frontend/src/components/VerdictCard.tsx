@@ -7,6 +7,7 @@ import { VERDICT_STYLE } from '../theme/verdictPalette';
 
 import { VerdictChip } from './VerdictChip';
 import { SenderChecks } from './SenderChecks';
+import { EgyptThreatMatches } from './EgyptThreatMatches';
 
 export function VerdictCard({ result, mascot }: { result: AnalyzeResponse; mascot: ReactNode }) {
  const { t } = useTranslation();
@@ -22,6 +23,7 @@ export function VerdictCard({ result, mascot }: { result: AnalyzeResponse; masco
    <Box component="ul" sx={{mb:0}}>{result.checks_unavailable.map(code=><li key={code}>{t(`reason.${code}`)}</li>)}</Box>
   </Alert>}
   {!!result.sender_checks?.length && <SenderChecks checks={result.sender_checks} />}
+  {!!result.egypt_threats?.length && <EgyptThreatMatches matches={result.egypt_threats} />}
   <Box sx={{mt:5}}>
    <Typography variant="h6" component="h3">{t('advice.heading')}</Typography>
    {result.supporting_signals.includes('brand_claim_from_mobile_number')&&<Alert severity="info" sx={{mt:1,mb:2}}>{t('advice.senderType')}</Alert>}

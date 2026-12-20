@@ -15,7 +15,8 @@
     "indicators": "Indicator search",
     "attack": "ATT&CK coverage",
     "files": "File scans",
-    "network": "Network (Windows)"
+    "network": "Network (Windows)",
+    "gps": "GPS check"
   },
   "scan": {
     "contribution": "Contribution",
@@ -882,5 +883,104 @@
     "job_or_easy_money_offer": "It offers a job or easy money with a fixed amount.",
     "personal_number_sender": "It was sent from a personal mobile number, not a company name.",
     "job_scam_pattern": "Personal number + easy-money job offer + hidden or foreign link is a common job-scam pattern."
+  },
+  "egyptThreats": {
+    "heading": "Known scams in Egypt this resembles",
+    "note": "Extra context only. This does not change the verdict. It compares the message with scam methods that Egyptian authorities and researchers have documented.",
+    "advice": "What to do",
+    "source": "Official warning",
+    "landscapeHeading": "Egypt threat landscape",
+    "landscapeIntro": "Attack methods documented against people and organisations in Egypt, from Central Bank, Ministry of Interior, Egypt Post and NTRA warnings and published investigations. Each is linked to MITRE ATT&CK and to the ETIS checks that see it.",
+    "how": "How it works",
+    "signs": "Warning signs",
+    "attack": "ATT&CK",
+    "checks": "ETIS checks",
+    "sources": "Sources",
+    "channels": "Channels",
+    "audience": "Who is targeted",
+    "sourcesChecked": "Sources checked: {{date}}",
+    "audienceValue": {
+      "individuals": "Individuals",
+      "organisations": "Organisations",
+      "high_risk_individuals": "Journalists, activists and public figures"
+    },
+    "channel": {
+      "sms": "SMS",
+      "phone_call": "Phone call",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "social_media": "Social media",
+      "app": "App",
+      "network_injection": "Network injection",
+      "network": "Network",
+      "stolen_access": "Stolen access",
+      "radio": "Radio signals"
+    },
+    "check": {
+      "brand_registry": "Brand registry",
+      "secret_request": "Secret-request rule",
+      "urgent_contact": "Urgent-contact rule",
+      "sender_checks": "Sender checks",
+      "text_model": "Text model",
+      "url_model": "URL model",
+      "blacklist": "Blacklist",
+      "text_high_job_scam_pattern": "Job-scam rule (C1)",
+      "email_auth": "Email authentication",
+      "host_rules": "Host rules",
+      "malware_yara": "YARA malware rules",
+      "network_rules": "Network rules",
+      "not_covered": "Not covered by ETIS (needs ISP or phone-level protection)",
+      "gps_track_check": "GPS track check"
+    }
+  },
+  "gps": {
+    "intro": "Checks a GPS track that a phone, tracker or ship system already recorded (GPX, NMEA or CSV with time, lat, lon) for signs of jamming or spoofing, like those documented at Port Said, the Suez Canal and over Sinai. No GPS hardware is needed and the track is not stored.",
+    "detectionOnly": "Detection only. Software cannot stop GPS jamming or spoofing; it can only tell you which parts of a track not to trust.",
+    "chooseFile": "Choose a track file",
+    "trackLabel": "Track (GPX, NMEA or CSV)",
+    "trackHelp": "CSV needs lat and lon columns, and time for speed checks.",
+    "mode": "What recorded it",
+    "modes": {
+      "vehicle": "Car or truck",
+      "ship": "Ship or boat",
+      "aircraft": "Aircraft",
+      "walk": "On foot"
+    },
+    "submit": "Check track",
+    "resultHeading": "Track check result",
+    "fixCount": "{{count}} positions, {{timed}} with time",
+    "invalidFixes": "{{count}} positions the receiver itself marked invalid",
+    "status": {
+      "consistent": "Consistent: no signs of interference",
+      "check_carefully": "Check carefully: weak signs of interference",
+      "do_not_trust": "Do not trust: impossible movement found",
+      "insufficient_data": "Not enough positions to check"
+    },
+    "areas": {
+      "port_said_suez": "Part of this track is near Port Said or the Suez Canal, where GPS interference is officially documented.",
+      "sinai_cairo_fir": "Part of this track is over Sinai, where GPS jamming and spoofing are most reported in the Cairo FIR."
+    },
+    "seeLandscape": "See the Egypt threat landscape.",
+    "finding": "Finding",
+    "fixIndex": "Position #",
+    "detail": "Detail",
+    "noFindings": "No impossible movement, time jumps or signal drops were found.",
+    "codes": {
+      "position_jump": "Position jumped far away in seconds",
+      "impossible_speed": "Speed impossible for this mode",
+      "time_backwards": "Time went backwards",
+      "frozen_position_while_moving": "Position frozen while reported speed says moving",
+      "reported_speed_mismatch": "Reported speed far from speed between positions",
+      "satellite_drop": "Satellites suddenly lost",
+      "accuracy_drop": "Accuracy suddenly collapsed"
+    },
+    "errors": {
+      "track_too_large": "The track is larger than 5 MB.",
+      "csv_needs_lat_lon_columns": "The CSV needs lat and lon columns.",
+      "gpx_unreadable": "The GPX file could not be read.",
+      "gpx_doctype_not_allowed": "GPX files with a DOCTYPE are refused for safety.",
+      "too_many_fixes": "The track has more than 200,000 positions.",
+      "unknown_format": "Unknown track format."
+    }
   }
 }

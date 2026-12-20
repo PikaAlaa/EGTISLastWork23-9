@@ -3,6 +3,10 @@
 // the backend answers). SOC console routes are listed with their exact methods.
 const LEGACY = new Set(['/api/analyze', '/api/threats', '/api/stats', '/api/health/ready']);
 const ROUTES = [
+  // Egypt threat landscape (design egypt-threat-landscape-v1): read-only, sourced reference catalog.
+  [/^\/api\/threats\/egypt-landscape$/, ['GET']],
+  // GPS track check (design gps-track-check-v1): the track is checked and nothing is stored.
+  [/^\/api\/gps\/check$/, ['POST']],
   [/^\/api\/incidents$/, ['GET']],
   [/^\/api\/incidents\/\d{1,10}$/, ['GET', 'PATCH']],
   [/^\/api\/incidents\/\d{1,10}\/merge$/, ['POST']],

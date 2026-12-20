@@ -25,6 +25,7 @@ import type { MalwareHealth, MalwareScanDetail, MalwareScansResponse } from './m
 import type { NetworkHealth, NetworkImportDetail, NetworkImportsResponse } from './networkTypes';
 import type { DeviceRiskDetail, DeviceRiskList } from './deviceRiskTypes';
 import type { LanDevice, LanDeviceDetail, LanDeviceList } from './deviceTypes';
+import type { EgyptLandscapeResponse, GpsCheckResponse, GpsMode } from './types';
 
 const BASE_URL = '/api';
 
@@ -122,6 +123,14 @@ export function analyzeScan(payload: AnalyzeRequest): Promise<AnalyzeResponse> {
 
 export function getThreats(params: ThreatsQueryParams = {}): Promise<ThreatsResponse> {
   return request<ThreatsResponse>(`/threats${buildQueryString(params)}`);
+}
+
+export function getEgyptLandscape(): Promise<EgyptLandscapeResponse> {
+  return request<EgyptLandscapeResponse>('/threats/egypt-landscape');
+}
+
+export function checkGpsTrack(payload: { content: string; mode: GpsMode }): Promise<GpsCheckResponse> {
+  return sendJson<GpsCheckResponse>('/gps/check', 'POST', payload);
 }
 
 export function getStats(): Promise<StatsResponse> {

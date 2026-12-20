@@ -21,6 +21,7 @@ const pages = {
   devices: lazy(() => import('./pages/DevicesPage').then(m => ({ default: m.DevicesPage }))),
   indicators: lazy(() => import('./pages/IndicatorsPage').then(m => ({ default: m.IndicatorsPage }))),
   attack: lazy(() => import('./pages/AttackPage').then(m => ({ default: m.AttackPage }))),
+  gps: lazy(() => import('./pages/GpsCheckPage').then(m => ({ default: m.GpsCheckPage }))),
 } satisfies Record<PageKey, ComponentType>;
 
 const THEME_KEY = 'etis-console-theme';

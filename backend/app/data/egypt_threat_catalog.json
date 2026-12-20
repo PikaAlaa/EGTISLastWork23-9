@@ -1,0 +1,893 @@
+{
+  "schema_version": "egypt-threat-catalog-v1",
+  "catalog_version": "2026-12-20",
+  "purpose": "Attack methods documented against people and organisations in Egypt, each tied to official warnings or published investigations, mapped to ATT&CK v20.0 and to the ETIS checks that see them. Explanation only: a match never changes a verdict.",
+  "entries": [
+    {
+      "id": "EG-BANK-IMPERSONATION",
+      "name_en": "Fake bank employee: 'update your data' or 'your account is stopped'",
+      "name_ar": "انتحال صفة موظف البنك: «حدّث بياناتك» أو «حسابك اتوقف»",
+      "audience": "individuals",
+      "channels": [
+        "sms",
+        "phone_call",
+        "whatsapp"
+      ],
+      "how_en": "Scammers call or text pretending to be bank staff, claim the account or card will be stopped unless data is updated, and ask for the PIN, card details or the OTP code, then empty the account.",
+      "how_ar": "المحتال يتصل أو يبعت رسالة على إنه موظف بنك، ويقول إن الحساب أو الكارت هيتوقف لو مفيش تحديث بيانات، ويطلب الرقم السري أو بيانات الكارت أو كود التحقق OTP، وبعدها يسحب الفلوس.",
+      "signs_en": [
+        "Claims your account or card is stopped or frozen",
+        "Asks you to 'update your data'",
+        "Asks for PIN, card number or OTP",
+        "Comes from a personal mobile number"
+      ],
+      "signs_ar": [
+        "يقول إن حسابك أو كارتك اتوقف أو اتجمد",
+        "يطلب «تحديث البيانات»",
+        "يطلب الرقم السري أو رقم الكارت أو كود OTP",
+        "جاية من رقم موبايل شخصي"
+      ],
+      "do_en": "Never share a PIN, card number or OTP. Your bank will never ask for them. Call the number printed on your card.",
+      "do_ar": "متديش الرقم السري أو رقم الكارت أو الـOTP لأي حد. البنك عمره ما هيطلبهم. كلم الرقم المكتوب على الكارت.",
+      "attack": [
+        "T1660",
+        "T1566.002",
+        "T1111",
+        "T1657"
+      ],
+      "etis_checks": [
+        "brand_registry",
+        "secret_request",
+        "urgent_contact",
+        "sender_checks",
+        "text_model"
+      ],
+      "match": {
+        "all": [
+          "(بنك|البنك|bank|cib|nbe|banque)",
+          "(تحديث|ايقاف|إيقاف|توقيف|تجميد|اتوقف|توقف|اتقفل|update|suspend|blocked|frozen|deactivat|الرقم السري|كلمة السر|otp|رمز التحقق|كود التحقق)"
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Central Bank of Egypt (via Maspero)",
+          "date": "2026-09-11",
+          "title": "البنك المركزي يحذر من الاحتيال الإلكتروني",
+          "url": "https://www.maspero.eg/tv/2026/09/11/988422/"
+        },
+        {
+          "publisher": "National Bank of Egypt (via Banker)",
+          "date": "2026-10-08",
+          "title": "البنك الأهلي المصري يحذر.. مكالمات وروابط مزيفة تستهدف بيانات العملاء وأموالهم",
+          "url": "https://banker.news/155495"
+        },
+        {
+          "publisher": "Al-Ahram Weekly",
+          "date": "2026-06-06",
+          "title": "Cybercrimes targeting bank customers",
+          "url": "https://english.ahram.org.eg/News/570009.aspx"
+        },
+        {
+          "publisher": "Kaspersky survey (via Daily News Egypt)",
+          "date": "2025",
+          "title": "More than half of Egypt's users encountered phishing attempts during electronic payments",
+          "url": "https://www.dailynewsegypt.com/?p=783300"
+        }
+      ]
+    },
+    {
+      "id": "EG-INSTAPAY-WALLET",
+      "name_en": "InstaPay / mobile-wallet freeze scam",
+      "name_ar": "نصب «تجميد» إنستاباي والمحافظ الإلكترونية",
+      "audience": "individuals",
+      "channels": [
+        "sms",
+        "phone_call",
+        "whatsapp"
+      ],
+      "how_en": "Calls or messages claim an official warning that the InstaPay account or wallet will be frozen, pushing the victim to reveal secret data or make an urgent transfer.",
+      "how_ar": "مكالمات أو رسائل بتدّعي إن فيه تحذير رسمي بتجميد حساب إنستاباي أو المحفظة، علشان تخليك تقول بياناتك السرية أو تحوّل فلوس بسرعة.",
+      "signs_en": [
+        "Mentions InstaPay or a wallet being frozen or stopped",
+        "Asks for data, a code or an urgent transfer",
+        "Pressure to act now"
+      ],
+      "signs_ar": [
+        "بيذكر إن إنستاباي أو المحفظة هتتجمد أو هتتوقف",
+        "بيطلب بيانات أو كود أو تحويل عاجل",
+        "ضغط إنك تتصرف حالًا"
+      ],
+      "do_en": "InstaPay and banks never ask for your PIN or OTP. Hang up and check inside the official app only.",
+      "do_ar": "إنستاباي والبنوك عمرهم ما بيطلبوا الرقم السري أو الـOTP. اقفل المكالمة واتأكد من التطبيق الرسمي بس.",
+      "attack": [
+        "T1660",
+        "T1111",
+        "T1657"
+      ],
+      "etis_checks": [
+        "secret_request",
+        "urgent_contact",
+        "sender_checks",
+        "text_model"
+      ],
+      "match": {
+        "all": [
+          "(انستا ?باي|إنستا ?باي|انستاباى|instapay|محفظ[ةه]|محافظ|فودافون كاش|vodafone cash|اورنچ كاش|orange cash|وي باي|we pay)",
+          "(تجميد|ايقاف|إيقاف|توقف|هيتوقف|اتوقف|تحديث|تفعيل|freeze|frozen|suspend|update|otp|كود|رمز)"
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Central Bank of Egypt (via Masrawy)",
+          "date": "2026-09-24",
+          "title": "كيف تتجنب الاحتيال عبر إنستاباي",
+          "url": "https://www.masrawy.com/news/news-banking/details/2026/9/24/3053116"
+        },
+        {
+          "publisher": "InstaPay (via Banker)",
+          "date": "2026-03-26",
+          "title": "لا تشارك بياناتك البنكية.. إنستاباي يحذر من مكالمات ورسائل الاحتيال",
+          "url": "https://banker.news/131273"
+        },
+        {
+          "publisher": "Ministry of Interior (via Ahram Online)",
+          "date": "2026-02-14",
+          "title": "Egypt arrests network linked to international fraud targeting InstaPay users",
+          "url": "https://english.ahram.org.eg/News/562387.aspx"
+        }
+      ]
+    },
+    {
+      "id": "EG-TRAFFIC-FINE",
+      "name_en": "Fake traffic-fine message in the name of the Ministry of Interior",
+      "name_ar": "رسالة مخالفة مرور مزيفة باسم وزارة الداخلية",
+      "audience": "individuals",
+      "channels": [
+        "sms"
+      ],
+      "how_en": "Messages from unknown numbers claim a new traffic violation and threaten extra fines or court unless you pay through a link, which steals card or phone data.",
+      "how_ar": "رسائل من أرقام مجهولة بتقول إن عليك مخالفة مرور جديدة وبتهدد بغرامة إضافية أو محكمة لو مدفعتش من الرابط، والرابط بيسرق بيانات الكارت أو الموبايل.",
+      "signs_en": [
+        "Comes from an unknown number",
+        "Threatens extra fines or court",
+        "The link is not ppo.gov.eg",
+        "No plate number, time or place of the violation"
+      ],
+      "signs_ar": [
+        "جاية من رقم مجهول",
+        "بتهدد بغرامة إضافية أو محكمة",
+        "الرابط مش ppo.gov.eg",
+        "مفيش رقم لوحة أو وقت أو مكان المخالفة"
+      ],
+      "do_en": "Real violation messages show the plate number, date, place and amount, come from the sender 'Egypt Post' and link only to ppo.gov.eg. Do not pay through any other link.",
+      "do_ar": "رسالة المخالفة الحقيقية فيها رقم اللوحة والتاريخ والمكان والقيمة، وجاية باسم «Egypt Post»، ورابطها ppo.gov.eg بس. متدفعش من أي رابط تاني.",
+      "attack": [
+        "T1660",
+        "T1566.002",
+        "T1657"
+      ],
+      "etis_checks": [
+        "url_model",
+        "blacklist",
+        "sender_checks",
+        "text_model"
+      ],
+      "match": {
+        "any": [
+          "مخالف[ةه]? (?:ال)?مرور",
+          "مخالفات (?:ال)?مرور",
+          "غرام[ةه] مرور",
+          "traffic (?:fine|violation|ticket)"
+        ]
+      },
+      "official_link_hosts": [
+        "ppo.gov.eg"
+      ],
+      "sources": [
+        {
+          "publisher": "Ministry of Interior (via Al Khaleej)",
+          "date": "2026-06-17",
+          "title": "لا تضغط الرابط.. الداخلية المصرية تحذر من رسائل منسوبة لها",
+          "url": "https://www.alkhaleej.ae/2026-06-17/%D9%85%D9%86%D9%88%D8%B9%D8%A7%D8%AA/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/%D9%84%D8%A7-%D8%AA%D8%B6%D8%BA%D8%B7-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%B1%D8%B3%D8%A7%D8%A6%D9%84-%D9%85%D9%86%D8%B3%D9%88%D8%A8%D8%A9-%D9%84%D9%87%D8%A7"
+        },
+        {
+          "publisher": "Cabinet Media Centre (via Maspero)",
+          "date": "2026-01-17",
+          "title": "مجلس الوزراء يوضح حقيقة الرسائل النصية الاحتيالية المنسوبة للبريد المصري",
+          "url": "https://www.maspero.eg/egypt/2026/01/17/921217/"
+        },
+        {
+          "publisher": "Egypt Post (via ContactCars)",
+          "date": "2026",
+          "title": "البريد المصري يحذر المواطنين من التفاعل مع رسائل المخالفات المرورية المزيفة (official link: ppo.gov.eg/tr)",
+          "url": "https://www.contactcars.com/ar/media/articles/d659cb154da8-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D8%AD%D8%B0%D8%B1-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84-%D9%85%D8%B9-%D8%B1%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D9%81%D8%A9"
+        }
+      ]
+    },
+    {
+      "id": "EG-POST-PARCEL",
+      "name_en": "Fake Egypt Post parcel or shipping-fee message",
+      "name_ar": "رسالة البريد المصري المزيفة عن طرد أو رسوم شحن",
+      "audience": "individuals",
+      "channels": [
+        "sms",
+        "email",
+        "whatsapp"
+      ],
+      "how_en": "Messages from local or international numbers claim a parcel is held, an address is wrong or a shipping fee is due, and link to a fake page that asks for card or account data. Security researchers linked fake Egypt Post, Fawry and Careem domains to the Chinese-speaking 'Smishing Triad' group, which sells smishing kits.",
+      "how_ar": "رسائل من أرقام محلية أو دولية بتقول إن فيه طرد متعطل أو العنوان غلط أو لازم تدفع رسوم شحن، وتوديك لصفحة مزيفة تطلب بيانات الكارت أو الحساب. باحثين أمنيين ربطوا مواقع مزيفة باسم البريد المصري وفوري وكريم بمجموعة «Smishing Triad» اللي بتبيع أدوات النصب بالرسائل.",
+      "signs_en": [
+        "A parcel 'held' or 'failed delivery'",
+        "A small shipping or customs fee",
+        "A link that is not Egypt Post's site or app"
+      ],
+      "signs_ar": [
+        "طرد «متعطل» أو «فشل التسليم»",
+        "رسوم شحن أو جمارك صغيرة",
+        "رابط مش موقع أو تطبيق البريد المصري"
+      ],
+      "do_en": "Egypt Post never asks for fees, codes or bank data by message. Track parcels only in its official site or app, and report to hotline 16789.",
+      "do_ar": "البريد المصري عمره ما بيطلب رسوم أو أكواد أو بيانات بنكية في رسالة. تابع الشحنة من الموقع أو التطبيق الرسمي بس، وبلّغ على 16789.",
+      "attack": [
+        "T1660",
+        "T1566.002",
+        "T1657"
+      ],
+      "etis_checks": [
+        "brand_registry",
+        "url_model",
+        "blacklist",
+        "text_model"
+      ],
+      "match": {
+        "all": [
+          "(البريد المصري|egypt ?post|طرد|شحنه|parcel|shipment|package)",
+          "(رسوم|مصاريف|fee|customs|جمارك|عنوان|address|تسليم|deliver|تحديث|update|معلق|held)"
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Egypt Post (via MENA / Maspero)",
+          "date": "2025-05-23",
+          "title": "البريد المصري يحذر المواطنين من حملات احتيال إلكترونية",
+          "url": "https://www.maspero.eg/economy/2025/05/23/864946/"
+        },
+        {
+          "publisher": "Egypt Post (via Masrawy)",
+          "date": "2025-05-23",
+          "title": "البريد المصري يحذر المواطنين من حملات احتيال إلكترونية جديدة",
+          "url": "https://www.masrawy.com/news/news_economy/details/2025/5/23/2792350/"
+        },
+        {
+          "publisher": "Egypt Post (via Al-Dostor)",
+          "date": "2025-05",
+          "title": "Report to hotline 16789",
+          "url": "https://www.dostor.org/5082279"
+        },
+        {
+          "publisher": "DeXpose",
+          "date": "2025",
+          "title": "Smishing Triad Impersonates Egypt Post in Phishing Scam",
+          "url": "https://www.dexpose.io/egypt-post-impersonation-linked-to-smishing-triad/"
+        },
+        {
+          "publisher": "SC Media",
+          "date": "2025",
+          "title": "Smishing Triad continues global expansion (Careem, Fawry, Egypt Post domains)",
+          "url": "https://www.scworld.com/brief/smishing-triad-continues-global-expansion"
+        }
+      ],
+      "official_link_hosts": [
+        "ppo.gov.eg"
+      ]
+    },
+    {
+      "id": "EG-FAKE-JOB",
+      "name_en": "Fake part-time job with daily pay, moved to WhatsApp",
+      "name_ar": "وظيفة وهمية بدوام جزئي وراتب يومي وتحويلك على واتساب",
+      "audience": "individuals",
+      "channels": [
+        "sms",
+        "whatsapp",
+        "social_media"
+      ],
+      "how_en": "Messages from personal numbers offer easy online work for a large daily amount, often in the name of a global brand, then move you to WhatsApp, where small 'start-up' transfers grow until your money is gone.",
+      "how_ar": "رسائل من أرقام شخصية بتعرض شغل أونلاين سهل بمبلغ يومي كبير، غالبًا باسم شركة عالمية، وبعدين تنقلك على واتساب، وتبدأ تطلب تحويلات صغيرة «علشان تبدأ» وتكبر لحد ما فلوسك تضيع.",
+      "signs_en": [
+        "A daily salary in EGP for simple tasks",
+        "A personal mobile number as sender",
+        "A WhatsApp link, often to a foreign number, or a shortened link"
+      ],
+      "signs_ar": [
+        "راتب يومي بالجنيه على مهام بسيطة",
+        "المرسل رقم موبايل شخصي",
+        "رابط واتساب، غالبًا لرقم أجنبي، أو رابط مختصر"
+      ],
+      "do_en": "Real employers do not hire by unsolicited SMS or ask you to pay to start. Do not transfer money or share bank details.",
+      "do_ar": "الشركات الحقيقية مش بتوظف برسالة عشوائية ومش بتطلب منك تدفع علشان تبدأ. متحولش فلوس ومتديش بيانات بنكية.",
+      "attack": [
+        "T1660",
+        "T1566.002",
+        "T1657"
+      ],
+      "etis_checks": [
+        "text_high_job_scam_pattern",
+        "sender_checks",
+        "text_model"
+      ],
+      "match": {
+        "function": "job_scam"
+      },
+      "sources": [
+        {
+          "publisher": "Central Bank of Egypt (via Banker)",
+          "date": "2026-10-15",
+          "title": "البنك المركزي يحذر من عروض العمل الوهمية: تبدأ بمبالغ صغيرة وتنتهي بخسائر كبيرة",
+          "url": "https://banker.news/156313"
+        },
+        {
+          "publisher": "Central Bank of Egypt (via Akhbar El-Yom)",
+          "date": "2026-10-15",
+          "title": "تحذير البنك المركزي من عروض العمل الوهمية",
+          "url": "https://akhbarelyom.com/news/NewDetails/4891769/1"
+        },
+        {
+          "publisher": "ETIS sender-consistency evaluation on the Zenodo Egyptian SMS dataset",
+          "date": "2026-12-19",
+          "title": "evaluation/reports/2026-12-sender-consistency-v1",
+          "url": "https://zenodo.org/records/24934692"
+        }
+      ]
+    },
+    {
+      "id": "EG-INVESTMENT-APP",
+      "name_en": "Crypto or 'cloud mining' investment app (Ponzi)",
+      "name_ar": "تطبيق استثمار أو «تعدين» عملات رقمية (نصب هرمي)",
+      "audience": "individuals",
+      "channels": [
+        "social_media",
+        "whatsapp",
+        "app"
+      ],
+      "how_en": "An app promises a fixed daily profit from crypto mining or trading, pays early users from new deposits, then stops paying and disappears. HoggPool (2022–2023) is the best-known Egyptian case.",
+      "how_ar": "تطبيق بيوعدك بربح يومي ثابت من تعدين أو تداول العملات الرقمية، وبيدفع للأوائل من فلوس الجداد، وبعدين يوقف الدفع ويختفي. HoggPool (2022–2023) أشهر حالة في مصر.",
+      "signs_en": [
+        "Fixed daily profit",
+        "Crypto mining or trading",
+        "Invite friends to earn more",
+        "An app outside official stores or unknown company"
+      ],
+      "signs_ar": [
+        "ربح يومي ثابت",
+        "تعدين أو تداول عملات رقمية",
+        "اعزم أصحابك علشان تكسب أكتر",
+        "تطبيق مجهول أو شركة مش معروفة"
+      ],
+      "do_en": "Crypto trading is not legal in Egypt and fixed daily returns are a Ponzi sign. Do not deposit; report to the police.",
+      "do_ar": "تداول العملات الرقمية مش قانوني في مصر، والربح اليومي الثابت علامة نصب هرمي. متحطش فلوس وبلّغ الشرطة.",
+      "attack": [
+        "T1660",
+        "T1657"
+      ],
+      "etis_checks": [
+        "sender_checks",
+        "text_model"
+      ],
+      "match": {
+        "all": [
+          "(تعدين|mining|عمل[ةه] رقمي[ةه]|عملات رقمي[ةه]|كريبتو|crypto|بيتكوين|bitcoin|usdt|تداول|استثمار|invest)",
+          "(ربح|أرباح|ارباح|عائد|profit|return|earn|اكسب).{0,40}(يومي|يوميا|يوميًا|كل يوم|daily|per day|a day)"
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Egypt Today (Ministry of Interior)",
+          "date": "2023-03-04",
+          "title": "Police arrest dozens behind Egypt-based cloud mining scam HoggPool",
+          "url": "https://www.egypttoday.com/Article/1/122884/Police-arrest-dozens-behind-Egypt-based-cloud-mining-scam-HoggPool"
+        },
+        {
+          "publisher": "CBS News",
+          "date": "2023-03",
+          "title": "29 arrested in Egypt after thousands were swept up in Hoggpool cryptocurrency investment scam",
+          "url": "https://www.cbsnews.com/news/egypt-crypto-investment-scam-hoggpool-arrests"
+        },
+        {
+          "publisher": "Al Jazeera",
+          "date": "2023-03-06",
+          "title": "Egypt arrests dozens over alleged online crypto scam",
+          "url": "https://www.aljazeera.com/news/2023/3/6/online-scam-swindles-egyptians-of-close-to-half-a-million-dollars"
+        }
+      ]
+    },
+    {
+      "id": "EG-WHATSAPP-CODE",
+      "name_en": "WhatsApp account takeover by asking for the verification code",
+      "name_ar": "سرقة حساب واتساب بطلب كود التحقق",
+      "audience": "individuals",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "how_en": "The scammer starts registering your number, then asks you, often from a friend's hijacked account, to send the 6-digit code you just received. With it they take over your WhatsApp and message your contacts for money.",
+      "how_ar": "المحتال بيبدأ يسجّل رقمك، وبعدين يطلب منك، غالبًا من حساب صاحبك اللي اتسرق، تبعتله الكود اللي وصلك (6 أرقام). بالكود ده بياخد حسابك ويطلب فلوس من أصحابك.",
+      "signs_en": [
+        "Someone asks you to forward a code you just received",
+        "'I sent you a code by mistake'",
+        "A friend asks for money urgently on WhatsApp"
+      ],
+      "signs_ar": [
+        "حد بيطلب منك تبعتله كود لسه واصلك",
+        "«بعتلك كود بالغلط»",
+        "صاحبك بيطلب فلوس بسرعة على واتساب"
+      ],
+      "do_en": "Never share a WhatsApp or SMS code. Turn on two-step verification in WhatsApp settings. Call the friend on a normal call to check.",
+      "do_ar": "متبعتش أي كود واتساب أو SMS لأي حد. شغّل التحقق بخطوتين من إعدادات واتساب. كلم صاحبك مكالمة عادية تتأكد.",
+      "attack": [
+        "T1660",
+        "T1111",
+        "T1586"
+      ],
+      "etis_checks": [
+        "secret_request",
+        "text_model"
+      ],
+      "match": {
+        "function": "whatsapp_code"
+      },
+      "sources": [
+        {
+          "publisher": "El Watan",
+          "date": "2026-03",
+          "title": "تحذير عاجل من واتساب: رسالة خبيثة تسرق حساباتكم في ثوان",
+          "url": "https://www.elwatannews.com/news/details/8236651"
+        },
+        {
+          "publisher": "Youm7",
+          "date": "2025-11-11",
+          "title": "كيف يتم اختراق حساب واتساب؟ سر رسالة «حولى فلوس»",
+          "url": "https://www.youm7.com/story/2025/11/11/%D9%83%D9%8A%D9%81-%D9%8A%D8%AA%D9%85-%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D9%82-%D8%AD%D8%B3%D8%A7%D8%A8-%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8-%D8%B3%D8%B1-%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%C2%AB%D8%AD%D9%88%D9%84%D9%89-%D9%81%D9%84%D9%88%D8%B3%C2%BB-%D9%88%D9%83%D9%8A%D9%81/7193736"
+        },
+        {
+          "publisher": "Al Jazeera Net",
+          "date": "2026-08-03",
+          "title": "اختراق واتساب.. كيف يحاول المحتالون سرقة حسابك وكيف تستعيده؟",
+          "url": "https://www.aljazeera.net/tech/2026/8/3/%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d9%82-%d9%88%d8%a7%d8%aa%d8%b3%d8%a7%d8%a8-%d9%83%d9%8a%d9%81-%d9%8a%d8%ad%d8%a7%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%ad%d8%aa%d8%a7%d9%84%d9%88%d9%86"
+        }
+      ]
+    },
+    {
+      "id": "EG-FAKE-OFFER-PRIZE",
+      "name_en": "Fake prize, gift or huge discount to steal card data",
+      "name_ar": "جائزة أو هدية أو خصم كبير وهمي لسرقة بيانات الكارت",
+      "audience": "individuals",
+      "channels": [
+        "sms",
+        "social_media",
+        "email"
+      ],
+      "how_en": "Exaggerated offers, prizes or discounts lure you into entering your bank card details on a fake page.",
+      "how_ar": "عروض أو جوايز أو خصومات مبالغ فيها بتستدرجك تكتب بيانات كارتك البنكي في صفحة مزيفة.",
+      "signs_en": [
+        "You 'won' something you did not enter",
+        "A discount that is too good",
+        "Asks for card details to 'claim'"
+      ],
+      "signs_ar": [
+        "«كسبت» حاجة إنت مدخلتش فيها",
+        "خصم أحسن من إنه يتصدق",
+        "بيطلب بيانات الكارت «علشان تستلم»"
+      ],
+      "do_en": "Do not enter card details from a message link. Open the shop or bank app yourself.",
+      "do_ar": "متكتبش بيانات الكارت من رابط في رسالة. افتح تطبيق المحل أو البنك بنفسك.",
+      "attack": [
+        "T1660",
+        "T1566.002",
+        "T1657"
+      ],
+      "etis_checks": [
+        "brand_registry",
+        "url_model",
+        "text_model"
+      ],
+      "match": {
+        "all": [
+          "(مبروك|فزت|ربحت|كسبت|جائز[ةه]|جايز[ةه]|هدي[ةه] مجاني[ةه]|congratulations|you won|you have won|prize|winner)",
+          "(بطاق|كارت|card|رابط|link|http|بيانات|استلم|claim)"
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Cabinet Media Centre (via Banker)",
+          "date": "2026-06-23",
+          "title": "الحكومة: لا وجود لعروض هدايا بنكية تتطلب إدخال بيانات شخصية عبر الإنترنت",
+          "url": "https://banker.news/141309"
+        },
+        {
+          "publisher": "Central Bank of Egypt (via Sky News Arabia)",
+          "date": "2026",
+          "title": "مصر.. تحذير من حيلة جديدة لسرقة الحسابات البنكية",
+          "url": "https://www.skynewsarabia.com/middle-east/1900377-%D9%85%D8%B5%D8%B1-%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%AD%D9%8A%D9%84%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B3%D8%B1%D9%82%D8%A9-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%86%D9%83%D9%8A%D8%A9"
+        }
+      ]
+    },
+    {
+      "id": "EG-DOC-SHARE-PHISH",
+      "name_en": "Fake document shares and fake 'app permission' requests to take over email (Nile Phish, 2017-2019)",
+      "name_ar": "مشاركة مستندات مزيفة وطلبات «صلاحيات تطبيق» مزيفة للاستيلاء على الإيميل (Nile Phish، 2017-2019)",
+      "audience": "organisations",
+      "channels": [
+        "email"
+      ],
+      "how_en": "Emails disguised as document shares from Google or Dropbox, written around current events, lead to fake login pages that steal email passwords and even two-factor codes. Citizen Lab documented this against Egyptian NGOs, lawyers and journalists. In a 2019 wave, attackers instead sent Google, Yahoo and Outlook prompts asking to approve a third-party app; approving gave them the mailbox without any password (OAuth phishing).",
+      "how_ar": "إيميلات شكلها مشاركة مستند من Google أو Dropbox، مكتوبة عن أحداث حالية، بتوديك لصفحة دخول مزيفة تسرق كلمة سر الإيميل وحتى كود التحقق بخطوتين. Citizen Lab وثّق ده ضد منظمات مجتمع مدني ومحامين وصحفيين في مصر. وفي موجة 2019 بعتوا بدل كده طلب من Google أو Yahoo أو Outlook إنك توافق على تطبيق خارجي، والموافقة بتديهم الإيميل من غير ما يعرفوا كلمة السر (OAuth phishing).",
+      "signs_en": [
+        "An unexpected document share",
+        "A login page after clicking",
+        "A second request for the 2-step code",
+        "A request to let an unknown app 'read, send and delete' your email"
+      ],
+      "signs_ar": [
+        "مشاركة مستند مش متوقعة",
+        "صفحة تسجيل دخول بعد ما تدوس",
+        "طلب كود التحقق بخطوتين",
+        "طلب إنك تسمح لتطبيق مش معروف «يقرا ويبعت ويمسح» إيميلاتك"
+      ],
+      "do_en": "Open shared files from inside your Drive or Dropbox, not from the email. Use a security key or app-based 2-step verification. Never approve an unknown app's access to your mailbox; review connected apps in your account settings.",
+      "do_ar": "افتح الملفات المشاركة من جوه Drive أو Dropbox مش من الإيميل. استخدم مفتاح أمان أو تطبيق للتحقق بخطوتين. متوافقش أبدًا على تطبيق مش معروف يدخل إيميلك، وراجع التطبيقات المتصلة من إعدادات حسابك.",
+      "attack": [
+        "T1566.002",
+        "T1598.003",
+        "T1111",
+        "T1528",
+        "T1550.001"
+      ],
+      "etis_checks": [
+        "email_auth",
+        "url_model",
+        "brand_registry"
+      ],
+      "match": {
+        "all": [
+          "(google ?(?:docs|drive)|dropbox|onedrive|sharepoint|مستند|ملف)",
+          "(shared|share|شارك|مشارك[ةه]|invited you|view document|open document)"
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Citizen Lab and EIPR",
+          "date": "2017-02-02",
+          "title": "Nile Phish: Large-Scale Phishing Campaign Targeting Egyptian Civil Society",
+          "url": "https://citizenlab.ca/2017/02/nilephish-report/"
+        },
+        {
+          "publisher": "Amnesty International",
+          "date": "2019-03-06",
+          "title": "Phishing attacks using third-party applications against Egyptian civil society organizations",
+          "url": "https://www.amnesty.org/en/latest/research/2019/03/phishing-attacks-using-third-party-applications-against-egyptian-civil-society-organizations/"
+        },
+        {
+          "publisher": "Check Point Research",
+          "date": "2019-10-03",
+          "title": "The Eye on the Nile",
+          "url": "https://research.checkpoint.com/2019/the-eye-on-the-nile/"
+        }
+      ]
+    },
+    {
+      "id": "EG-TARGETED-SPYWARE",
+      "name_en": "Targeted spyware sent by SMS and WhatsApp links",
+      "name_ar": "برامج تجسس موجهة عبر روابط SMS وواتساب",
+      "audience": "high_risk_individuals",
+      "channels": [
+        "sms",
+        "whatsapp",
+        "network_injection"
+      ],
+      "how_en": "Politicians, journalists and activists received SMS and WhatsApp links that would install Predator spyware; in 2023 one target was also infected through plain-HTTP traffic on his mobile connection.",
+      "how_ar": "سياسيين وصحفيين ونشطاء وصلتهم روابط SMS وواتساب بتسطّب برنامج التجسس Predator، وفي 2023 هدف منهم اتعرض للعدوى كمان عن طريق تصفح مواقع HTTP على خط الموبايل.",
+      "signs_en": [
+        "Unexpected personal links from unknown numbers",
+        "Links that mimic news or services",
+        "Being a public or political figure"
+      ],
+      "signs_ar": [
+        "روابط شخصية مش متوقعة من أرقام مجهولة",
+        "روابط بتقلد أخبار أو خدمات",
+        "إنك شخصية عامة أو سياسية"
+      ],
+      "do_en": "Update the phone at once, turn on iPhone Lockdown Mode or Android Advanced Protection, avoid plain-HTTP sites, and ask Access Now's helpline for a check.",
+      "do_ar": "حدّث الموبايل فورًا، وشغّل Lockdown Mode في الآيفون أو Advanced Protection في أندرويد، وابعد عن مواقع HTTP، واطلب فحص من خط مساعدة Access Now.",
+      "attack": [
+        "T1660",
+        "T1456",
+        "T1204.001"
+      ],
+      "etis_checks": [
+        "url_model",
+        "blacklist",
+        "sender_checks"
+      ],
+      "match": {
+        "none": true
+      },
+      "sources": [
+        {
+          "publisher": "Citizen Lab",
+          "date": "2023-09-22",
+          "title": "Predator in the Wires: Ahmed Eltantawy Targeted with Predator Spyware After Announcing Presidential Ambitions",
+          "url": "https://citizenlab.ca/2023/09/predator-in-the-wires-ahmed-eltantawy-targeted-with-predator-spyware-after-announcing-presidential-ambitions/"
+        },
+        {
+          "publisher": "NTRA / EG-CERT",
+          "date": "2025-12-09",
+          "title": "The National Telecommunications Regulatory Authority Warns Citizens About New Mobile Phone Exploitation Attempts",
+          "url": "https://www.tra.gov.eg/en/the-national-telecommunications-regulatory-authority-warns-citizens-about-new-mobile-phone-exploitation-attempts/"
+        }
+      ]
+    },
+    {
+      "id": "EG-RANSOMWARE-ORGS",
+      "name_en": "Ransomware against Egyptian organisations",
+      "name_ar": "برامج الفدية ضد المؤسسات المصرية",
+      "audience": "organisations",
+      "channels": [
+        "network",
+        "email",
+        "stolen_access"
+      ],
+      "how_en": "Criminal groups buy or steal remote access, spread inside the network and encrypt or leak data for ransom. In November 2023 LockBit breached Fawry's testing environment and leaked customer names, addresses, phone numbers and dates of birth; the live payment platform was not breached. Financial institutions, IT companies, the public sector and telecoms were the most attacked sectors in Egypt in 2025.",
+      "how_ar": "عصابات بتشتري أو تسرق صلاحية دخول عن بُعد، وتنتشر جوه الشبكة، وتشفّر البيانات أو تسرّبها وتطلب فدية. في نوفمبر 2023 مجموعة LockBit اخترقت بيئة الاختبار في فوري وسرّبت أسماء وعناوين وأرقام موبايلات وتواريخ ميلاد عملاء، والمنصة الحية للدفع ما اتخترقتش. البنوك وشركات التكنولوجيا والقطاع الحكومي والاتصالات كانوا أكتر القطاعات المستهدفة في مصر في 2025.",
+      "signs_en": [
+        "A test or staging server reachable from outside with weaker protection than production",
+        "Many failed logins or RDP from outside",
+        "New admin accounts or services",
+        "Defender turned off, shadow copies deleted, logs cleared"
+      ],
+      "signs_ar": [
+        "سيرفر اختبار متاح من برّه وحمايته أضعف من السيرفر الأساسي",
+        "محاولات دخول فاشلة كتير أو RDP من برّه",
+        "حسابات أدمن أو خدمات جديدة",
+        "Defender اتقفل، أو النسخ الاحتياطية اتمسحت، أو السجلات اتمسحت"
+      ],
+      "do_en": "Protect test environments like production, keep offline backups, close RDP to the internet, use MFA, and watch ETIS host and malware incidents.",
+      "do_ar": "احمِ بيئات الاختبار زي البيئة الأساسية، وخلي عندك نسخ احتياطية offline، واقفل RDP عن الإنترنت، واستخدم التحقق المتعدد، وتابع حوادث ETIS على الأجهزة والملفات.",
+      "attack": [
+        "T1486",
+        "T1078",
+        "T1650"
+      ],
+      "etis_checks": [
+        "host_rules",
+        "malware_yara",
+        "network_rules"
+      ],
+      "match": {
+        "none": true
+      },
+      "sources": [
+        {
+          "publisher": "Fawry (press release)",
+          "date": "2023-11-26",
+          "title": "Fawry announces conclusion of cybersecurity investigation",
+          "url": "https://www.fawry.com/wp-content/uploads/2023/11/Fawry-Conclusion-of-cybersecurity-investigation-E-.pdf"
+        },
+        {
+          "publisher": "Group-IB",
+          "date": "2023-11",
+          "title": "Group-IB DFIR team contracted by Fawry to provide incident response support following LockBit attack",
+          "url": "https://www.group-ib.com/media-center/press-releases/fawry-ir/"
+        },
+        {
+          "publisher": "Dark Reading",
+          "date": "2023-11",
+          "title": "Egyptian E-Payment Vendor Recovering From LockBit Ransomware Attack",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/fawry-recovering-from-lockbit-ransomware-attack-"
+        },
+        {
+          "publisher": "Positive Technologies",
+          "date": "2026",
+          "title": "Shadows of the pyramids: Egypt's cyberthreat landscape in 2025",
+          "url": "https://global.ptsecurity.com/research/analytics/shadows-of-the-pyramids--egypt-s-cyberthreat-landscape-in-2025/"
+        },
+        {
+          "publisher": "Kaspersky (via Security MEA)",
+          "date": "2026-07-29",
+          "title": "Kaspersky Discovers Steady Rise of Cyber Threats in Egypt",
+          "url": "https://securitymea.com/?p=68121"
+        }
+      ]
+    },
+    {
+      "id": "EG-ISP-TRAFFIC-INJECTION",
+      "name_en": "Web traffic injected inside the network: ads and crypto-mining (AdHose, 2018)",
+      "name_ar": "حقن إعلانات وتعدين عملات في تصفح الإنترنت من جوه الشبكة (AdHose، 2018)",
+      "audience": "individuals",
+      "channels": [
+        "network_injection"
+      ],
+      "how_en": "Citizen Lab found deep-packet-inspection middleboxes at a Telecom Egypt demarcation point redirecting unencrypted (HTTP) web visits of users across dozens of ISPs to affiliate ads and in-browser cryptocurrency-mining scripts. The same kind of network injection was later used to try to install Predator spyware (2023).",
+      "how_ar": "Citizen Lab لقت أجهزة فحص حزم (DPI) عند نقطة ربط تابعة للمصرية للاتصالات بتحوّل زيارات المواقع غير المشفرة (HTTP) لمستخدمين على عشرات مزودي الخدمة لإعلانات وسكريبتات تعدين عملات رقمية جوه المتصفح. نفس أسلوب الحقن في الشبكة اتستخدم بعد كده في محاولة تثبيت برنامج التجسس Predator (2023).",
+      "signs_en": [
+        "An http:// page suddenly redirects to an unrelated site",
+        "CPU fan spins up on a simple page (browser mining)",
+        "Downloads over plain HTTP"
+      ],
+      "signs_ar": [
+        "صفحة http:// بتتحوّل فجأة لموقع ملوش علاقة",
+        "مروحة الجهاز بتشتغل جامد على صفحة بسيطة (تعدين في المتصفح)",
+        "تنزيل ملفات عن طريق HTTP عادي"
+      ],
+      "do_en": "Use HTTPS-only mode in the browser, avoid plain-HTTP downloads, and check unusual redirects in ETIS network imports.",
+      "do_ar": "شغّل وضع HTTPS فقط في المتصفح، وابعد عن تنزيل ملفات بـ HTTP، وراجع التحويلات الغريبة في سجلات الشبكة في ETIS.",
+      "attack": [
+        "T1659",
+        "T1557",
+        "T1496.001"
+      ],
+      "etis_checks": [
+        "network_rules",
+        "url_model",
+        "blacklist"
+      ],
+      "match": {
+        "none": true
+      },
+      "sources": [
+        {
+          "publisher": "Citizen Lab",
+          "date": "2018-03-09",
+          "title": "Bad Traffic: Sandvine's PacketLogic Devices Used to Deploy Government Spyware in Turkey and Redirect Egyptian Users to Affiliate Ads?",
+          "url": "https://citizenlab.ca/2018/03/bad-traffic-sandvines-packetlogic-devices-deploy-government-spyware-turkey-syria/"
+        }
+      ]
+    },
+    {
+      "id": "EG-PREINSTALLED-MALWARE",
+      "name_en": "Cheap phones sold with malware already installed",
+      "name_ar": "موبايلات رخيصة بتتباع وعليها برامج خبيثة من المصنع",
+      "audience": "individuals",
+      "channels": [
+        "app"
+      ],
+      "how_en": "Upstream found low-cost Android phones sold in Egypt and other markets with ad-fraud malware installed before first use (2018). In 2020 it traced fraudulent subscription sign-ups to Tecno W2 phones, used mainly in Egypt, Ethiopia, South Africa, Cameroon and Ghana, that shipped with the Triada backdoor, which installed xHelper and spent users' prepaid credit.",
+      "how_ar": "شركة Upstream لقت موبايلات أندرويد رخيصة بتتباع في مصر ودول تانية وعليها برامج احتيال إعلانات قبل أول تشغيل (2018). وفي 2020 تتبعت اشتراكات احتيالية لموبايلات Tecno W2 مستخدمة أساسًا في مصر وإثيوبيا وجنوب أفريقيا والكاميرون وغانا، كانت جاية وعليها الباب الخلفي Triada اللي بيسطّب xHelper ويصرف رصيد الكارت.",
+      "signs_en": [
+        "Prepaid credit or data disappears with no clear use",
+        "Subscriptions you never asked for",
+        "Pop-up ads on the home screen of a new phone"
+      ],
+      "signs_ar": [
+        "الرصيد أو الباقة بيخلصوا من غير استخدام واضح",
+        "اشتراكات إنت ما طلبتهاش",
+        "إعلانات بتطلع على الشاشة الرئيسية لموبايل جديد"
+      ],
+      "do_en": "Buy phones with current security updates from known sellers, check for Google Play Protect certification, and ask your carrier to block premium subscriptions.",
+      "do_ar": "اشتري موبايلات عليها تحديثات أمان حديثة من بائع معروف، واتأكد إنها معتمدة من Google Play Protect، واطلب من شركة الاتصالات تقفل الاشتراكات المدفوعة.",
+      "attack": [
+        "T1474",
+        "T1195.003"
+      ],
+      "etis_checks": [
+        "not_covered"
+      ],
+      "match": {
+        "none": true
+      },
+      "sources": [
+        {
+          "publisher": "Upstream (via Dark Reading)",
+          "date": "2018-07-09",
+          "title": "New Android Smartphones in Developing Markets Sold With Pre-installed Malware",
+          "url": "https://darkreading.com/mobile-security/new-android-smartphones-in-developing-markets-sold-with-pre-installed-malware"
+        },
+        {
+          "publisher": "Infosecurity Magazine",
+          "date": "2020-08",
+          "title": "Click Fraud Risk as Smartphone Discovered with Pre-Installed Malware",
+          "url": "https://www.infosecurity-magazine.com/news/click-fraud-risk-smartphone/"
+        }
+      ]
+    },
+    {
+      "id": "EG-DDOS",
+      "name_en": "Denial-of-service floods against Egyptian networks",
+      "name_ar": "هجمات إغراق (DDoS) على الشبكات المصرية",
+      "audience": "organisations",
+      "channels": [
+        "network"
+      ],
+      "how_en": "Botnets and booter services flood Egyptian networks with traffic so services become unreachable. NETSCOUT's country page for the first half of 2025 lists telecom carriers as the most attacked sector in Egypt, with attacks up to 134.56 Gbps and 19.89 million packets per second, mostly TCP ACK, TCP RST, TCP SYN/ACK amplification, TCP SYN and ICMP floods.",
+      "how_ar": "شبكات بوتات وخدمات إغراق مأجورة بتغرق الشبكات المصرية بترافيك لحد ما الخدمات تقع. صفحة NETSCOUT لمصر في النص الأول من 2025 بتقول إن شركات الاتصالات أكتر قطاع مستهدف، وأكبر هجوم وصل 134.56 جيجابت/ثانية و19.89 مليون حزمة/ثانية، وأغلبها إغراق TCP ACK وTCP RST وتضخيم TCP SYN/ACK وTCP SYN وICMP.",
+      "signs_en": [
+        "Services suddenly unreachable while the server itself looks idle",
+        "Huge inbound traffic from many addresses"
+      ],
+      "signs_ar": [
+        "الخدمة فجأة مش بتفتح والسيرفر نفسه شكله مش شغال",
+        "ترافيك داخل ضخم من عناوين كتير"
+      ],
+      "do_en": "DDoS is stopped at the ISP or a scrubbing service, not on a PC. Agree a mitigation plan with your provider.",
+      "do_ar": "الـ DDoS بيتوقف عند مزود الخدمة أو خدمة تنقية، مش على جهاز. اتفق على خطة حماية مع مزود الإنترنت.",
+      "attack": [
+        "T1498",
+        "T1498.002"
+      ],
+      "etis_checks": [
+        "not_covered"
+      ],
+      "match": {
+        "none": true
+      },
+      "sources": [
+        {
+          "publisher": "NETSCOUT",
+          "date": "2025",
+          "title": "DDoS Threat Intelligence Report 1H 2025: Egypt",
+          "url": "https://www.netscout.com/threatreport/1h2025/country/egypt/"
+        }
+      ]
+    },
+    {
+      "id": "EG-GNSS-INTERFERENCE",
+      "name_en": "GPS jamming and spoofing at the Suez Canal, Port Said and over Sinai",
+      "name_ar": "تشويش وتزييف إشارة GPS في قناة السويس وبورسعيد وفوق سيناء",
+      "audience": "organisations",
+      "channels": [
+        "radio"
+      ],
+      "how_en": "Since 2018 ships near Port Said and the Suez Canal have reported lost or false GPS positions (U.S. MARAD advisories), in one case appearing west of Alexandria while in Port Said. Since October 2023 airlines have reported sharply more GPS jamming and spoofing over the Cairo FIR, most of all over Sinai (NANSC presentations to ICAO). Jamming removes the position; spoofing gives a false one.",
+      "how_ar": "من 2018 سفن قرب بورسعيد وقناة السويس بلّغت إن موقع الـ GPS بيضيع أو بيبقى غلط (تحذيرات MARAD الأمريكية)، ومرة سفينة في بورسعيد ظهرت غرب إسكندرية. ومن أكتوبر 2023 شركات الطيران بلّغت عن زيادة كبيرة في التشويش والتزييف فوق إقليم معلومات طيران القاهرة، وأكتر حاجة فوق سيناء (عروض الشركة الوطنية لخدمات الملاحة الجوية لـ ICAO). التشويش بيضيّع الموقع، والتزييف بيدي موقع غلط.",
+      "signs_en": [
+        "Position jumps far away in seconds",
+        "Speed impossible for the vehicle",
+        "Clock or date jumps",
+        "Satellite count or accuracy collapses suddenly",
+        "Position frozen while moving"
+      ],
+      "signs_ar": [
+        "الموقع بينط لمكان بعيد في ثواني",
+        "سرعة مستحيلة للعربية أو المركب",
+        "الساعة أو التاريخ بينطوا",
+        "عدد الأقمار أو الدقة بيقعوا فجأة",
+        "الموقع واقف والمركبة ماشية"
+      ],
+      "do_en": "Software cannot stop radio interference. Run the track through the ETIS GPS track check, stop trusting GPS for flagged stretches, and use another source (charts, VOR, inertial, cell or Wi-Fi location).",
+      "do_ar": "البرامج ماتقدرش توقف التشويش اللاسلكي. افحص مسار الرحلة بفحص مسار GPS في ETIS، ومتعتمدش على GPS في الأجزاء المتعلّم عليها، واستخدم مصدر تاني (خرايط، VOR، ملاحة بالقصور الذاتي، أو موقع من الشبكة أو الـ Wi-Fi).",
+      "attack": [],
+      "etis_checks": [
+        "gps_track_check"
+      ],
+      "match": {
+        "none": true
+      },
+      "sources": [
+        {
+          "publisher": "U.S. Maritime Administration",
+          "date": "2019-09-24",
+          "title": "MARAD 2019-013: Eastern/Central Mediterranean Sea and Suez Canal - GPS Interference",
+          "url": "https://www.maritime.dot.gov/msci/2019-013-easterncentral-mediterranean-sea-and-suez-canal-gps-interference"
+        },
+        {
+          "publisher": "U.S. Maritime Administration",
+          "date": "2018-04",
+          "title": "MARAD 2018-004B: Port Said, Egypt - GPS Interference",
+          "url": "https://www.maritime.dot.gov/msci/2018-004b-port-said-egypt-gps-interference"
+        },
+        {
+          "publisher": "NANSC (Egypt) at ICAO MID",
+          "date": "2025",
+          "title": "GNSS interference: affected area in Egypt and Cairo FIR airways",
+          "url": "https://www.icao.int/sites/default/files/MID/MeetingDocs/2025/IFP-Provision-PBNSG-10/Documentation%20-%20PBN%20SG10/PPT-11.pdf"
+        },
+        {
+          "publisher": "S&P Global",
+          "date": "2019-04-01",
+          "title": "Signal failure: GPS outages at Port Said and the Suez Canal",
+          "url": "https://www.spglobal.com/en/research-insights/special-reports/signal-failure"
+        }
+      ]
+    }
+  ],
+  "sources_checked": "2026-12-20: every URL was returned by a live web search on this date."
+}

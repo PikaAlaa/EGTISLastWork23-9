@@ -16,6 +16,8 @@ export interface AnalyzeResponse {
   timing_ms: number; saved: boolean; save_error: string | null;
   /** Explanation only: never changes the verdict (backend/app/engines/sender_checks.py). */
   sender_checks?: SenderCheck[];
+  /** Explanation only: documented Egyptian scam methods the message resembles (backend/app/engines/egypt_threats.py). */
+  egypt_threats?: EgyptThreatMatch[];
 }
 export interface SenderCheck { code: string; tone: 'reassuring' | 'warning'; brands?: string[] }
 // ---- GET /threats ----
@@ -68,4 +70,23 @@ export interface StatsResponse {
   blacklist: BlacklistStats;
   scans: ScanStats;
   [key: string]: unknown;
+}
+
+export interface EgyptThreatMatch {
+  id: string; name_en: string; name_ar: string; do_en: string; do_ar: string; attack: string[]; source_url: string;
+}
+export interface EgyptThreatSource { publisher: string; date: string; title: string; url: string }
+export interface EgyptThreatEntry {
+  id: string; name_en: string; name_ar: string; audience: string; channels: string[];
+  how_en: string; how_ar: string; signs_en: string[]; signs_ar: string[]; do_en: string; do_ar: string;
+  attack: string[]; etis_checks: string[]; sources: EgyptThreatSource[];
+}
+export interface EgyptLandscapeResponse { catalog_version: string; sources_checked: string | null; entries: EgyptThreatEntry[] }
+
+export type GpsMode = 'walk' | 'vehicle' | 'ship' | 'aircraft';
+export interface GpsFinding { code: string; fix_index: number; [detail: string]: string | number }
+export interface GpsCheckResponse {
+  status: 'consistent' | 'check_carefully' | 'do_not_trust' | 'insufficient_data';
+  mode: GpsMode; fixes: number; receiver_invalid_fixes: number; timed_fixes: number;
+  counts: Record<string, number>; findings: GpsFinding[]; known_interference_areas: string[]; note: string;
 }

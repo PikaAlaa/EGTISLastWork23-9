@@ -7,11 +7,12 @@ import LanIcon from '@mui/icons-material/Lan';
 import DevicesOtherOutlinedIcon from '@mui/icons-material/DevicesOtherOutlined';
 import ManageSearchIcon from '@mui/icons-material/ManageSearch';
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
+import SatelliteAltOutlinedIcon from '@mui/icons-material/SatelliteAltOutlined';
 
 export const NAV = [
   ['scan', RadarIcon], ['threats', DynamicFeedIcon], ['stats', InsightsOutlinedIcon],
   ['incidents', ReportOutlinedIcon], ['files', FingerprintIcon], ['network', LanIcon], ['devices', DevicesOtherOutlinedIcon],
-  ['indicators', ManageSearchIcon], ['attack', AccountTreeOutlinedIcon],
+  ['indicators', ManageSearchIcon], ['attack', AccountTreeOutlinedIcon], ['gps', SatelliteAltOutlinedIcon],
 ] as const;
 
 export type PageKey = (typeof NAV)[number][0];

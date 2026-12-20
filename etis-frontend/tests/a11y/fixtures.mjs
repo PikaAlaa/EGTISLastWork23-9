@@ -34,6 +34,21 @@ export const responses = {
     checked_links: [], links_truncated: false,
     text_finding: { score: 0, probability: 0, model: 'fixture', version: 'fixture', windows: 1 }, analysis_complete: true,
     checks_unavailable: [], policy_version: 'fixture', timing_ms: 1, saved: true, save_error: null,
+    egypt_threats: [{ id: 'EG-FIXTURE', name_en: 'Fixture scam', name_ar: 'نصب تجريبي', do_en: 'Fixture advice.',
+      do_ar: 'نصيحة تجريبية.', attack: ['T1660'], source_url: 'https://audit.example/source' }],
+  },
+  '/gps/check': {
+    status: 'check_carefully', mode: 'vehicle', fixes: 2, receiver_invalid_fixes: 0, timed_fixes: 2,
+    counts: { satellite_drop: 1 }, findings: [{ code: 'satellite_drop', fix_index: 1, before: 10, after: 2 }],
+    known_interference_areas: ['port_said_suez'], note: 'fixture',
+  },
+  '/threats/egypt-landscape': {
+    catalog_version: '2000-01-01', sources_checked: 'fixture', entries: [{
+      id: 'EG-FIXTURE', name_en: 'Fixture scam', name_ar: 'نصب تجريبي', audience: 'individuals', channels: ['sms'],
+      how_en: 'Fixture.', how_ar: 'تجريبي.', signs_en: ['Fixture sign'], signs_ar: ['علامة تجريبية'],
+      do_en: 'Fixture advice.', do_ar: 'نصيحة تجريبية.', attack: ['T1660'], etis_checks: ['text_model'],
+      sources: [{ publisher: 'Fixture', date: '2000-01-01', title: 'Fixture source', url: 'https://audit.example/source' }],
+    }],
   },
   '/threats': list({
     id: 10, domain: 'audit.example', source: 'manual', brand_target: null, reputation_score: 1,
