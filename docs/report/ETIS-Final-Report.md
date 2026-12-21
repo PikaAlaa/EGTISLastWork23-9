@@ -8,7 +8,7 @@ ETIS (Egyptian Threat Intelligence System) is a self-hosted, local-first threat 
 
 The phishing scanner combines explainable rules, a curated Egyptian brand registry, offline blocklists, a host/path URL LightGBM model and a TF-IDF LightGBM text model. On the PhreshPhish benchmark the deployed URL configuration raised recall from 2.9% to 42.3% while adding 21 false positives in 91,260 benign URLs. Findings from every engine share one schema, are grouped into incidents, mapped to MITRE ATT&CK v20.0 and exportable as STIX 2.1.
 
-Every model and rule set was chosen under a frozen, dated selection rule written before measurement, with owner-PC benign corpora for false-alarm gates. The release passes 2,907 backend tests, the frontend build, lint, unit and axe accessibility audits in Arabic and English, and a static and dependency security scan. On 28,429 real Egyptian SMS from a public dataset, ETIS flagged 1.89% of legitimate messages (none HIGH) and 29.6% of spam; a spot check on 10 genuine messages from the owner’s phone flagged all 4 scams. ETIS’s threat intelligence describes 15 attack methods documented in Egypt, and a software-only GPS check covers the jamming and spoofing documented at Port Said, the Suez Canal and over Sinai.
+Every model and rule set was chosen under a frozen, dated selection rule written before measurement, with owner-PC benign corpora for false-alarm gates. The release passes 2,907 backend tests, the frontend build, lint, unit and axe accessibility audits in Arabic and English, and a static and dependency security scan. On 28,429 real Egyptian SMS from a public dataset, ETIS flagged 1.89% of legitimate messages (none HIGH) and 29.6% of spam; a spot check on 10 genuine messages from the owner’s phone flagged all 4 scams. ETIS turns 15 attack methods documented in Egypt into detection rules and 73 published indicators, and a software-only GPS check covers the jamming and spoofing documented at Port Said, the Suez Canal and over Sinai.
 
 ## 1. Introduction
 
@@ -184,11 +184,22 @@ Files are hashed (SHA-256, SHA-1, MD5) and checked against offline lists, then Y
 
 Windows Defender already scans every file in real time, so the file engine is positioned as a second opinion beside it. What it adds is 5,175 pinned YARA rules whose matches become findings and incidents with ATT&CK techniques, which free Defender does not do.
 
-### 5.5 Egypt threat landscape
+### 5.5 Egypt detection pack
 
-ETIS’s threat intelligence is built around 15 attack methods documented in Egypt, each with official or published sources re-checked on 20 December 2026. They cover bank and InstaPay impersonation, fake traffic fines, fake Egypt Post parcels linked to the Smishing Triad group, fake jobs, the HoggPool crypto app, WhatsApp code theft, fake prizes, Nile Phish and the 2019 OAuth phishing wave, Predator spyware, LockBit’s breach of Fawry’s test environment, traffic injection at a Telecom Egypt link (AdHose), phones sold with pre-installed malware, DDoS, and GPS jamming and spoofing at Port Said, the Suez Canal and over Sinai.
+ETIS turns 15 attack methods documented in Egypt into detection rules. Each rule has an id (egy\_\*), a detection type, the engine that runs it and its logic; sources were re-checked on 20 December 2026 and are listed in docs/design/egypt-threat-landscape-v1.md.
 
-Each entry is mapped to ATT&CK v20.0 and to the ETIS check that sees it. Where ETIS has no engine (DDoS, pre-installed phone malware) the entry says so. /analyze returns up to three entries a message resembles, with the official advice; this is explanation only and never changes the verdict, which a test checks. Design: docs/design/egypt-threat-landscape-v1.md.
+| Type              | Rules                                                                                        | What fires                                                               |
+|-------------------|----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
+| Text rule         | 9: bank, wallet, traffic fine, parcel, job, investment, WhatsApp code, prize, document share | intel.egypt finding beside a phishing finding                            |
+| Indicators        | Predator (12 domains), Egypt Post / Smishing Triad (3 domains, 58 IPs)                       | Blacklist match in /analyze; indicator-store match in the network engine |
+| Host rules + YARA | Ransomware (e.g. LockBit at Fawry, 2023)                                                     | Host rules H2, H4, H8, H9, H11, 8 Sigma rules, YARA                      |
+| Network rule      | HTTP traffic injection (AdHose)                                                              | Network engine (results 23 Dec)                                          |
+| GPS rule          | GNSS interference                                                                            | GPS track check (5.6)                                                    |
+| Not covered       | Pre-installed phone malware, DDoS                                                            | Nothing; stated, not claimed                                             |
+
+A text rule normalises Arabic (diacritics removed, alef, yaa and taa marbuta unified, Arabic digits mapped) and applies all/any regular expressions or a named function. The traffic-fine and parcel rules do not fire when every link goes to the official host (ppo.gov.eg). The intel.egypt finding (finding-v1, kind egypt_threat_pattern, severity low, single signal) is emitted only beside a phishing finding for the same scan, so a LOW scan never creates one. It copies that finding’s hash-only indicators, so both join one incident, and carries the matched rules’ ATT&CK techniques and a recommended action per rule. The verdict parity gate still passes: findings never change the /analyze result.
+
+The 73 published indicators (Citizen Lab 2023; DeXpose 2025) are stored de-fanged and imported into the blacklist as source egypt_intel by data/scripts/import_egypt_iocs.py. Because the indicator store also feeds the network engine, the import runs only after the network step 9 measurement.
 
 ### 5.6 GPS track check
 
@@ -336,15 +347,15 @@ On 9 owner host-days (186,618 events), 12 native rules and 556 candidates were g
 
 ### 8.6 Status of the final measurements
 
-| Engine                 | Ships today                                                       | Last step                                         | Result folder                                        |
-|------------------------|-------------------------------------------------------------------|---------------------------------------------------|------------------------------------------------------|
-| Phishing text          | Yes: TF-IDF LightGBM                                              | Done                                              | evaluation/reports/2026-10-v5                        |
-| Phishing URL           | Yes: host/path LightGBM                                           | Done                                              | evaluation/reports/2026-10-v4                        |
-| Malware                | YARA: 5,175 rules. Model: no (gate 5, p95 1.47 s). Hash lists: no | Done (20 Dec, run 2 and step 11)                  | evaluation/reports/2026-11-malware-v1                |
-| Host                   | Yes: 14 rules (6 native, 8 Sigma)                                 | Done (19 Dec, gate 4 p95 28.8 s)                  | evaluation/reports/2026-11-host-v1/step9             |
-| Network                | Nothing yet                                                       | Export of the 14-day owner logs, labels, gates    | evaluation/reports/2026-11-network-windows-v1        |
-| Egypt threat landscape | Yes: 15 sourced entries (explanation only)                        | Done (20 Dec); Zenodo match rates on the owner PC | evaluation/reports/2026-12-egypt-threat-landscape-v1 |
-| GPS track check        | Yes: detection only                                               | Done (20 Dec)                                     | docs/design/gps-track-check-v1.md                    |
+| Engine               | Ships today                                                       | Last step                                         | Result folder                                        |
+|----------------------|-------------------------------------------------------------------|---------------------------------------------------|------------------------------------------------------|
+| Phishing text        | Yes: TF-IDF LightGBM                                              | Done                                              | evaluation/reports/2026-10-v5                        |
+| Phishing URL         | Yes: host/path LightGBM                                           | Done                                              | evaluation/reports/2026-10-v4                        |
+| Malware              | YARA: 5,175 rules. Model: no (gate 5, p95 1.47 s). Hash lists: no | Done (20 Dec, run 2 and step 11)                  | evaluation/reports/2026-11-malware-v1                |
+| Host                 | Yes: 14 rules (6 native, 8 Sigma)                                 | Done (19 Dec, gate 4 p95 28.8 s)                  | evaluation/reports/2026-11-host-v1/step9             |
+| Network              | Nothing yet                                                       | Export of the 14-day owner logs, labels, gates    | evaluation/reports/2026-11-network-windows-v1        |
+| Egypt detection pack | Yes: 9 text rules, 73 indicators (import after 23 Dec)            | Done (20 Dec); Zenodo match rates on the owner PC | evaluation/reports/2026-12-egypt-threat-landscape-v1 |
+| GPS track check      | Yes: detection only                                               | Done (20 Dec)                                     | docs/design/gps-track-check-v1.md                    |
 
 This table is updated with the final figures once the owner-PC runs are committed.
 
