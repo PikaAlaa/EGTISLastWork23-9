@@ -1,0 +1,81 @@
+{
+ "dataset": "zenodo-24934692 ARA_SMS_Dataset_Final.csv",
+ "dataset_sha256": "32cf9ca6f209c8c73e203424b3c51c91b785827af639c2a8f0537c5026b591d0",
+ "catalog_version": "2026-12-20",
+ "messages": {
+  "ham": 25105,
+  "spam": 3324
+ },
+ "any_match": {
+  "ham": {
+   "count": 0,
+   "rate": 0.0
+  },
+  "spam": {
+   "count": 257,
+   "rate": 0.0773
+  }
+ },
+ "per_entry": {
+  "EG-BANK-IMPERSONATION": {
+   "ham": 0,
+   "spam": 4
+  },
+  "EG-INSTAPAY-WALLET": {
+   "ham": 0,
+   "spam": 4
+  },
+  "EG-TRAFFIC-FINE": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-POST-PARCEL": {
+   "ham": 0,
+   "spam": 2
+  },
+  "EG-FAKE-JOB": {
+   "ham": 0,
+   "spam": 223
+  },
+  "EG-INVESTMENT-APP": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-WHATSAPP-CODE": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-FAKE-OFFER-PRIZE": {
+   "ham": 0,
+   "spam": 28
+  },
+  "EG-DOC-SHARE-PHISH": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-TARGETED-SPYWARE": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-RANSOMWARE-ORGS": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-ISP-TRAFFIC-INJECTION": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-PREINSTALLED-MALWARE": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-DDOS": {
+   "ham": 0,
+   "spam": 0
+  },
+  "EG-GNSS-INTERFERENCE": {
+   "ham": 0,
+   "spam": 0
+  }
+ }
+}
