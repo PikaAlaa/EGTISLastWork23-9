@@ -133,7 +133,7 @@ def test_every_documented_value_is_what_the_local_analyze_route_returns(client):
             checked += 1
         assert checked >= 6, f"Example {number}: too few documented fields were checked"
 
-        new = [r for r in db.query(FindingRecord) if r.id not in before]
+        new = [r for r in db.query(FindingRecord) if r.id not in before and r.engine_name == 'phishing.analyze']
         record_line = next(line for line in body.splitlines() if "Recorded `FindingRecord`" in line)
         expected = dict((m["key"], m["value"]) for m in RECORD.finditer(record_line))
         if expected:

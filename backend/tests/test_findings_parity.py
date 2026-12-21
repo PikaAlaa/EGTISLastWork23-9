@@ -74,6 +74,7 @@ def run_gate(client, monkeypatch, db, bodies, verdicts=None):
     for name, body in bodies:
         set_flag(monkeypatch, False)
         before = db.query(FindingRecord).count()
+        phishing_before = db.query(FindingRecord).filter_by(engine_name='phishing.analyze').count()
         off = comparable(client.post('/analyze', json=body))
         assert db.query(FindingRecord).count() == before, f'{name}: findings written while disabled'
         set_flag(monkeypatch, True)
@@ -86,7 +87,10 @@ def run_gate(client, monkeypatch, db, bodies, verdicts=None):
             payload = on_response.json()
             verdicts[payload['verdict']] = verdicts.get(payload['verdict'], 0) + 1
             expected = 1 if severity_and_confidence(payload) else 0
-            assert db.query(FindingRecord).count() - before == expected, name
+            # intel.egypt may add one low Finding beside the phishing one (never on its own).
+            phishing_new = db.query(FindingRecord).filter_by(engine_name='phishing.analyze').count() - phishing_before
+            assert phishing_new == expected, name
+            assert db.query(FindingRecord).count() - before - phishing_new <= phishing_new, name
     return mismatches
 
 
@@ -95,8 +99,9 @@ def test_verdict_parity_gate_real_models(client, monkeypatch, realistic):
     verdicts = {}
     assert run_gate(client, monkeypatch, realistic, CORPUS, verdicts) == []
     assert {'HIGH', 'MEDIUM', 'LOW'} <= set(verdicts), verdicts  # the gate is not vacuous
-    assert realistic.query(FindingRecord).count() == sum(v for k, v in verdicts.items() if k in ('HIGH', 'MEDIUM')) + \
-        realistic.query(FindingRecord).filter(FindingRecord.confidence == 'undetermined').count()
+    phishing = realistic.query(FindingRecord).filter(FindingRecord.engine_name == 'phishing.analyze')
+    assert phishing.count() == sum(v for k, v in verdicts.items() if k in ('HIGH', 'MEDIUM')) + \
+        phishing.filter(FindingRecord.confidence == 'undetermined').count()
 
 
 def test_verdict_parity_gate_fixture_text_model(client, monkeypatch, realistic):

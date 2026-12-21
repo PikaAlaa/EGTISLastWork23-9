@@ -123,3 +123,87 @@ def egypt_threat_matches(text: str | None, links: list[dict] | None = None) -> l
         if len(found) == MAX_MATCHES:
             break
     return found
+
+
+# ---- Findings (finding-v1) and the IOC pack ----------------------------------------------------
+
+ENGINE_NAME = 'intel.egypt'
+FINDING_KIND = 'egypt_threat_pattern'
+IOC_PACK_PATH = Path(__file__).resolve().parents[1] / 'data' / 'egypt_ioc_pack.json'
+MOBILE_TECHNIQUES = frozenset({'T1660', 'T1456', 'T1474', 'T1474.003', 'T1636', 'T1417', 'T1406', 'T1476', 'T1644'})
+ATTACK_VERSION = '20.0'
+
+
+def text_rule_ids() -> frozenset[str]:
+    """Rule ids the message matcher can emit: every catalog entry whose detection is a text rule."""
+    return frozenset(e['rule_id'] for e in load_catalog()['entries'] if 'text_rule' in e['detection']['kind'])
+
+
+REASON_CODES = frozenset({
+    'egy_bank_impersonation', 'egy_wallet_freeze', 'egy_fake_traffic_fine', 'egy_fake_parcel_fee',
+    'egy_fake_job_offer', 'egy_investment_app', 'egy_whatsapp_code_request', 'egy_fake_prize',
+    'egy_document_share_lure'})
+
+
+def egypt_findings(phishing: list, matches: list[dict], now=None) -> list:
+    """One low, single-signal Finding beside a phishing Finding, carrying the matched Egyptian rules.
+
+    Emitted only when `phishing.analyze` already emitted a Finding (a MEDIUM, HIGH or INCOMPLETE-with-signals
+    result), so a LOW scan never creates one. It reuses that Finding's hash-only indicators, so incident
+    correlation joins both, and adds the matched rules' ATT&CK techniques. It never changes the verdict.
+    """
+    from app.core.findings import Finding, utc_now
+    if not phishing or not matches:
+        return []
+    base = phishing[0]
+    by_id = {e['id']: e for e in load_catalog()['entries']}
+    rules, attack, seen = [], [], set()
+    for match in matches:
+        entry = by_id[match['id']]
+        rules.append(entry['rule_id'])
+        for technique in entry['attack']:
+            if technique not in seen:
+                seen.add(technique)
+                attack.append({'technique_id': technique, 'matrix': 'mobile' if technique in MOBILE_TECHNIQUES else 'enterprise',
+                               'attack_version': ATTACK_VERSION, 'basis': entry['rule_id']})
+    now = now or utc_now()
+    return [Finding.model_validate({
+        'engine': {'name': ENGINE_NAME, 'version': f"{SCHEMA_VERSION}:{load_catalog()['catalog_version']}"},
+        'domain': 'phishing',
+        'kind': FINDING_KIND,
+        'severity': 'low',
+        'confidence': 'single_signal',
+        'indicators': [ref.model_dump() for ref in base.indicators],
+        'attack': attack,
+        'evidence': {'reasons': rules, 'details': {'catalog_version': load_catalog()['catalog_version'],
+                                                  'threat_ids': [m['id'] for m in matches],
+                                                  'companion_kind': base.kind}},
+        'observed_at': now,
+        'created_at': now,
+        'source': base.source.model_dump(),
+    })]
+
+
+def refang(value: str) -> str:
+    return value.replace('[.]', '.').replace('hxxp', 'http')
+
+
+@lru_cache(maxsize=1)
+def load_ioc_pack() -> dict:
+    data = json.loads(IOC_PACK_PATH.read_text(encoding='utf-8'))
+    if data.get('schema_version') != 'egypt-ioc-pack-v1':
+        raise ValueError('unexpected egypt ioc pack schema')
+    threats = {e['id'] for e in load_catalog()['entries']}
+    for ind in data['indicators']:
+        if ind['type'] not in ('domain', 'ip') or ind['threat'] not in threats or ind['source'] not in data['sources']:
+            raise ValueError('bad egypt ioc entry')
+        if '.' in ind['value'].replace('[.]', ''):
+            raise ValueError('egypt ioc values must be stored de-fanged')
+    return data
+
+
+def ioc_counts() -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for ind in load_ioc_pack()['indicators']:
+        counts[ind['threat']] = counts.get(ind['threat'], 0) + 1
+    return counts

@@ -73,7 +73,14 @@
           "title": "More than half of Egypt's users encountered phishing attempts during electronic payments",
           "url": "https://www.dailynewsegypt.com/?p=783300"
         }
-      ]
+      ],
+      "rule_id": "egy_bank_impersonation",
+      "detection": {
+        "kind": "text_rule",
+        "engine": "intel.egypt + phishing.analyze",
+        "logic": "normalized_text ~ bank_word AND (suspend|update|freeze|PIN|OTP word); with a warning verdict emits finding egypt_threat_pattern; secret_request rule and brand registry corroborate",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-INSTAPAY-WALLET",
@@ -135,7 +142,14 @@
           "title": "Egypt arrests network linked to international fraud targeting InstaPay users",
           "url": "https://english.ahram.org.eg/News/562387.aspx"
         }
-      ]
+      ],
+      "rule_id": "egy_wallet_freeze",
+      "detection": {
+        "kind": "text_rule",
+        "engine": "intel.egypt + phishing.analyze",
+        "logic": "normalized_text ~ (InstaPay|wallet|Vodafone Cash|Orange Cash|WE Pay) AND (freeze|stop|update|activate|OTP|code)",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-TRAFFIC-FINE",
@@ -202,7 +216,14 @@
           "title": "البريد المصري يحذر المواطنين من التفاعل مع رسائل المخالفات المرورية المزيفة (official link: ppo.gov.eg/tr)",
           "url": "https://www.contactcars.com/ar/media/articles/d659cb154da8-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D8%AD%D8%B0%D8%B1-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84-%D9%85%D8%B9-%D8%B1%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D9%81%D8%A9"
         }
-      ]
+      ],
+      "rule_id": "egy_fake_traffic_fine",
+      "detection": {
+        "kind": "text_rule",
+        "engine": "intel.egypt + phishing.analyze",
+        "logic": "normalized_text ~ traffic-fine phrase AND NOT every link host == ppo.gov.eg (official-host exemption)",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-POST-PARCEL",
@@ -279,7 +300,14 @@
       ],
       "official_link_hosts": [
         "ppo.gov.eg"
-      ]
+      ],
+      "rule_id": "egy_fake_parcel_fee",
+      "detection": {
+        "kind": "text_rule+ioc",
+        "engine": "intel.egypt + phishing.analyze + blacklist",
+        "logic": "normalized_text ~ (Egypt Post|parcel|shipment) AND (fee|customs|address|delivery|update|held); Smishing Triad domains and IPs in the IOC pack",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-FAKE-JOB",
@@ -337,7 +365,14 @@
           "title": "evaluation/reports/2026-12-sender-consistency-v1",
           "url": "https://zenodo.org/records/24934692"
         }
-      ]
+      ],
+      "rule_id": "egy_fake_job_offer",
+      "detection": {
+        "kind": "text_rule",
+        "engine": "intel.egypt + sender-consistency C1",
+        "logic": "has_easy_money_offer(text): job/easy-money phrase AND an EGP amount; C1 makes text-HIGH decisive with a foreign WhatsApp or short link",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-INVESTMENT-APP",
@@ -398,7 +433,14 @@
           "title": "Egypt arrests dozens over alleged online crypto scam",
           "url": "https://www.aljazeera.com/news/2023/3/6/online-scam-swindles-egyptians-of-close-to-half-a-million-dollars"
         }
-      ]
+      ],
+      "rule_id": "egy_investment_app",
+      "detection": {
+        "kind": "text_rule",
+        "engine": "intel.egypt",
+        "logic": "normalized_text ~ (mining|crypto|USDT|trading|invest) AND (profit|return|earn) within 40 chars of (daily|per day)",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-WHATSAPP-CODE",
@@ -454,7 +496,14 @@
           "title": "اختراق واتساب.. كيف يحاول المحتالون سرقة حسابك وكيف تستعيده؟",
           "url": "https://www.aljazeera.net/tech/2026/8/3/%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d9%82-%d9%88%d8%a7%d8%aa%d8%b3%d8%a7%d8%a8-%d9%83%d9%8a%d9%81-%d9%8a%d8%ad%d8%a7%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%ad%d8%aa%d8%a7%d9%84%d9%88%d9%86"
         }
-      ]
+      ],
+      "rule_id": "egy_whatsapp_code_request",
+      "detection": {
+        "kind": "text_rule",
+        "engine": "intel.egypt + secret_request",
+        "logic": "code word AND WhatsApp word AND a request verb (send me|forward|by mistake); 'don't share' alone does not match",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-FAKE-OFFER-PRIZE",
@@ -509,7 +558,14 @@
           "title": "مصر.. تحذير من حيلة جديدة لسرقة الحسابات البنكية",
           "url": "https://www.skynewsarabia.com/middle-east/1900377-%D9%85%D8%B5%D8%B1-%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%AD%D9%8A%D9%84%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B3%D8%B1%D9%82%D8%A9-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%86%D9%83%D9%8A%D8%A9"
         }
-      ]
+      ],
+      "rule_id": "egy_fake_prize",
+      "detection": {
+        "kind": "text_rule",
+        "engine": "intel.egypt + url_model",
+        "logic": "normalized_text ~ (congratulations|you won|prize|free gift) AND (card|link|http|data|claim)",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-DOC-SHARE-PHISH",
@@ -572,7 +628,14 @@
           "title": "The Eye on the Nile",
           "url": "https://research.checkpoint.com/2019/the-eye-on-the-nile/"
         }
-      ]
+      ],
+      "rule_id": "egy_document_share_lure",
+      "detection": {
+        "kind": "text_rule",
+        "engine": "intel.egypt + url_model + brand registry",
+        "logic": "normalized_text ~ (Google Docs|Drive|Dropbox|OneDrive|document) AND (shared|invited you|open document); OAuth consent prompts are not visible to ETIS",
+        "emits": "finding intel.egypt/egypt_threat_pattern (low, single_signal) beside a MEDIUM/HIGH/INCOMPLETE phishing finding"
+      }
     },
     {
       "id": "EG-TARGETED-SPYWARE",
@@ -624,7 +687,14 @@
           "title": "The National Telecommunications Regulatory Authority Warns Citizens About New Mobile Phone Exploitation Attempts",
           "url": "https://www.tra.gov.eg/en/the-national-telecommunications-regulatory-authority-warns-citizens-about-new-mobile-phone-exploitation-attempts/"
         }
-      ]
+      ],
+      "rule_id": "egy_predator_infrastructure",
+      "detection": {
+        "kind": "ioc",
+        "engine": "blacklist + indicator store + url_model",
+        "logic": "Predator delivery and injection domains from Citizen Lab (2023) in the IOC pack; a link to one is blacklist_exact/blacklist_domain",
+        "emits": "blacklist match in phishing.analyze; indicator-store match in network.windows"
+      }
     },
     {
       "id": "EG-RANSOMWARE-ORGS",
@@ -696,7 +766,14 @@
           "title": "Kaspersky Discovers Steady Rise of Cyber Threats in Egypt",
           "url": "https://securitymea.com/?p=68121"
         }
-      ]
+      ],
+      "rule_id": "egy_ransomware_precursors",
+      "detection": {
+        "kind": "host_rule+yara",
+        "engine": "host.windows + malware.files",
+        "logic": "Shipped host rules for ransomware entry and staging: H2 password spraying, H4 added to local Administrators, H8 audit log cleared, H9 RDP logon from outside, H11 Office app starts a shell; plus 8 Sigma rules and 5,175 YARA rules. H10 (Defender disabled) and H12 (shadow-copy deletion) exist but did not ship",
+        "emits": "findings of the named engines"
+      }
     },
     {
       "id": "EG-ISP-TRAFFIC-INJECTION",
@@ -740,7 +817,14 @@
           "title": "Bad Traffic: Sandvine's PacketLogic Devices Used to Deploy Government Spyware in Turkey and Redirect Egyptian Users to Affiliate Ads?",
           "url": "https://citizenlab.ca/2018/03/bad-traffic-sandvines-packetlogic-devices-deploy-government-spyware-turkey-syria/"
         }
-      ]
+      ],
+      "rule_id": "egy_http_injection",
+      "detection": {
+        "kind": "network_rule",
+        "engine": "network.windows",
+        "logic": "DNS answers to block-listed or rare first-seen destinations right after plain-HTTP visits; mining domains in the blocklists",
+        "emits": "findings of the named engines"
+      }
     },
     {
       "id": "EG-PREINSTALLED-MALWARE",
@@ -787,7 +871,14 @@
           "title": "Click Fraud Risk as Smartphone Discovered with Pre-Installed Malware",
           "url": "https://www.infosecurity-magazine.com/news/click-fraud-risk-smartphone/"
         }
-      ]
+      ],
+      "rule_id": "egy_preinstalled_malware",
+      "detection": {
+        "kind": "not_covered",
+        "engine": "none",
+        "logic": "Needs on-phone package inspection; ETIS has no Android agent",
+        "emits": "nothing"
+      }
     },
     {
       "id": "EG-DDOS",
@@ -826,7 +917,14 @@
           "title": "DDoS Threat Intelligence Report 1H 2025: Egypt",
           "url": "https://www.netscout.com/threatreport/1h2025/country/egypt/"
         }
-      ]
+      ],
+      "rule_id": "egy_ddos",
+      "detection": {
+        "kind": "not_covered",
+        "engine": "none",
+        "logic": "Needs ISP or network-edge flow data; a PC sees only its own traffic",
+        "emits": "nothing"
+      }
     },
     {
       "id": "EG-GNSS-INTERFERENCE",
@@ -886,7 +984,14 @@
           "title": "Signal failure: GPS outages at Port Said and the Suez Canal",
           "url": "https://www.spglobal.com/en/research-insights/special-reports/signal-failure"
         }
-      ]
+      ],
+      "rule_id": "egy_gnss_interference",
+      "detection": {
+        "kind": "gps_rule",
+        "engine": "gps.track_check",
+        "logic": "Consecutive fixes: jump >= 20 km in <= 60 s, speed above mode limit, time backwards, frozen position at >= 10 km/h, satellites >= 8 -> < 4, HDOP < 5 -> >= 10",
+        "emits": "GPS check result (not stored)"
+      }
     }
   ],
   "sources_checked": "2026-12-20: every URL was returned by a live web search on this date."

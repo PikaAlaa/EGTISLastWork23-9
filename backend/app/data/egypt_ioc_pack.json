@@ -1,0 +1,534 @@
+{
+ "schema_version": "egypt-ioc-pack-v1",
+ "pack_version": "2026-12-20",
+ "note": "Published indicators from public reports, stored de-fanged. Inert strings: never resolved, fetched or visited. Imported only by data/scripts/import_egypt_iocs.py, after the network step 9 measurement.",
+ "sources": {
+  "dexpose-2025": {
+   "publisher": "DeXpose",
+   "date": "2025-05-30",
+   "title": "Egypt Post Impersonation Linked to Smishing Triad",
+   "url": "https://www.dexpose.io/egypt-post-impersonation-linked-to-smishing-triad/",
+   "licence": "none stated; factual indicators quoted with attribution"
+  },
+  "citizenlab-2023": {
+   "publisher": "Citizen Lab",
+   "date": "2023-09-22",
+   "title": "Predator in the Wires: Ahmed Eltantawy Targeted with Predator Spyware",
+   "url": "https://citizenlab.ca/2023/09/predator-in-the-wires-ahmed-eltantawy-targeted-with-predator-spyware-after-announcing-presidential-ambitions/",
+   "licence": "none stated; factual indicators quoted with attribution"
+  }
+ },
+ "indicators": [
+  {
+   "type": "domain",
+   "value": "postegse[.]com",
+   "threat": "EG-POST-PARCEL",
+   "role": "egypt_post_lookalike",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "domain",
+   "value": "postuts[.]com",
+   "threat": "EG-POST-PARCEL",
+   "role": "egypt_post_lookalike",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "domain",
+   "value": "ewdfb[.]top",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "101[.]32[.]23[.]119",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "107[.]175[.]111[.]20",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "119[.]28[.]1[.]73",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "124[.]156[.]117[.]151",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "124[.]156[.]97[.]60",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "129[.]226[.]178[.]65",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "129[.]226[.]50[.]30",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "129[.]226[.]59[.]222",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "129[.]226[.]74[.]220",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "146[.]70[.]86[.]28",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "150[.]109[.]105[.]42",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "150[.]109[.]34[.]126",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "150[.]109[.]34[.]190",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "154[.]223[.]16[.]232",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "156[.]244[.]46[.]245",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "156[.]244[.]46[.]73",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "188[.]119[.]149[.]172",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "192[.]161[.]163[.]226",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "192[.]161[.]163[.]227",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "192[.]161[.]163[.]229",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]117[.]74",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]117[.]87",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]118[.]64",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]69[.]254",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]73[.]115",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]73[.]209",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]80[.]72",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]80[.]82",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]81[.]179",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]81[.]53",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]84[.]192",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]85[.]252",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]87[.]122",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "212[.]192[.]12[.]13",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "23[.]95[.]205[.]187",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "23[.]95[.]205[.]188",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]129[.]64[.]147",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]129[.]79[.]116",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]132[.]221[.]75",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]134[.]179[.]198",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]135[.]29[.]252",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]157[.]24[.]117",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]157[.]93[.]30",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]160[.]194[.]171",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]160[.]204[.]62",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]162[.]123[.]226",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]165[.]130[.]98",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]165[.]63[.]152",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "47[.]254[.]125[.]247",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "47[.]89[.]252[.]178",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "5[.]149[.]250[.]13",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "91[.]193[.]17[.]85",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "91[.]245[.]254[.]114",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "91[.]245[.]254[.]115",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "91[.]245[.]254[.]79",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "196[.]251[.]71[.]91",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "156[.]238[.]225[.]106",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "ip",
+   "value": "43[.]133[.]39[.]120",
+   "threat": "EG-POST-PARCEL",
+   "role": "smishing_triad_infrastructure",
+   "source": "dexpose-2025"
+  },
+  {
+   "type": "domain",
+   "value": "sec-flare[.]com",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "exploit_chain_host",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "verifyurl[.]me",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "exploit_fingerprint_host",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "betly[.]me",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "injection_redirect",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "c[.]betly[.]me",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "injection_redirect",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "t-bit[.]me",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "whatsapp_delivery_link",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "almal-news[.]com",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "sms_delivery_link",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "chat-support[.]support",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "sms_delivery_link",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "cibeg[.]online",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "sms_delivery_link_cib_lookalike",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "notifications-sec[.]com",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "sms_delivery_link",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "wa-info[.]com",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "sms_delivery_link",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "whatssapp[.]co",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "sms_delivery_link",
+   "source": "citizenlab-2023"
+  },
+  {
+   "type": "domain",
+   "value": "wts-app[.]info",
+   "threat": "EG-TARGETED-SPYWARE",
+   "role": "sms_delivery_link",
+   "source": "citizenlab-2023"
+  }
+ ]
+}

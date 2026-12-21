@@ -43,10 +43,10 @@ export const responses = {
     known_interference_areas: ['port_said_suez'], note: 'fixture',
   },
   '/threats/egypt-landscape': {
-    catalog_version: '2000-01-01', sources_checked: 'fixture', entries: [{
-      id: 'EG-FIXTURE', name_en: 'Fixture scam', name_ar: 'نصب تجريبي', audience: 'individuals', channels: ['sms'],
-      how_en: 'Fixture.', how_ar: 'تجريبي.', signs_en: ['Fixture sign'], signs_ar: ['علامة تجريبية'],
-      do_en: 'Fixture advice.', do_ar: 'نصيحة تجريبية.', attack: ['T1660'], etis_checks: ['text_model'],
+    catalog_version: '2000-01-01', sources_checked: 'fixture', ioc_pack_version: '2000-01-01', entries: [{
+      id: 'EG-FIXTURE', rule_id: 'egy_fixture', name_en: 'Fixture scam', name_ar: 'نصب تجريبي',
+      detection: { kind: 'text_rule', engine: 'intel.egypt', logic: 'fixture logic', emits: 'fixture' },
+      attack: ['T1660'], etis_checks: ['text_model'], ioc_count: 0,
       sources: [{ publisher: 'Fixture', date: '2000-01-01', title: 'Fixture source', url: 'https://audit.example/source' }],
     }],
   },

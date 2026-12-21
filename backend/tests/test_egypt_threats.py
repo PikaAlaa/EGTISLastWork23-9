@@ -101,4 +101,77 @@ def test_analyze_returns_matches_without_changing_the_verdict(client, db):
 def test_landscape_endpoint_lists_sourced_entries(client):
     data = client.get('/threats/egypt-landscape').json()
     assert len(data['entries']) == len(load_catalog()['entries'])
-    assert 'match' not in data['entries'][0] and data['entries'][0]['sources']
+    first = data['entries'][0]
+    assert 'match' not in first and first['sources'] and first['rule_id'] and first['detection']['logic']
+    assert sum(e['ioc_count'] for e in data['entries']) == 73
+
+
+# ---- intel.egypt findings and the IOC pack (invented messages) ----
+
+def test_egypt_finding_rides_beside_a_phishing_finding_only():
+    from datetime import datetime, timezone
+    from types import SimpleNamespace
+    from app.engines.egypt_threats import FINDING_KIND, egypt_findings
+    from app.engines.phishing_findings import phishing_findings
+    now = datetime(2026, 12, 20, tzinfo=timezone.utc)
+    text = 'لديك مخالفة مرور جديدة، سدد الآن'
+    result = {'verdict': 'MEDIUM', 'final_score': 50.0, 'decisive_reason': 'text_model_high_uncorroborated',
+              'supporting_signals': ['text_keywords'], 'checked_links': [], 'policy_version': 'test',
+              'text_finding': {'version': 't'}, 'checks_unavailable': [], 'links_truncated': False}
+    phishing = phishing_findings(result, SimpleNamespace(text=text), 7, now=now)
+    matches = egypt_threat_matches(text)
+    out = egypt_findings(phishing, matches, now=now)
+    assert len(out) == 1 and out[0].kind == FINDING_KIND and out[0].engine.name == 'intel.egypt'
+    assert out[0].evidence.reasons == ['egy_fake_traffic_fine'] and out[0].severity == 'low'
+    assert {a.technique_id for a in out[0].attack} >= {'T1660'} and out[0].source == phishing[0].source
+    assert egypt_findings([], matches, now=now) == [] and egypt_findings(phishing, [], now=now) == []
+
+
+def test_reason_codes_match_text_rules_and_have_actions():
+    from app.engines.egypt_threats import REASON_CODES, text_rule_ids
+    from app.services import recommended_actions as ra
+    assert REASON_CODES == text_rule_ids()
+    catalogue = ra.load_catalogue()
+    assert REASON_CODES <= set(catalogue.entries) and 'egypt_threat_pattern' in catalogue.kind_defaults
+
+
+def test_every_entry_has_a_rule_and_detection_logic():
+    for entry in load_catalog()['entries']:
+        assert entry['rule_id'].startswith('egy_')
+        assert entry['detection']['kind'] and entry['detection']['logic'] and entry['detection']['engine']
+
+
+def test_ioc_pack_is_defanged_linked_and_counted():
+    from app.engines.egypt_threats import ioc_counts, load_ioc_pack, refang
+    pack = load_ioc_pack()
+    assert all('[.]' in i['value'] for i in pack['indicators'])
+    assert refang('cibeg[.]online') == 'cibeg.online'
+    counts = ioc_counts()
+    assert counts['EG-POST-PARCEL'] >= 3 and counts['EG-TARGETED-SPYWARE'] >= 10
+
+
+def test_analyze_records_the_egypt_finding(client, db):
+    from app.models.finding import FindingRecord
+    body = {'text': 'لديك مخالفة مرور جديدة، سدد الآن https://invented-fines.example/pay'}
+    response = client.post('/analyze', json=body).json()
+    engines = {row.engine_name for row in db.query(FindingRecord).all()}
+    if response['verdict'] in ('MEDIUM', 'HIGH') or (response['verdict'] == 'INCOMPLETE' and response['supporting_signals']):
+        assert 'intel.egypt' in engines
+    else:
+        assert 'intel.egypt' not in engines
+
+
+def test_ioc_import_makes_a_pack_domain_a_blacklist_hit(client, db):
+    import importlib.util
+    from pathlib import Path
+    from app.models import BlacklistEntry
+    spec = importlib.util.spec_from_file_location(
+        'import_egypt_iocs', Path(__file__).resolve().parents[2] / 'data' / 'scripts' / 'import_egypt_iocs.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    out = module.run(db)
+    assert out['rows'] == len(module.pack_urls())
+    assert db.query(BlacklistEntry).filter_by(source='egypt_intel', domain='cibeg.online').count() == 1
+    response = client.post('/analyze', json={'url': 'https://cibeg.online/login'}).json()
+    assert response['verdict'] in ('HIGH', 'MEDIUM', 'INCOMPLETE')
+    assert 'blacklist' in response['decisive_reason'] or any('blacklist' in s for s in response['supporting_signals'])

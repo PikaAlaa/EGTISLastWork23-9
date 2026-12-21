@@ -62,17 +62,38 @@ AIS spoofing as a separate case, and the other hypothetical scenarios in the tea
   to that official host (ppo.gov.eg), so a genuine fine notice is not labelled as the scam.
 - At most three matches are returned, in catalog order.
 
-## 4. What it changes
+## 4. Detection pack (21 December 2026)
 
-- `/analyze` returns a new `egypt_threats` list: id, Arabic and English name, official advice, ATT&CK IDs and the
-  first source link. It is computed after scoring and **never changes** the verdict, score, decisive reason or
-  supporting signals. A test checks this against `calculate_final_risk_score`.
-- `GET /threats/egypt-landscape` returns the catalog without the match patterns. It is read-only and allowed
-  through the console proxy for GET only.
-- The console shows "Known scams in Egypt this resembles" under the verdict, and an "Egypt threat landscape"
-  section at the top of the Threat Feed page, in Arabic (RTL) and English.
+Each catalog entry is a rule with an id (`egy_*`), a detection type, the engine that runs it and its logic.
+The console's Threat Feed shows this table, not descriptions.
 
-## 5. Why explanation only
+| Type | Entries | What fires |
+|---|---|---|
+| `text_rule` | 9 (bank, wallet, traffic fine, parcel, job, investment, WhatsApp code, prize, document share) | `intel.egypt` Finding beside a phishing Finding |
+| `ioc` / `text_rule+ioc` | Predator (12 domains), Egypt Post / Smishing Triad (3 domains, 58 IPs) | blacklist match in `/analyze`; indicator-store match in the network engine |
+| `host_rule+yara` | ransomware | shipped host rules H2, H4, H8, H9, H11, 8 Sigma rules, YARA |
+| `network_rule` | HTTP traffic injection | network engine (results 23 Dec) |
+| `gps_rule` | GNSS interference | GPS track check |
+| `not_covered` | pre-installed phone malware, DDoS | nothing; stated, not claimed |
+
+**`intel.egypt` Finding** (finding-v1): emitted by `egypt_findings()` only when `phishing.analyze` emitted a Finding
+for the same scan (MEDIUM, HIGH, or INCOMPLETE with signals), so a LOW scan never creates one. Domain `phishing`,
+kind `egypt_threat_pattern`, severity `low`, confidence `single_signal`. It copies the phishing Finding's hash-only
+indicators, so incident correlation joins both; `attack` carries the matched rules' techniques (matrix by technique,
+ATT&CK 20.0, basis = rule id); `evidence.reasons` are the rule ids. Each rule id has a recommended action (draft,
+Arabic and English) in `recommended-actions-v1.json`. The verdict parity gate still passes: findings never change
+the `/analyze` result.
+
+**IOC pack** (`backend/app/data/egypt_ioc_pack.json`, `egypt-ioc-pack-v1`): 73 published indicators, stored
+de-fanged, each with its threat, role and source (Citizen Lab 2023; DeXpose 2025). `data/scripts/import_egypt_iocs.py`
+loads them into the blacklist as source `egypt_intel` (365-day expiry) and syncs the indicator store. Because the
+indicator store feeds the network engine, the import runs only after the network step 9 measurement (amendment 3).
+
+**What else changes**
+- `/analyze` also returns `egypt_threats` (up to three matched entries with the official advice) for the scan page.
+- `GET /threats/egypt-landscape` returns rule id, detection, ATT&CK, IOC count and references per entry (no patterns).
+
+## 5. Why the verdict does not change
 
 Turning a match into a verdict rule would need a frozen rule and a dated evaluation, like sender-consistency v1.
 The catalog patterns were written from public warnings, not tuned on data, so they stay as context.

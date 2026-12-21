@@ -1,11 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Chip, CircularProgress, Link, Paper, Stack, Typography } from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { Alert, Box, Button, Chip, CircularProgress, Link, Paper, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { getEgyptLandscape } from '../api/client';
-import type { EgyptLandscapeResponse } from '../api/types';
+import type { EgyptLandscapeResponse, EgyptThreatEntry } from '../api/types';
 
-/** Egypt threat landscape (design egypt-threat-landscape-v1): sourced reference catalog, read-only. */
+const MONO = "'IBM Plex Mono', monospace";
+
+function status(entry: EgyptThreatEntry): 'active' | 'after_import' | 'pending' | 'not_covered' {
+  const kind = entry.detection.kind;
+  if (kind === 'not_covered') return 'not_covered';
+  if (kind === 'network_rule') return 'pending';
+  if (kind === 'ioc') return 'after_import';
+  return 'active';
+}
+const STATUS_COLOR = { active: 'success', after_import: 'info', pending: 'warning', not_covered: 'default' } as const;
+
+/** Egypt detection pack (design egypt-threat-landscape-v1): one row per rule, read-only. */
 export function EgyptLandscape() {
   const { t, i18n } = useTranslation();
   const ar = i18n.language === 'ar';
@@ -21,58 +31,48 @@ export function EgyptLandscape() {
   }, [retry]);
 
   return (
-    <Box component="section" aria-labelledby="egypt-landscape-heading" sx={{ mb: 6 }}>
-      <Typography id="egypt-landscape-heading" variant="h5" component="h2" gutterBottom>{t('egyptThreats.landscapeHeading')}</Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 2, maxWidth: '70ch' }}>{t('egyptThreats.landscapeIntro')}</Typography>
+    <Box component="section" aria-labelledby="egypt-pack-heading" sx={{ mb: 6 }}>
+      <Typography id="egypt-pack-heading" variant="h5" component="h2" gutterBottom>{t('egyptThreats.packHeading')}</Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 2, maxWidth: '80ch' }}>{t('egyptThreats.packIntro')}</Typography>
       {error && <Alert severity="error" action={<Button color="inherit" onClick={() => setRetry(r => r + 1)}>{t('common.retry')}</Button>}>{t('error.requestFailed')}</Alert>}
       {!data && !error && <CircularProgress size={24} aria-label={t('scan.loading')} />}
       {data && (
-        <Paper variant="outlined">
-          {data.entries.map(entry => (
-            <Accordion key={entry.id} disableGutters elevation={0} square>
-              <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls={`${entry.id}-body`} id={`${entry.id}-head`}>
-                <Stack spacing={0.5}>
-                  <Typography component="span" sx={{ fontWeight: 600 }}>{ar ? entry.name_ar : entry.name_en}</Typography>
-                  <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
-                    <Chip size="small" label={t(`egyptThreats.audienceValue.${entry.audience}`, { defaultValue: entry.audience })} />
-                    {entry.channels.map(c => <Chip key={c} size="small" variant="outlined" label={t(`egyptThreats.channel.${c}`, { defaultValue: c })} />)}
-                  </Stack>
-                </Stack>
-              </AccordionSummary>
-              <AccordionDetails id={`${entry.id}-body`}>
-                <Typography variant="subtitle2" component="h3">{t('egyptThreats.how')}</Typography>
-                <Typography variant="body2" sx={{ mb: 2 }}>{ar ? entry.how_ar : entry.how_en}</Typography>
-                <Typography variant="subtitle2" component="h3">{t('egyptThreats.signs')}</Typography>
-                <Box component="ul" sx={{ mt: 0.5, mb: 2, paddingInlineStart: 3 }}>
-                  {(ar ? entry.signs_ar : entry.signs_en).map(s => <Typography component="li" variant="body2" key={s}>{s}</Typography>)}
-                </Box>
-                <Typography variant="subtitle2" component="h3">{t('egyptThreats.advice')}</Typography>
-                <Typography variant="body2" sx={{ mb: 2 }}>{ar ? entry.do_ar : entry.do_en}</Typography>
-                <Typography variant="body2" sx={{ mb: 0.5 }}>
-                  <Box component="span" sx={{ fontWeight: 600 }}>{t('egyptThreats.attack')}: </Box>
-                  <Box component="span" dir="ltr">{entry.attack.join(', ')}</Box>
-                </Typography>
-                <Typography variant="body2" sx={{ mb: 2 }}>
-                  <Box component="span" sx={{ fontWeight: 600 }}>{t('egyptThreats.checks')}: </Box>
-                  {entry.etis_checks.map(c => t(`egyptThreats.check.${c}`, { defaultValue: c })).join('، ')}
-                </Typography>
-                <Typography variant="subtitle2" component="h3">{t('egyptThreats.sources')}</Typography>
-                <Box component="ul" sx={{ mt: 0.5, mb: 0, paddingInlineStart: 3 }}>
-                  {entry.sources.map(s => (
-                    <Typography component="li" variant="body2" key={s.url}>
-                      <Link href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</Link>
-                      {' — '}{s.publisher}, <Box component="span" dir="ltr">{s.date}</Box>
-                    </Typography>
-                  ))}
-                </Box>
-              </AccordionDetails>
-            </Accordion>
-          ))}
-          {data.sources_checked && (
-            <Typography variant="caption" color="text.secondary" component="p" sx={{ p: 2 }}>
-              {t('egyptThreats.sourcesChecked', { date: data.catalog_version })}
-            </Typography>
-          )}
+        <Paper variant="outlined" sx={{ overflowX: 'auto' }}>
+          <Table size="small">
+            <TableHead>
+              <TableRow>
+                {(['rule', 'threat', 'type', 'engine', 'logic', 'attack', 'iocs', 'status', 'sourcesShort'] as const).map(c => (
+                  <TableCell key={c} sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{t(`egyptThreats.${c}`)}</TableCell>))}
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {data.entries.map(entry => {
+                const s = status(entry);
+                return (
+                  <TableRow key={entry.id}>
+                    <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{entry.rule_id}</TableCell>
+                    <TableCell sx={{ minWidth: 200 }}>{ar ? entry.name_ar : entry.name_en}</TableCell>
+                    <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{entry.detection.kind}</TableCell>
+                    <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.8rem', minWidth: 160 }}>{entry.detection.engine}</TableCell>
+                    <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.75rem', minWidth: 320 }}>{entry.detection.logic}</TableCell>
+                    <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.8rem', whiteSpace: 'nowrap', minWidth: 110 }}>
+                      {entry.attack.length ? entry.attack.map(id => <Box component="span" key={id} sx={{ display: 'block' }}>{id}</Box>) : '—'}
+                    </TableCell>
+                    <TableCell dir="ltr" sx={{ fontFamily: MONO }}>{entry.ioc_count}</TableCell>
+                    <TableCell><Chip size="small" color={STATUS_COLOR[s]} label={t(`egyptThreats.statusValue.${s}`)} /></TableCell>
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                      {entry.sources.map((src, i) => (
+                        <Link key={src.url} href={src.url} target="_blank" rel="noopener noreferrer" sx={{ mr: 1 }}
+                          aria-label={`[${i + 1}] ${src.publisher}: ${src.title}`}>[{i + 1}]</Link>))}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+          <Typography variant="caption" color="text.secondary" component="p" dir="ltr" sx={{ p: 2 }}>
+            {t('egyptThreats.packVersion', { catalog: data.catalog_version, iocs: data.ioc_pack_version })}
+          </Typography>
         </Paper>
       )}
     </Box>

@@ -273,6 +273,7 @@ def test_all_12_documented_examples_match_real_analyze_outputs(
                 findings = (
                     db.query(FindingRecord)
                     .filter(FindingRecord.scan_request_id == int(item["id"]))
+                    .filter(FindingRecord.engine_name == "phishing.analyze")
                     .all()
                 )
                 if item["confidence"] is None:

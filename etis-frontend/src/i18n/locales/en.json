@@ -931,7 +931,24 @@
       "network_rules": "Network rules",
       "not_covered": "Not covered by ETIS (needs ISP or phone-level protection)",
       "gps_track_check": "GPS track check"
-    }
+    },
+    "packHeading": "Egypt detection pack",
+    "packIntro": "Detection rules for attacks documented in Egypt. Text rules add an intel.egypt finding to the scan's incident; indicators come from public reports and are imported into the blacklist.",
+    "rule": "Rule",
+    "threat": "Threat",
+    "type": "Type",
+    "engine": "Engine",
+    "logic": "Detection logic",
+    "iocs": "IOCs",
+    "status": "Status",
+    "sourcesShort": "Ref.",
+    "statusValue": {
+      "active": "Active",
+      "after_import": "After IOC import",
+      "pending": "Results due 23 Dec",
+      "not_covered": "Not covered"
+    },
+    "packVersion": "Catalog {{catalog}} · IOC pack {{iocs}}"
   },
   "gps": {
     "intro": "Checks a GPS track that a phone, tracker or ship system already recorded (GPX, NMEA or CSV with time, lat, lon) for signs of jamming or spoofing, like those documented at Port Said, the Suez Canal and over Sinai. No GPS hardware is needed and the track is not stored.",

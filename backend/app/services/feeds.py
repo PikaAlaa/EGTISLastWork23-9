@@ -7,7 +7,7 @@ from app.core.url_utils import parse_url,url_hash
 from app.models import BlacklistEntry,FeedSnapshot,FeedObservation
 
 FEEDS={'phishtank':'https://data.phishtank.com/data/online-valid.csv','openphish':'https://openphish.com/feed.txt'}
-EXPIRY_DAYS={'phishtank':30,'openphish':7,'manual':90}
+EXPIRY_DAYS={'phishtank':30,'openphish':7,'manual':90,'egypt_intel':365}
 def fetch_feed(source):
     with requests.get(FEEDS[source],headers={'User-Agent':'ETIS-Local-Research/0.2'},timeout=(10,60),stream=True) as response:
         response.raise_for_status();chunks=[];size=0

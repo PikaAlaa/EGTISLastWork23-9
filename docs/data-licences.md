@@ -387,3 +387,10 @@ The OFL text ships inside each package (`node_modules/@fontsource/*/LICENSE`).
 | Contents | 28,429 real SMS from phones in Egypt, July 2020–October 2023; 25,105 ham, 3,324 spam; personal details masked |
 | Use in ETIS | Evaluation only (sender-consistency v1 and the first real-world false-alarm measurement); never training |
 | Storage | `data/external/egypt-sms-zenodo-24934692/` on the owner PC, ignored by git; only counts are committed |
+
+## Egypt IOC pack (egypt-ioc-pack-v1, 21 December 2026)
+
+`backend/app/data/egypt_ioc_pack.json` holds 73 factual indicators quoted with attribution from two public reports:
+Citizen Lab, "Predator in the Wires" (22 Sep 2023, 12 domains) and DeXpose, "Egypt Post Impersonation Linked to
+Smishing Triad" (2025, 3 domains, 58 IP addresses). Neither page states a licence for its indicators. They are stored
+de-fanged, never resolved or visited, and imported only into the local blacklist.

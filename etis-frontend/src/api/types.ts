@@ -76,12 +76,12 @@ export interface EgyptThreatMatch {
   id: string; name_en: string; name_ar: string; do_en: string; do_ar: string; attack: string[]; source_url: string;
 }
 export interface EgyptThreatSource { publisher: string; date: string; title: string; url: string }
+export interface EgyptDetection { kind: string; engine: string; logic: string; emits: string }
 export interface EgyptThreatEntry {
-  id: string; name_en: string; name_ar: string; audience: string; channels: string[];
-  how_en: string; how_ar: string; signs_en: string[]; signs_ar: string[]; do_en: string; do_ar: string;
-  attack: string[]; etis_checks: string[]; sources: EgyptThreatSource[];
+  id: string; rule_id: string; name_en: string; name_ar: string; detection: EgyptDetection;
+  attack: string[]; etis_checks: string[]; sources: EgyptThreatSource[]; ioc_count: number;
 }
-export interface EgyptLandscapeResponse { catalog_version: string; sources_checked: string | null; entries: EgyptThreatEntry[] }
+export interface EgyptLandscapeResponse { catalog_version: string; sources_checked: string | null; ioc_pack_version: string; entries: EgyptThreatEntry[] }
 
 export type GpsMode = 'walk' | 'vehicle' | 'ship' | 'aircraft';
 export interface GpsFinding { code: string; fix_index: number; [detail: string]: string | number }

@@ -162,10 +162,16 @@ def realistic(db):
 
 
 def _replay_reasons(client, db, bodies):
+    """Reasons of the phishing.analyze Findings; intel.egypt Findings beside them must use only their own codes."""
+    from app.engines import egypt_threats
     from app.models import FindingRecord
     for _, body in bodies:
         client.post('/analyze', json=body)
-    return {reason for record in db.query(FindingRecord) for reason in record.evidence.get('reasons', [])}
+    records = db.query(FindingRecord).all()
+    assert {r.engine_name for r in records} <= {'phishing.analyze', 'intel.egypt'}
+    egypt = {reason for r in records if r.engine_name == 'intel.egypt' for reason in r.evidence.get('reasons', [])}
+    assert egypt <= egypt_threats.REASON_CODES, sorted(egypt - egypt_threats.REASON_CODES)
+    return {reason for r in records if r.engine_name == 'phishing.analyze' for reason in r.evidence.get('reasons', [])}
 
 
 def test_coverage_phishing_replay_reasons_are_declared(client, realistic):

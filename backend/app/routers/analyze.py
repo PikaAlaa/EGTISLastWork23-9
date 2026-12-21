@@ -11,7 +11,7 @@ from app.core.rate_limit import limiter
 from app.engines.risk_scoring import calculate_final_risk_score
 from app.engines.phishing_findings import phishing_findings
 from app.engines.sender_checks import sender_checks
-from app.engines.egypt_threats import egypt_threat_matches
+from app.engines.egypt_threats import egypt_findings, egypt_threat_matches
 from app.models.scan import ScanRequest, ScanResult
 from app.services.findings import record_findings
 from app.services.provider_findings import record_provider_scan
@@ -61,7 +61,9 @@ def analyze(request: Request, payload: AnalyzeRequest, db: Session = Depends(get
                               'model': (result['text_finding'] or {}).get('version')}))
         if settings.findings_enabled:
             # Built from the finished result only; same transaction as the scan record.
-            record_findings(db, phishing_findings(result, payload, scan.id), scan_request_id=scan.id)
+            phishing = phishing_findings(result, payload, scan.id)
+            # intel.egypt: matched Egyptian rules ride beside a phishing Finding only (never on a LOW scan).
+            record_findings(db, phishing + egypt_findings(phishing, egypt), scan_request_id=scan.id)
             try:
                 with db.begin_nested():
                     record_provider_scan(db, scan.id, text=payload.text, url=payload.url)

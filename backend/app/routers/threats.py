@@ -92,10 +92,10 @@ def list_threats(
 
 @router.get("/egypt-landscape", dependencies=[Depends(verify_api_key)])
 def egypt_landscape():
-    """Read-only Egypt threat catalog (design egypt-threat-landscape-v1). Public, sourced reference data."""
-    from app.engines.egypt_threats import load_catalog
-    catalog = load_catalog()
-    keep = ('id', 'name_en', 'name_ar', 'audience', 'channels', 'how_en', 'how_ar', 'signs_en', 'signs_ar',
-            'do_en', 'do_ar', 'attack', 'etis_checks', 'sources')
+    """Egypt detection pack (design egypt-threat-landscape-v1): rules, logic, engines, ATT&CK and IOC counts."""
+    from app.engines.egypt_threats import ioc_counts, load_catalog, load_ioc_pack
+    catalog, counts = load_catalog(), ioc_counts()
+    keep = ('id', 'rule_id', 'name_en', 'name_ar', 'detection', 'attack', 'etis_checks', 'sources')
     return {'catalog_version': catalog['catalog_version'], 'sources_checked': catalog.get('sources_checked'),
-            'entries': [{k: e.get(k) for k in keep} for e in catalog['entries']]}
+            'ioc_pack_version': load_ioc_pack()['pack_version'],
+            'entries': [{**{k: e.get(k) for k in keep}, 'ioc_count': counts.get(e['id'], 0)} for e in catalog['entries']]}
