@@ -8,7 +8,7 @@ ETIS (Egyptian Threat Intelligence System) is a self-hosted, local-first threat 
 
 The phishing scanner combines explainable rules, a curated Egyptian brand registry, offline blocklists, a host/path URL LightGBM model and a TF-IDF LightGBM text model. On the PhreshPhish benchmark the deployed URL configuration raised recall from 2.9% to 42.3% while adding 21 false positives in 91,260 benign URLs. Findings from every engine share one schema, are grouped into incidents, mapped to MITRE ATT&CK v20.0 and exportable as STIX 2.1.
 
-Every model and rule set was chosen under a frozen, dated selection rule written before measurement, with owner-PC benign corpora for false-alarm gates. The release passes 2,907 backend tests, the frontend build, lint, unit and axe accessibility audits in Arabic and English, and a static and dependency security scan. On 28,429 real Egyptian SMS from a public dataset, ETIS flagged 1.89% of legitimate messages (none HIGH) and 29.6% of spam; a spot check on 10 genuine messages from the owner’s phone flagged all 4 scams. ETIS turns 15 attack methods documented in Egypt into detection rules and 73 published indicators, and a software-only GPS check covers the jamming and spoofing documented at Port Said, the Suez Canal and over Sinai.
+Every model and rule set was chosen under a frozen, dated selection rule written before measurement, with owner-PC benign corpora for false-alarm gates. The release passes 2,918 backend tests, the frontend build, lint, unit and axe accessibility audits in Arabic and English, and a static and dependency security scan. On 28,429 real Egyptian SMS from a public dataset, ETIS flagged 1.89% of legitimate messages (none HIGH) and 29.6% of spam; a spot check on 10 genuine messages from the owner’s phone flagged all 4 scams. ETIS turns 15 attack methods documented in Egypt into detection rules and 73 published indicators, and a software-only GPS check covers the jamming and spoofing documented at Port Said, the Suez Canal and over Sinai.
 
 ## 1. Introduction
 
@@ -201,6 +201,8 @@ A text rule normalises Arabic (diacritics removed, alef, yaa and taa marbuta uni
 
 The 73 published indicators (Citizen Lab 2023; DeXpose 2025) are stored de-fanged and imported into the blacklist as source egypt_intel by data/scripts/import_egypt_iocs.py. Because the indicator store also feeds the network engine, the import runs only after the network step 9 measurement.
 
+On the 28,429 real Egyptian SMS of section 8.4 (21 December 2026, one run), the text rules matched none of the 25,105 legitimate messages (0.00%) and 257 of the 3,324 spam messages (7.73%), most of them fake job offers; per-rule counts are in evaluation/reports/2026-12-egypt-threat-landscape-v1/RESULTS.md.
+
 ### 5.6 GPS track check
 
 GNSS interference is documented near Port Said and the Suez Canal since 2018 (U.S. MARAD advisories) and over the Cairo FIR, most of all Sinai, since October 2023 (NANSC at ICAO MID). Software cannot stop radio jamming or spoofing, so ETIS detects it after the fact. It reads a track a phone, tracker or ship system already recorded (GPX, NMEA or CSV) and flags position jumps of 20 km or more within a minute, speeds impossible for the platform, time running backwards, a position frozen while moving, and sudden loss of satellites or accuracy. Nothing is stored. No labelled Egyptian GPS dataset exists, so no accuracy figure is claimed. Design: docs/design/gps-track-check-v1.md.
@@ -354,14 +356,14 @@ On 9 owner host-days (186,618 events), 12 native rules and 556 candidates were g
 | Malware              | YARA: 5,175 rules. Model: no (gate 5, p95 1.47 s). Hash lists: no | Done (20 Dec, run 2 and step 11)                  | evaluation/reports/2026-11-malware-v1                |
 | Host                 | Yes: 14 rules (6 native, 8 Sigma)                                 | Done (19 Dec, gate 4 p95 28.8 s)                  | evaluation/reports/2026-11-host-v1/step9             |
 | Network              | Nothing yet                                                       | Export of the 14-day owner logs, labels, gates    | evaluation/reports/2026-11-network-windows-v1        |
-| Egypt detection pack | Yes: 9 text rules, 73 indicators (import after 23 Dec)            | Done (20 Dec); Zenodo match rates on the owner PC | evaluation/reports/2026-12-egypt-threat-landscape-v1 |
+| Egypt detection pack | Yes: 9 text rules, 73 indicators (import after 23 Dec)            | Done (match rates on 28,429 real SMS)             | evaluation/reports/2026-12-egypt-threat-landscape-v1 |
 | GPS track check      | Yes: detection only                                               | Done (20 Dec)                                     | docs/design/gps-track-check-v1.md                    |
 
 This table is updated with the final figures once the owner-PC runs are committed.
 
 ## 9. Testing and security assessment
 
-The 20 December release passes 2,907 backend tests (14 skipped for optional dependencies), 89 frontend unit tests, i18n parity, and the axe accessibility audit on every console page in Arabic and English, light and dark. The three freeze checks (host, network, malware) pass. A fresh-install test from a clean clone passed 2,777 tests with 37 skips (optional data and extras absent); it found two tests that failed without optional data, which were fixed to skip.
+The 20 December release passes 2,918 backend tests (13 skipped for optional dependencies), 89 frontend unit tests, i18n parity, and the axe accessibility audit on every console page in Arabic and English, light and dark. The three freeze checks (host, network, malware) pass. A fresh-install test from a clean clone passed 2,777 tests with 37 skips (optional data and extras absent); it found two tests that failed without optional data, which were fixed to skip.
 
 ### 9.1 Test strategy
 
