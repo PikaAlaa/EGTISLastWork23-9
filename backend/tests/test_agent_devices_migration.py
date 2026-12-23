@@ -125,7 +125,7 @@ def test_agent_schema_column_by_column():
 
 def test_downgrade_drops_only_agent_tables_and_can_reapply(tmp_path):
     db = tmp_path / 'down.db'
-    migrate(db, 'upgrade', 'head')
+    migrate(db, 'upgrade', '010_agent_devices')
     seed_009_rows(db)
     before = all_columns(db)
     migrate(db, 'downgrade', '009_finding_devices')

@@ -1,5 +1,54 @@
 # Local implementation handover — 8 October 2026
 
+## 22 December 2026: host engine connected
+
+Steps 10-14 of [host-engine-v1](docs/design/host-engine-v1.md). The frozen rule, manifests and measurements are unchanged.
+
+- **Engine.** `app/engines/host/engine.py` runs only the rules in the step 9 shipped manifest, after checking
+  it against the frozen selection rule, technique manifest, `FREEZE.json` and the code's constants.
+- **Sigma.** The 8 shipped Sigma rules run only when the pinned SigmaHQ package and the ATT&CK catalogue are
+  installed (`data/scripts/fetch_sigma.py`, `data/scripts/fetch_attack.py`) and each rule file has its measured
+  SHA-256. Otherwise health says `sigma_backend_unavailable` and the 6 native rules still run. With both
+  installed all 14 rules load; `test_host_shipped_sigma.py` fires each real Sigma rule on an invented event and
+  checks a near miss (skipped where the files are absent).
+- **Import.** `data/scripts/import_host.py --evtx FILE...`: local files only, sockets blocked. Migration
+  `011_host_imports` stores counts, digests and coverage; Findings use source `host_imports:<id>`.
+- **Incidents.** The core opens an incident only for a medium or higher Finding with a shared indicator. A new
+  administrator, a cleared audit log or a new task has none, so these show on the Host and Devices pages only.
+- **Choices the design left open.** The 1-hour window is the fixed UTC hour; H9 rises to high after H2 only,
+  because H1 did not ship; H8 and the Sigma "log cleared" rule test the same event and never corroborate each other.
+- **Coverage.** When every program start in the log is within a minute of a computer start (Security 4608), the
+  program-start rules are `partial` (`startup_events_only`): Windows logs those even with process auditing off.
+- **Real log.** One owner Security log (329,796 events, 20 November to 22 December) imported in 40 s with no finding.
+  This was a trial of the import, not a measurement.
+- **Demo and Docker.** The demo seeds a host import and shows only shipped rules. Docker image digests are pinned,
+  and `ETIS_HOST_RETENTION_DAYS` now reaches the `api` and `worker` services.
+- **Live Docker test (docker-lan-v1 step 5).** Built and run on Docker Desktop 29.10 with temporary keys and an invented
+  log. The first run failed; fixed: `var/` was created on the read-only file system; SQLAlchemy 2.1 looked for psycopg 3
+  while psycopg2 is installed; the image lacked `libgomp1`, so no model loaded; the trusted-model list and two keyword
+  files were not mounted; the agent certificate pins did not reach `api`; an unused suffix-list mount created an empty
+  folder. Then checked: migrations on PostgreSQL 16, HTTPS, 11 invented scans equal to a local installation, a real
+  agent pairing, sending and being revoked, backup, refusal of a wrong key, restore, retention, non-root and read-only.
+  The feed worker ran without internet and with an invented feed: old data survives a failed or broken download, and
+  rollback works. Its health check could never pass inside Docker; fixed. Not run: the worker's real downloads, access
+  from another PC, and a real certificate.
+- **Linux.** The backend suite ran in the server image without internet: 2,754 passed, 139 skipped; 6 failed only because
+  that image has no `git` or `node`.
+- **Agent notice.** Both languages now name only commands that exist (`python -m app.agent notice|status|uninstall`). The
+  organisation and privacy-contact placeholders, legal review and Arabic review are still open.
+- **Network step 9 helpers.** `scripts/Export-NetworkLogs.ps1` (copies logs only) and `evaluation/network_step9_preflight.py`
+  (reads no event) prepare the one measurement of 23 December.
+
+## Network step 9 (23 December 2026)
+
+`network.windows` now runs with 5 shipped rules (N1, N3, N4, N5, N8) and the Feodo Tracker list; N6, N7 and N9 failed the
+false-alarm gate. Results and their limits: `evaluation/reports/2026-11-network-windows-v1/step9/RESULTS.md`. Amendment 4
+changed one frozen file (`engine.py`); amendment 5 allowed one speed re-measurement. The report half was not measured.
+- **Retention.** `ETIS_HOST_RETENTION_DAYS` (30) also removes imports, their Findings and orphan indicators.
+- **Console and API.** "Host (Windows)" tab in Arabic and English; read-only `GET /host/imports`,
+  `/host/imports/{id}`, `/host/health`. Eight new recommended-action texts are drafts for the Arabic reviewer.
+- **Agent.** `python -m app.agent run --host-evtx FILE`. Findings about another computer are dropped.
+
 ## 30 November 2026 core v2 and LAN agent server
 
 Steps 1–10 of [the core v2 design](docs/design/core-v2.md) §6 are implemented; this note is step 11.
@@ -13,7 +62,7 @@ API details: [core v2 additions](docs/api-v2.md#core-v2-additions-november-2026)
   CC0-accepted confirmed community values (none can be recorded yet) and Feodo Tracker IPs are written;
   OpenPhish, PhishTank, scan-derived hash-only values and malware file hashes are only counted.
 - **Recommended actions.** `recommended-actions-v1` (68 reason entries, 4 kind defaults, a fallback) in
-  Arabic and English; every reason code declared by the engines in `engine_reason_codes()` is covered (`host.windows` joins when it emits Findings). All texts are
+  Arabic and English; every reason code declared by the engines in `engine_reason_codes()` is covered. All texts are
   `draft` and hidden unless `ETIS_SHOW_DRAFT_ACTIONS=1` until the reviewer named by the owner marks
   them `reviewed`. Shown in incident detail and the device Risk panel.
 - **Device attribution.** `ETIS_SERVER_REF_KEY` wraps endpoint `hmac:` device and account refs into
@@ -25,12 +74,12 @@ API details: [core v2 additions](docs/api-v2.md#core-v2-additions-november-2026)
 - **LAN agent server.** Migration `010_agent_devices`; `/agent/v1/pair|batches|heartbeat|unpair`
   (bearer token, privacy gate with per-engine evidence allowlists, 100 Findings and 512 KB per batch)
   and operator `/devices/*` (API key). Retention covers agent batches, sensor Findings and revoked
-  devices. The operator routes are not yet in the console proxy allowlist.
+  devices. The console proxy allows listing, detail and revoking only.
 
 Known gaps (30 November 2026):
 
-- `device_status` in `/device-risk` is always `null`; it is not yet joined to `devices.status`.
-- No console page manages agent devices yet; `/devices/*` must be called directly on the backend.
+- The console lists paired devices and can revoke one. Pairing invitations, labels and purges are deliberately
+  not reachable from the browser; they use the backend directly.
 - No submission form records a community reporter's CC0 acceptance, so no community value is exported.
 - The recommended-action texts await the Arabic and English review before they can be shown by default.
 

@@ -12,8 +12,8 @@ Demo: [docs/demo/DEMO-SCRIPT.md](docs/demo/DEMO-SCRIPT.md).
 | SMS / message and URL analysis | Arabic and English phishing verdicts (LOW / MEDIUM / HIGH / INCOMPLETE) with reasons; a text-only HIGH needs corroboration; Egyptian brand registry; sender checks | Ships |
 | Egypt threat landscape | 15 sourced Egyptian attack methods (CBE, Ministry of Interior, Egypt Post, NTRA, Citizen Lab, MARAD/ICAO…), linked to ATT&CK and to ETIS checks; scans show which one a message resembles | Ships (explanation only) |
 | GPS track check | Software-only signs of jamming or spoofing in a recorded GPX/NMEA/CSV track | Ships (detection only) |
-| Host engine | Windows event-log rules (6 native + 8 Sigma) → findings → incidents | Ships, 14 rules |
-| Network engine | Exported Windows DNS / firewall / Sysmon logs: block-listed addresses, beaconing, DGA, tunnelling | Results due 23 Dec |
+| Host engine | Exported Windows event logs, 14 shipped rules → findings; those with an address, link or file hash → incidents | Ships: `import_host.py`. 6 native rules run as installed; the 8 Sigma rules also need `fetch_sigma.py` and `fetch_attack.py` run once |
+| Network engine | Exported Windows DNS / firewall / Sysmon logs: block-listed addresses, phishing domains, DGA, tunnelling | 5 rules (N1, N3, N4, N5, N8); beaconing, unusual ports and rare destinations did not pass |
 | File scanner | 5,175 YARA rules as a second opinion beside Windows Defender; matches become incidents | Ships (YARA only) |
 | Incidents, ATT&CK, STIX | Correlation by shared indicators, ATT&CK v20.0 coverage, offline STIX 2.1 export | Ships |
 | Windows agent, LAN devices, device risk | Paired agents send findings; explainable device-risk score | Ships |
@@ -26,6 +26,12 @@ and are never visited; device names become keyed pseudonyms.
 
 ## Development history
 
+
+**22 December host engine connected:** `python data/scripts/import_host.py --evtx Security.evtx System.evtx`
+runs the shipped rules on event logs you exported yourself and records Findings; the console has a new
+"Host (Windows)" tab, and the Windows agent takes `run --host-evtx FILE`. Run `python -m alembic upgrade head`
+first (migration `011_host_imports`). See the
+[implementation status](LOCAL-IMPLEMENTATION.md#22-december-2026-host-engine-connected).
 
 **30 November core v2 and LAN agent server:** ETIS can share incidents as an offline
 STIX 2.1 bundle (TLP:AMBER, redistributable values only: `data/scripts/export_stix.py`),

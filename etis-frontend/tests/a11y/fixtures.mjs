@@ -16,6 +16,11 @@ const networkImport = {
   files: [], counts: { events: { dns_client: 1 }, skipped: {}, alerts: 1 },
   coverage: { sources: { dns_client: { records: 1 } } }, findings_by_kind: { rare_destination: 1 },
 };
+const hostImport = {
+  id: 16, started_at: at, finished_at: at, span_first: at, span_last: at, engine_version: 'fixture',
+  files: [], counts: { events: { 'Security:4698': 1 }, alerts: 1 },
+  coverage: { detections: { H7: 'visible', H11: 'not_visible' }, reasons: {} }, findings_by_kind: { new_scheduled_task: 1 },
+};
 const device = {
   device_ref: deviceRef, band: 'none', points: 0, engines: [], counted_findings: 0,
   last_finding_at: at, device_status: null,
@@ -74,6 +79,11 @@ export const responses = {
     ...finding, kind: 'rare_destination', window: { first: at, last: at }, lists: [], values: {},
   }] },
   '/network/windows/health': { ...health, version: 'fixture' },
+  '/host/imports': list(hostImport),
+  '/host/imports/16': { ...hostImport, findings: [{
+    ...finding, kind: 'new_scheduled_task', detection: 'H7', window: { start: at, end: at }, sigma: null,
+  }] },
+  '/host/health': { ...health, version: 'fixture', shipped_rules: ['H7'], running_rules: 1 },
   '/device-risk': { total: 1, results: [device], version: 'fixture', computed_at: at },
   '/device-risk/detail': {
     ...device, version: 'fixture', computed_at: at, windows: {}, window_days: 1,

@@ -431,6 +431,11 @@ def test_notice_prints_both_languages_and_the_version():
     assert cli.main(['notice'], stdout=buffer) == 0
     text = buffer.getvalue()
     assert NOTICE_EN in text and NOTICE_AR in text and NOTICE_VERSION == 'pdpl-notice-v1'
+    from app.agent.cli import COMMANDS
+    for notice in (NOTICE_EN, NOTICE_AR):      # the notice may name only commands that exist
+        named = [part.split(')')[0].split()[0] for part in notice.split('python -m app.agent ')[1:]]
+        assert named == ['notice', 'status', 'uninstall'] and set(named) <= set(COMMANDS)
+        assert 'etis_agent' not in notice
     for marker in ('1. Controller and Purpose', '6. Retention and Your Controls', '١. جهة التحكم', '٦. مدة الاحتفاظ'):
         assert marker in text
     assert 'Placeholder' in text and 'حماية البيانات' in text      # the operator must still fill these in

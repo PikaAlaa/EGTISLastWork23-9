@@ -17,8 +17,7 @@ How it works:
   names *this* PC. A finding that fails is dropped and counted, so one bad finding cannot get a whole
   batch refused by the server.
 
-The host engine has no findings emitter on main yet (only readers and rules), so no `host_collector`
-exists here. Without one the runner reports `engine_not_configured` for `host.windows`.
+An engine without a collector (no log or folder was given for it) is reported as `engine_not_configured`.
 """
 from __future__ import annotations
 
@@ -207,6 +206,41 @@ def malware_collector(folders: Iterable, *, engine, pseudonymizer, path_context,
             kind=OBSERVATION_KIND, source_ref=f'{SOURCE_PREFIX}agent', observed_at=started,
             data={'files': files, 'pseudonymizer': pseudonymizer, 'path_context': path_context}))
         return CollectorResult(findings=list(outcome.findings), version=engine.version, sources=sources)
+
+    return collect
+
+
+def host_collector(*, engine, pseudonymizer, evtx=(), local_nets: tuple = ()) -> Collector:
+    """Read exported Windows event logs with the `host.windows` engine. No database is used.
+
+    A log the user cannot read is counted as `unreadable_or_absent` and the others are still used. Findings
+    about another computer (an export copied from elsewhere) are dropped by the runner's device check.
+    """
+    from app.engines.host import engine as host_engine
+    from app.engines.host.reader import read_files
+    from app.engines.registry import Observation
+    paths = list(evtx)
+
+    def collect() -> CollectorResult:
+        sources, usable = {}, []
+        for index, path in enumerate(paths):
+            sources[f'evtx_{index + 1}'] = source_status(path)
+            if sources[f'evtx_{index + 1}']['status'] == SOURCE_READ:
+                usable.append((f'evtx_{index + 1}', path))
+        if not engine.registrable:
+            return CollectorResult(version=engine.version, sources=sources, health=['engine_unavailable'])
+        result = read_files([path for _, path in usable])
+        for (key, _), summary in zip(usable, result.files):
+            sources[key]['records'] = summary.events
+        try:
+            outcome = engine.process(Observation(
+                kind=host_engine.OBSERVATION_KIND, source_ref=f'{host_engine.SOURCE_PREFIX}agent',
+                observed_at=datetime.now(timezone.utc),
+                data={'read': result, 'pseudonymizer': pseudonymizer, 'local_nets': local_nets}))
+        finally:
+            result.records.clear()
+        return CollectorResult(findings=list(outcome.findings), version=engine.version, sources=sources,
+                               detections=dict(outcome.coverage['detections']), health=engine.health()['reasons'])
 
     return collect
 

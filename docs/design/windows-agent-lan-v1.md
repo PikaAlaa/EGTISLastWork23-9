@@ -717,10 +717,9 @@ The agent prints this notice in both Arabic and English during `etis_agent pair`
 > **6. Retention and Your Controls:** Agent Findings are deleted from the LAN server
 > according to the per-engine retention settings (`ETIS_HOST_RETENTION_DAYS`,
 > `ETIS_MALWARE_RETENTION_DAYS`, `ETIS_NETWORK_RETENTION_DAYS`, each defaulting to 30 days).
-> On your PC, you can view this notice (`python -m etis_agent notice`), inspect the local
-> offline queue (`python -m etis_agent status`), disable optional user scheduling
-> (`python -m etis_agent schedule --disable`), or uninstall the agent and wipe its local
-> data at any time without administrator rights (`python -m etis_agent uninstall`). For
+> On your PC, you can view this notice (`python -m app.agent notice`), inspect the local
+> offline queue (`python -m app.agent status`), or uninstall the agent and wipe its local
+> data at any time without administrator rights (`python -m app.agent uninstall`). For
 > privacy inquiries or requests under Egyptian Law No. 151 of 2020 (Personal Data Protection
 > Law), contact `[DPO / Security Contact Placeholder]`.
 
@@ -762,10 +761,9 @@ The agent prints this notice in both Arabic and English during `etis_agent pair`
 > **٦. مدة الاحتفاظ وحقوقك:** تُحذف نتائج الوكيل من خادم الشبكة المحلية وفق إعدادات الاحتفاظ الخاصة
 > بكل محرك (`ETIS_HOST_RETENTION_DAYS` و`ETIS_MALWARE_RETENTION_DAYS`
 > و`ETIS_NETWORK_RETENTION_DAYS`، وافتراضياً ٣٠ يوماً لكل منها). يمكنك في أي وقت دون صلاحيات
-> المسؤول عرض هذا الإشعار (`python -m etis_agent notice`)، أو فحص طابور الانتظار المحلي
-> (`python -m etis_agent status`)، أو إيقاف الجدولة الاختيارية
-> (`python -m etis_agent schedule --disable`)، أو إزالة الوكيل ومسح بياناته المحلية بالكامل
-> (`python -m etis_agent uninstall`). للاستفسارات المتعلقة بالخصوصية وفقاً لقانون حماية البيانات
+> المسؤول عرض هذا الإشعار (`python -m app.agent notice`)، أو فحص طابور الانتظار المحلي
+> (`python -m app.agent status`)، أو إزالة الوكيل ومسح بياناته المحلية بالكامل
+> (`python -m app.agent uninstall`). للاستفسارات المتعلقة بالخصوصية وفقاً لقانون حماية البيانات
 > الشخصية المصري رقم ١٥١ لسنة ٢٠٢٠، يُرجى التواصل مع `[بيانات مسؤول حماية البيانات DPO]`.
 
 ---

@@ -12,7 +12,7 @@ from app.core.rate_limit import limiter
 from app.core.exceptions import ETISException, InvalidScanInputError
 from app.core.security import AuthenticationError
 import app.models
-from app.routers import analyze, threats, stats, incidents, indicators, attack, malware, network_windows
+from app.routers import analyze, threats, stats, incidents, indicators, attack, malware, network_windows, host_imports
 from app.routers import recommended_actions, extension, device_risk, agent, devices, gps
 import logging
 
@@ -35,6 +35,7 @@ app.include_router(indicators.router)
 app.include_router(attack.router)
 app.include_router(malware.router)
 app.include_router(network_windows.router)
+app.include_router(host_imports.router)
 app.include_router(recommended_actions.router)
 app.include_router(extension.router)
 app.include_router(device_risk.router)

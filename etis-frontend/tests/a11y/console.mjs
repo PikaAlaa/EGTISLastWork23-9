@@ -70,6 +70,7 @@ async function auditRoute(page, route, language, mode, base) {
     case 'incidents':
     case 'files':
     case 'network':
+    case 'host':
     case 'devices': {
       // Enter from the page panel and reach the record through the normal tab order.
       await page.getByRole('tabpanel', { name: t.nav[route], exact: true }).focus();
@@ -82,7 +83,7 @@ async function auditRoute(page, route, language, mode, base) {
       await page.keyboard.press('Enter');
       const marker = {
         incidents: t.incidents.startInvestigating, files: t.files.noIncident,
-        network: t.network.noIncident, devices: t.devices.noneCounted,
+        network: t.network.noIncident, host: t.host.noIncident, devices: t.devices.noneCounted,
       };
       detail = main.getByText(marker[route], { exact: true });
       break;
@@ -96,7 +97,7 @@ async function auditRoute(page, route, language, mode, base) {
   assert.equal(await checkRowActions(main, route, t, `${label} detail`), actions);
 }
 
-const RECORD_ROUTES = new Set(['incidents', 'files', 'network', 'devices']);
+const RECORD_ROUTES = new Set(['incidents', 'files', 'network', 'host', 'devices']);
 
 // Only rows that open a record get a detail button; header rows, other rows and nested tables stay plain.
 async function checkRowActions(main, route, t, label) {

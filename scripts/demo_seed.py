@@ -22,8 +22,8 @@ What is seeded (all through the code paths the product uses):
 - community reports, some confirmed with `indicators.review_community_report`;
 - four invented devices paired with `agent_devices.create_invite`/`pair`, whose host, malware and network
   Findings arrive with `agent_devices.ingest_batch` (privacy gate, `wrap_ref`, correlation);
-- one standalone file scan and one network import of the first device, written like
-  `scan_files.py`/`import_network_windows.py` do (record row, `attach_device_ref`, `record_findings`);
+- one standalone file scan, one network import and one host import of the first device, written like
+  `scan_files.py`/`import_network_windows.py`/`import_host.py` do (record row, `attach_device_ref`, `record_findings`);
 - incident workflow steps with `transition_incident` and `add_incident_note`.
 """
 from __future__ import annotations
@@ -51,7 +51,8 @@ CONSOLE_ENDPOINTS = (
     '/stats', '/threats', '/incidents', '/campaigns', '/campaigns/suggestions', '/indicators/{indicator}',
     '/community-reports', '/attack/coverage?matrix=enterprise', '/attack/techniques/{technique}?matrix=enterprise',
     '/malware/scans', '/malware/scans/{malware_scan}', '/malware/health', '/network/windows/imports',
-    '/network/windows/imports/{network_import}', '/network/windows/health', '/recommended-actions',
+    '/network/windows/imports/{network_import}', '/network/windows/health', '/host/imports',
+    '/host/imports/{host_import}', '/host/health', '/recommended-actions',
     '/device-risk', '/device-risk/detail?device_ref={device}', '/incidents/{incident}',
 )
 
@@ -202,6 +203,7 @@ HASH_LOADER = hashlib.sha256(b'etis-demo-invented-loader').hexdigest()
 HASH_PACKED = hashlib.sha256(b'etis-demo-invented-packed').hexdigest()
 IP_C2 = '198.51.100.77'
 IP_RARE = '2001:db8::5'
+IP_RDP = '192.0.2.150'
 DOMAIN_DGA = 'qxzv7kplw.test'
 DOMAIN_TUNNEL = 'relay.dns-tunnel.test'
 
@@ -245,6 +247,7 @@ def _finding(engine, version, domain, kind, severity, confidence, details, *, in
 MALWARE_VERSION = 'malware-v1+model:none+yara:demo0invented+hashes:demo0invented'
 NETWORK_VERSION = 'netwin-v1+rules:demo-invented'
 HOST_VERSION = 'host-v1+sigma:demo-invented'
+SYSMON_1 = 'Microsoft-Windows-Sysmon/Operational:1'
 
 
 def malware_details(device_ref, *, hash_hit, yara_rule=None, model_score=None, pe='pe32', ext='.exe',
@@ -286,16 +289,16 @@ def network_details(device_ref, detection, reasons, *, events=12, lists=None, co
     return details
 
 
-def host_details(device_ref, account_ref, detection, level, *, parent=None, child=None, tool=None,
-                 attack_basis=()):
+def host_details(device_ref, account_ref, detection, level, *, event, parent=None, child=None, locality=None,
+                 validation='samples', attack_basis=()):
     details = {'detection': detection, 'level': level,
-               'event_counts': {'Microsoft-Windows-Sysmon/Operational:1': 1},
+               'event_counts': {event: 1},
                'window': {'start': iso(ago(hours=6)), 'end': iso(ago(hours=6))}, 'host_ref': device_ref,
-               'account_ref': account_ref, 'coverage': {'sysmon1': 'visible'},
-               'input_files_sha256': [sha('demo-sysmon')], 'record_ids': [1001, 1002],
-               'rule_validation': 'unvalidated_on_samples', 'attack_basis': list(attack_basis)}
-    details.update({k: v for k, v in (('parent', parent), ('child', child), ('tool', tool)) if v})
-    return details
+               'account_ref': account_ref, 'coverage': {'security': True, 'sysmon': True},
+               'input_files_sha256': [sha('demo-sysmon')], 'record_ids': [1001],
+               'rule_validation': validation, 'attack_basis': list(attack_basis)}
+    details.update({'parent': parent, 'child': child, 'source_locality': locality})
+    return {k: v for k, v in details.items() if v is not None}
 
 
 def device_batches(refs: dict[str, str], account: dict[str, str]) -> dict[str, list[dict]]:
@@ -304,16 +307,17 @@ def device_batches(refs: dict[str, str], account: dict[str, str]) -> dict[str, l
     return {
         # high: malware + host + network on one PC, sharing the dropper hash and the C2 address.
         'demo-pc-a': [
-            _finding('host.windows', HOST_VERSION, 'host', 'office_spawned_shell', 'high', 'corroborated',
-                     host_details(a, account['demo-pc-a'], 'H11', 'high', parent='winword.exe',
-                                  child='powershell.exe', attack_basis=['office_child_shell']),
+            _finding('host.windows', HOST_VERSION, 'host', 'office_spawned_shell', 'high', 'single_signal',
+                     host_details(a, account['demo-pc-a'], 'H11', 'high', event=SYSMON_1, parent='winword.exe',
+                                  child='powershell.exe', validation='unvalidated_on_samples', attack_basis=['office_child_shell']),
                      indicators=[_hash_ref(HASH_DROPPER, 'executed_file')],
                      attack=_attack(('T1204.002', 'h11_office_child'), ('T1059.001', 'h11_powershell_child')),
                      reasons=['office_child_shell'], observed=ago(hours=6)),
-            _finding('host.windows', HOST_VERSION, 'host', 'shadow_copy_deletion', 'high', 'single_signal',
-                     host_details(a, account['demo-pc-a'], 'H12', 'high', tool='vssadmin.exe'),
-                     attack=_attack(('T1490', 'h12_shadow_copy_delete')), reasons=['shadow_copy_deleted'],
-                     indicators=[_hash_ref(HASH_DROPPER, 'executed_file')], observed=ago(hours=5)),
+            _finding('host.windows', HOST_VERSION, 'host', 'audit_log_tampering', 'high', 'corroborated',
+                     host_details(a, account['demo-pc-a'], 'H8', 'high', event='Security:1102',
+                                  attack_basis=['h8_log_cleared']),
+                     attack=_attack(('T1685.005', 'h8_log_cleared')), reasons=['audit_log_cleared'],
+                     observed=ago(hours=5)),
             _finding('network.windows', NETWORK_VERSION, 'network', 'known_bad_destination', 'high', 'single_signal',
                      network_details(a, 'N1', ['blocklist_ip_connection'], lists=['feodo_tracker'],
                                      combined=['N6']),
@@ -330,8 +334,9 @@ def device_batches(refs: dict[str, str], account: dict[str, str]) -> dict[str, l
         ],
         # elevated: one strong host signal plus the same C2 address seen from a second PC.
         'demo-pc-b': [
-            _finding('host.windows', HOST_VERSION, 'host', 'new_local_admin', 'high', 'single_signal',
-                     host_details(b, account['demo-pc-b'], 'H4', 'high'),
+            _finding('host.windows', HOST_VERSION, 'host', 'new_local_admin', 'high', 'corroborated',
+                     host_details(b, account['demo-pc-b'], 'H4', 'high', event='Security:4732',
+                                  attack_basis=['h4_admin_group_add']),
                      attack=_attack(('T1098.007', 'h4_admin_group_add')), reasons=['local_admin_added'],
                      observed=ago(days=1, hours=2)),
             _finding('network.windows', NETWORK_VERSION, 'network', 'known_bad_destination', 'medium',
@@ -382,6 +387,21 @@ def network_import_findings(observed: datetime) -> list[dict]:
                                  attack_basis=['n8_two_or_more_signs']),
                  indicators=[_domain_ref(DOMAIN_TUNNEL)], attack=_attack(('T1071.004', 'n8_two_or_more_signs')),
                  reasons=['dns_high_entropy_labels', 'dns_long_labels'], observed=observed),
+    ]
+
+
+def host_import_findings(observed: datetime) -> list[dict]:
+    """The first device's own `import_host.py` run: a remote logon from outside and a new scheduled task."""
+    return [
+        _finding('host.windows', HOST_VERSION, 'host', 'outside_rdp_logon', 'medium', 'single_signal',
+                 host_details(None, None, 'H9', 'medium', event='Security:4624', locality='outside',
+                              validation='unvalidated_on_samples', attack_basis=['h9_rdp_outside']),
+                 indicators=[_ip_ref(IP_RDP)], attack=_attack(('T1021.001', 'h9_rdp_outside'), ('T1133', 'h9_rdp_outside')),
+                 reasons=['rdp_logon_from_outside'], observed=observed),
+        _finding('host.windows', HOST_VERSION, 'host', 'new_scheduled_task', 'low', 'single_signal',
+                 host_details(None, None, 'H7', 'low', event='Security:4698', attack_basis=['h7_new_task']),
+                 attack=_attack(('T1053.005', 'h7_new_task')), reasons=['scheduled_task_created'],
+                 observed=observed + timedelta(minutes=20)),
     ]
 
 
@@ -480,7 +500,8 @@ def seed_standalone(db, host_key: bytes) -> dict:
     from collections import Counter
     from app.core.device_names import attach_device_ref
     from app.core.findings import Finding
-    from app.models import MalwareScan, NetworkWindowsImport
+    from app.engines.host.engine import verify_manifest
+    from app.models import HostImport, MalwareScan, NetworkWindowsImport
     from app.services.findings import record_findings
 
     started = ago(hours=2)
@@ -516,8 +537,30 @@ def seed_standalone(db, host_key: bytes) -> dict:
            for f in _strip_device(network_import_findings(first + timedelta(hours=3)))]
     record_findings(db, [attach_device_ref(f, host_key, 'demo-pc-a') for f in net])
     imported.findings_by_kind = dict(sorted(Counter(f.kind for f in net).items()))
+
+    shipped = verify_manifest()
+    rules = {**{f'H{i}': 'visible' if f'H{i}' in shipped.native else 'inactive' for i in range(1, 14)},
+             **{rule: 'visible' for rule in shipped.sigma}}
+    host_first = ago(hours=30)
+    host = HostImport(
+        started_at=naive(ago(minutes=50)), finished_at=naive(ago(minutes=49)), engine_version=HOST_VERSION,
+        manifest_sha256=shipped.sha256, span_first=naive(host_first), span_last=naive(ago(hours=2)),
+        files=[{'sha256': sha('demo-security.evtx'), 'size': 4_194_304, 'events': 5230}],
+        counts={'events': {'Security:4624': 1204, 'Security:4625': 6, 'Security:4688': 4019, 'Security:4698': 1},
+                'alerts': 2},
+        coverage={'detections': rules, 'reasons': {}, 'other_channels': 0,
+                  'channels': {'Security': {'events': 5230, 'first': iso(host_first), 'last': iso(ago(hours=2))}},
+                  'span': {'first': iso(host_first), 'last': iso(ago(hours=2))}},
+        findings_by_kind={})
+    db.add(host)
+    db.flush()
+    host_findings = [Finding.model_validate_json(json.dumps(
+                         {**f, 'source': {'kind': 'import', 'ref': f'host_imports:{host.id}'}}))
+                     for f in host_import_findings(host_first + timedelta(hours=2))]
+    record_findings(db, [attach_device_ref(f, host_key, 'demo-pc-a') for f in host_findings])
+    host.findings_by_kind = dict(sorted(Counter(f.kind for f in host_findings).items()))
     db.commit()
-    return {'malware_scan_id': scan.id, 'network_import_id': imported.id}
+    return {'malware_scan_id': scan.id, 'network_import_id': imported.id, 'host_import_id': host.id}
 
 
 def _incident_with(db, indicator_type: str):
@@ -637,12 +680,13 @@ def check(db_path: Path, keys_file: Path = DEMO_ENV) -> dict:
     from fastapi.testclient import TestClient
     from app.main import app
     from app.core.database import SessionLocal
-    from app.models import FindingDevice, Incident, Indicator, MalwareScan, NetworkWindowsImport
+    from app.models import FindingDevice, HostImport, Incident, Indicator, MalwareScan, NetworkWindowsImport
     with SessionLocal() as db:
         ids = {'incident': db.query(Incident.id).order_by(Incident.id).first()[0],
                'indicator': db.query(Indicator.id).filter(Indicator.value.isnot(None)).order_by(Indicator.id).first()[0],
                'malware_scan': db.query(MalwareScan.id).first()[0],
                'network_import': db.query(NetworkWindowsImport.id).first()[0],
+               'host_import': db.query(HostImport.id).first()[0],
                'device': db.query(FindingDevice.device_ref).first()[0]}
     counts = {}
     with TestClient(app) as client:

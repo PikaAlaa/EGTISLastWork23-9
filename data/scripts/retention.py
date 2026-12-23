@@ -21,6 +21,9 @@ source `network.windows`) count as import-derived, so a destination hash seen on
 is removed; one also seen by a phishing Finding or a feed is kept (feed rows carry a plaintext value
 and are never removed here).
 
+host.windows (design host-engine-v1 §7; step 12): host_imports rows older than ETIS_HOST_RETENTION_DAYS are
+deleted with their Findings (source ref `host_imports:<id>`) in the same way.
+
 LAN agent (design windows-agent-lan-v1 §7.3, owner decision Q2): agent-submitted `sensor` Findings (source ref
 `agent_devices:<id>:<batch>`) expire under the existing per-engine settings ETIS_HOST_RETENTION_DAYS,
 ETIS_MALWARE_RETENTION_DAYS and ETIS_NETWORK_RETENTION_DAYS (no agent setting). Sensor sightings count as
@@ -35,7 +38,7 @@ from app.core.database import SessionLocal
 from app.core.settings import settings
 from sqlalchemy import and_
 from app.models import (AgentBatch, Device, DevicePairingToken, ScanRequest, FindingRecord, MalwareScan,
-                        NetworkWindowsImport)
+                        HostImport, NetworkWindowsImport)
 # The shared expiry (moved to app/services/finding_expiry.py so the device purge can reuse it).
 from app.services.finding_expiry import (HOST_ENGINE, MALWARE_ENGINE, NETWORK_WINDOWS_ENGINE, SCAN_DERIVED_SIGHTINGS,
                                          expire_findings as _expire_findings)
@@ -78,6 +81,20 @@ def delete_expired_network_windows(db, days=None):
         db.delete(row)
     db.commit()
     return {'network_windows_imports': len(rows), 'findings': findings, 'indicators': indicators}
+
+
+def delete_expired_host(db, days=None):
+    """Delete host.windows import records started before the cutoff, with their Findings and orphan indicators."""
+    cutoff = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(
+        days=settings.host_retention_days if days is None else days)
+    rows = db.query(HostImport).filter(HostImport.started_at < cutoff).all()
+    refs = [f'host_imports:{row.id}' for row in rows]
+    findings, indicators = _expire_findings(db, finding_filter=and_(
+        FindingRecord.engine_name == HOST_ENGINE, FindingRecord.source_ref.in_(refs))) if refs else (0, 0)
+    for row in rows:
+        db.delete(row)
+    db.commit()
+    return {'host_imports': len(rows), 'findings': findings, 'indicators': indicators}
 
 
 def delete_expired_agent_findings(db, host_days=None, malware_days=None, network_days=None, now=None):
@@ -123,4 +140,5 @@ if __name__=='__main__':
     with SessionLocal() as db:print({'deleted':delete_expired(db,details=True)})
     with SessionLocal() as db:print({'malware_deleted':delete_expired_malware(db)})
     with SessionLocal() as db:print({'network_windows_deleted':delete_expired_network_windows(db)})
+    with SessionLocal() as db:print({'host_deleted':delete_expired_host(db)})
     with SessionLocal() as db:print({'agent_deleted':delete_expired_agent_findings(db)})

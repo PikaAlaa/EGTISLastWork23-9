@@ -18,6 +18,7 @@ const pages = {
   incidents: lazy(() => import('./pages/IncidentsPage').then(m => ({ default: m.IncidentsPage }))),
   files: lazy(() => import('./pages/FileScansPage').then(m => ({ default: m.FileScansPage }))),
   network: lazy(() => import('./pages/NetworkWindowsPage').then(m => ({ default: m.NetworkWindowsPage }))),
+  host: lazy(() => import('./pages/HostImportsPage').then(m => ({ default: m.HostImportsPage }))),
   devices: lazy(() => import('./pages/DevicesPage').then(m => ({ default: m.DevicesPage }))),
   indicators: lazy(() => import('./pages/IndicatorsPage').then(m => ({ default: m.IndicatorsPage }))),
   attack: lazy(() => import('./pages/AttackPage').then(m => ({ default: m.AttackPage }))),

@@ -22,7 +22,8 @@ HOST_ENGINE = 'host.windows'
 AGENT_SENSOR_SIGHTINGS = (('sensor', HOST_ENGINE), ('sensor', MALWARE_ENGINE), ('sensor', NETWORK_WINDOWS_ENGINE))
 # (source kind, source name) of sightings that exist only because of a scan, an import or an agent batch;
 # None matches any name. A hash-only indicator seen only through these is removed with its last Finding.
-SCAN_DERIVED_SIGHTINGS = (('scan', None), ('import', MALWARE_ENGINE), ('import', NETWORK_WINDOWS_ENGINE))     + AGENT_SENSOR_SIGHTINGS
+SCAN_DERIVED_SIGHTINGS = (('scan', None), ('import', MALWARE_ENGINE), ('import', NETWORK_WINDOWS_ENGINE),
+                          ('import', HOST_ENGINE))     + AGENT_SENSOR_SIGHTINGS
 
 
 def derived_condition(derived=SCAN_DERIVED_SIGHTINGS):

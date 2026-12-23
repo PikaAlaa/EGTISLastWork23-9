@@ -3,6 +3,7 @@
     python -m app.agent notice
     python -m app.agent pair   [--bundle-file F] [--local-net CIDR] [--force]
     python -m app.agent run    [--scan-path DIR] [--dns-evtx FILE] [--firewall-log FILE] [--sysmon-evtx FILE]
+                            [--host-evtx FILE]
     python -m app.agent status
     python -m app.agent uninstall
 
@@ -28,7 +29,7 @@ from pathlib import Path
 
 from app.agent.notice import NOTICE_VERSION, is_acknowledgement, notice_text
 from app.agent.queue import AgentQueue
-from app.agent.runner import AgentRunner, malware_collector, network_collector
+from app.agent.runner import AgentRunner, host_collector, malware_collector, network_collector
 from app.agent.state import AgentState, StateError, default_state_dir, new_key_hex
 from app.agent.transport import PinnedClient, Pins, TransportError, parse_target
 from app.core.device_names import endpoint_device_ref, this_pc_name
@@ -240,6 +241,11 @@ def default_collectors(args, secrets: dict, config: dict, device_name) -> dict:
     """Real engines from the local files. A part whose data files are missing is reported in the coverage."""
     collectors = {}
     nets = _nets(config.get('local_nets'))
+    if args.host_evtx:
+        from app.engines.host.engine import load_engine as load_host
+        collectors['host.windows'] = host_collector(
+            engine=load_host(), pseudonymizer=Pseudonymizer(bytes.fromhex(secrets['host_pseudonym_key'])),
+            evtx=[Path(p) for p in args.host_evtx], local_nets=nets)
     if args.scan_path:
         from app.engines.malware.engine import load_engine
         from app.engines.malware.paths import PathContext, PathPseudonymizer
@@ -376,6 +382,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument('--dns-evtx', action='append', default=[])
     run.add_argument('--firewall-log', action='append', default=[])
     run.add_argument('--sysmon-evtx', action='append', default=[])
+    run.add_argument('--host-evtx', action='append', default=[], help='exported Windows event log (.evtx) for the host engine')
     sub.add_parser('status', help='show the pairing and queue state (no secrets)')
     sub.add_parser('uninstall', help='tell the server (if reachable) and delete the agent folder')
     return parser

@@ -1,8 +1,8 @@
 # ETIS LAN server Docker Compose specification (docs/design/docker-lan-v1.md)
-# Pinned image tags + SHA-256 digest placeholders (TO_VERIFY_*) must be replaced via `docker buildx imagetools inspect` before step 5 (§10 D1).
+# Exact image tags + SHA-256 digests, read from Docker Hub on 22 December 2026 (§10 D1).
 services:
   database:
-    image: postgres:16.8-bookworm@sha256:TO_VERIFY_postgres
+    image: postgres:16.8-bookworm@sha256:301bcb60b8a3ee4ab7e147932723e3abd1cef53516ce5210b39fd9fe5e3602ae
     user: "999:999"
     read_only: true
     security_opt:
@@ -82,14 +82,19 @@ services:
       ETIS_RATE_LIMIT: ${ETIS_RATE_LIMIT:-20/minute}
       ETIS_FINDINGS_ENABLED: ${ETIS_FINDINGS_ENABLED:-1}
       ETIS_CORRELATION_WINDOW_DAYS: ${ETIS_CORRELATION_WINDOW_DAYS:-14}
+      ETIS_AGENT_PRIMARY_CERT_SHA256: ${ETIS_AGENT_PRIMARY_CERT_SHA256:-}
+      ETIS_AGENT_NEXT_CERT_SHA256: ${ETIS_AGENT_NEXT_CERT_SHA256:-}
       ETIS_MALWARE_RETENTION_DAYS: ${ETIS_MALWARE_RETENTION_DAYS:-30}
       ETIS_NETWORK_RETENTION_DAYS: ${ETIS_NETWORK_RETENTION_DAYS:-30}
+      ETIS_HOST_RETENTION_DAYS: ${ETIS_HOST_RETENTION_DAYS:-30}
     volumes:
       - ./ml/models/deployed_char.joblib:/app/ml/models/deployed_char.joblib:ro
       - ./ml/models/deployment_model.json:/app/ml/models/deployment_model.json:ro
       - ./ml/models/url_host_v3.joblib:/app/ml/models/url_host_v3.joblib:ro
       - ./ml/models/url_host_deployment.json:/app/ml/models/url_host_deployment.json:ro
-      - ./data/external/public_suffix_list.dat:/app/data/external/public_suffix_list.dat:ro
+      - ./ml/models/TRUSTED_ARTIFACTS.json:/app/ml/models/TRUSTED_ARTIFACTS.json:ro
+      - ./data/secret_request_keywords.json:/app/data/secret_request_keywords.json:ro
+      - ./data/sender_claim_keywords.json:/app/data/sender_claim_keywords.json:ro
       - ./evaluation/reports/2026-10-v3/public_suffix_list.dat:/app/evaluation/reports/2026-10-v3/public_suffix_list.dat:ro
       - ./data/attack-lock.json:/app/data/attack-lock.json:ro
     depends_on:
@@ -125,6 +130,7 @@ services:
       ETIS_BLACKLIST_MAX_AGE_DAYS: ${ETIS_BLACKLIST_MAX_AGE_DAYS:-30}
       ETIS_MALWARE_RETENTION_DAYS: ${ETIS_MALWARE_RETENTION_DAYS:-30}
       ETIS_NETWORK_RETENTION_DAYS: ${ETIS_NETWORK_RETENTION_DAYS:-30}
+      ETIS_HOST_RETENTION_DAYS: ${ETIS_HOST_RETENTION_DAYS:-30}
     command: ["python", "data/scripts/manage_intelligence.py", "--watch"]
     depends_on:
       migrate:
@@ -133,7 +139,7 @@ services:
       - etis_db_net
       - etis_feeds_net
     healthcheck:
-      test: ["CMD", "python", "-c", "import os,sys; sys.exit(0 if os.getppid() > 0 else 1)"]
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0 if b'manage_intelligence' in open('/proc/1/cmdline','rb').read() else 1)"]
       interval: 60s
       timeout: 5s
       retries: 3
@@ -170,7 +176,7 @@ services:
     restart: unless-stopped
 
   reverse-proxy:
-    image: nginxinc/nginx-unprivileged:1.27.4-bookworm@sha256:TO_VERIFY_nginx_unprivileged
+    image: nginxinc/nginx-unprivileged:1.27.4-bookworm@sha256:663d1f83b634d625f3c36b323b21cc5c2c4ed5ebf912a01bfe13cce2f455e92e
     user: "101:101"
     read_only: true
     security_opt:

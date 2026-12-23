@@ -23,6 +23,7 @@ import type {
 } from './socTypes';
 import type { MalwareHealth, MalwareScanDetail, MalwareScansResponse } from './malwareTypes';
 import type { NetworkHealth, NetworkImportDetail, NetworkImportsResponse } from './networkTypes';
+import type { HostHealth, HostImportDetail, HostImportsResponse } from './hostTypes';
 import type { DeviceRiskDetail, DeviceRiskList } from './deviceRiskTypes';
 import type { LanDevice, LanDeviceDetail, LanDeviceList } from './deviceTypes';
 import type { EgyptLandscapeResponse, GpsCheckResponse, GpsMode } from './types';
@@ -239,6 +240,20 @@ export function getLanDevice(id: number, limit = 10): Promise<LanDeviceDetail> {
 
 export function revokeLanDevice(id: number): Promise<LanDevice> {
   return sendJson<LanDevice>(`/devices/${id}/revoke`, 'POST', {});
+}
+
+// ---- host.windows imports (design host-engine-v1 §6.7): read-only; imports start only from the local command ----
+
+export function getHostImports(limit = 20, offset = 0): Promise<HostImportsResponse> {
+  return request<HostImportsResponse>(`/host/imports${buildQueryString({ limit, offset })}`);
+}
+
+export function getHostImport(id: number): Promise<HostImportDetail> {
+  return request<HostImportDetail>(`/host/imports/${id}`);
+}
+
+export function getHostHealth(): Promise<HostHealth> {
+  return request<HostHealth>('/host/health');
 }
 
 // ---- network.windows imports (design network-windows-v1 §6.7): read-only; imports start only from the local command ----
