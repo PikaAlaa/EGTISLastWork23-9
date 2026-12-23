@@ -391,6 +391,8 @@ After the host engine was connected on 22 December, the suite passes 2,877 backe
 
 - **Live Docker test** (22 December, invented data and temporary keys): 39 checks on the running LAN stack, covering PostgreSQL migrations, HTTPS, 11 scans equal to a local installation, a Windows agent that paired, sent Findings and was refused after revocation, and backup, refusal of a wrong key and restore. The first run failed, and eight deployment faults that offline contract tests had not found were fixed, one of them in the feed worker’s health check. The feed worker was tested with an invented feed; its real downloads and access from a second PC were not tested.
 
+- **First outside test** (23 December): one person who is not on the team installed ETIS from the public GitHub ZIP on their own Windows PC, using only the written guide, and reported the results. The installation finished without errors once they found the inner folder of the ZIP. Of 4 real legitimate messages, 3 were LOW and 1, a Steam Wallet gift-card code without a link, was MEDIUM: a false alarm. The guide’s invented scam was HIGH and its invented normal message LOW. The tester had no real scam messages, so this says nothing about detection. They found the reasons clear, no page hard to use and the Arabic natural. One tester and 4 messages give no false-alarm rate, and this does not replace the Arabic review.
+
 ### 9.2 Security scan of ETIS itself
 
 ETIS was scanned with Bandit, Semgrep (local community rules), pip-audit, npm audit and Gitleaks over all 219 commits. Nothing was sent to an online service.
@@ -431,7 +433,9 @@ ETIS shows that a small team can build a useful, explainable, local threat intel
 
 5.  **Text-model trade-off.** The selected model misses about 18% of held-out phishing; the rules, brand registry and URL model cover part of that gap.
 
-6.  **Coverage without admin rights.** The agent sees fewer logs without administrator rights, and reports that coverage honestly rather than guessing.
+6.  **Ordinary English messages.** The text model often warns on short, harmless English messages. After the outside test (9.1), invented examples were scored against its warning threshold of 0.101: “Your library book is due on Sunday.” scored 0.551, “Your pharmacy order is ready for pickup.” 0.311 and a Steam Wallet code message 0.551. The model scores words and word pairs, and in such messages it recognises only a few common ones, such as “your” and “code”. Without other evidence the verdict stays MEDIUM, never HIGH. These examples are probes, not a rate. The model and threshold were not changed.
+
+7.  **Coverage without admin rights.** The agent sees fewer logs without administrator rights, and reports that coverage honestly rather than guessing.
 
 ### 10.3 Ethics and law
 
@@ -461,9 +465,11 @@ ETIS delivers a working, local, bilingual threat intelligence platform: a phishi
 
 4.  **More benign corpora:** office and family PCs for host, network and malware false-alarm gates.
 
-5.  **Reviewed recommended actions:** finish the Arabic and English review of the 73 action texts so they show by default.
+5.  **Ordinary English messages:** add harmless English messages to the training data and evaluate the new model under a new frozen rule.
 
-6.  **Community sharing:** a consented, CC0 community-report flow and STIX/TAXII exchange with EG-CERT-style partners.
+6.  **Reviewed recommended actions:** finish the Arabic and English review of the 73 action texts so they show by default.
+
+7.  **Community sharing:** a consented, CC0 community-report flow and STIX/TAXII exchange with EG-CERT-style partners.
 
 ## References
 

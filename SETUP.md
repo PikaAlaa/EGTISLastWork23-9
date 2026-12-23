@@ -7,6 +7,8 @@ pending. Reporting, accounts/history and Telegram remain deferred.
 ## Working folder
 
 Run these commands from your cloned or extracted project folder.
+If you used GitHub's **Download ZIP**, extracting it can leave a folder inside a folder with
+the same name. Use the inner one, which contains `Install-ETIS.ps1`.
 Open `http://127.0.0.1:5173/scan` while the local services are running.
 
 Start: `.\Start-ETIS.ps1`.

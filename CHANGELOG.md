@@ -10,6 +10,11 @@ Egypt-specific threat intelligence, Windows event-log and network-log correlatio
 ATT&CK mapping, LAN agents, and a software-only GPS track check. The YARA file scanner stays as a
 second opinion beside Windows Defender, not a replacement.
 
+### Tested
+- **First outside test** (23 Dec): one person installed ETIS from the GitHub ZIP on their own Windows PC. One of 4 real
+  legitimate messages was a MEDIUM false alarm; the text model is weak on short English messages (report 10.2). The
+  model is unchanged. SETUP.md now explains the nested ZIP folder.
+
 ### Added
 - **Host engine connected** (22 Dec): `data/scripts/import_host.py` runs the 14 shipped rules on exported Windows
   event logs; "Host (Windows)" console tab, read-only `/host/*` API, migration `011_host_imports`, retention, and
