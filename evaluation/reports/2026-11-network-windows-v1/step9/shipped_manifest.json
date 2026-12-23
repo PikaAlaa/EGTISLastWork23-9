@@ -1,0 +1,304 @@
+{
+ "schema": "network-windows-shipped-v1",
+ "selection_rule": {
+  "path": "evaluation/reports/2026-11-network-windows-v1/selection_rule.md",
+  "sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78"
+ },
+ "freeze": {
+  "path": "evaluation/reports/2026-11-network-windows-v1/FREEZE.json"
+ },
+ "expected_detections_sha256": "521dffa13c9df0919eeb6795fe5814cccb1e85fd324fab30b04364d008fe0836",
+ "corpus": "one owner PC, one user's habits",
+ "protocol": "exposed development evidence; selection used the development half only",
+ "status": "shipped",
+ "rules": [
+  {
+   "id": "N1",
+   "constants": {
+    "match": "exact_ip",
+    "local_excluded": true
+   },
+   "validation": "unvalidated_on_samples",
+   "confidence_cap": "single_signal"
+  },
+  {
+   "id": "N3",
+   "constants": {
+    "match": "registered_domain_hash"
+   },
+   "validation": "unvalidated_on_samples",
+   "confidence_cap": "single_signal"
+  },
+  {
+   "id": "N4",
+   "constants": {
+    "url_candidate": "ee0ba9f0077c1fd140aa",
+    "threshold": 0.9870690448552604,
+    "input": "https://<query name>/"
+   },
+   "validation": "unvalidated_on_samples",
+   "confidence_cap": "single_signal"
+  },
+  {
+   "id": "N5",
+   "constants": {
+    "min_length": 10,
+    "min_entropy": 3.5,
+    "min_consonant_run": 5,
+    "min_digit_share": 0.3,
+    "burst_domains": 10,
+    "burst_window_s": 600,
+    "popular_top": 100000
+   },
+   "validation": "unvalidated_on_samples",
+   "confidence_cap": "single_signal"
+  },
+  {
+   "id": "N8",
+   "constants": {
+    "window_s": 600,
+    "min_labels": 50,
+    "min_median_length": 25,
+    "min_mean_entropy": 3.8,
+    "min_txt": 20,
+    "long_name": 120,
+    "popular_top": 100000
+   },
+   "validation": "unvalidated_on_samples",
+   "confidence_cap": "single_signal"
+  }
+ ],
+ "lists": [
+  {
+   "name": "feodo_tracker",
+   "lock_sha256": "692d3197a7aadbeae5a7803dbc7578395d1d041244ee1b77fb6765a535260b6c",
+   "licence": "CC0 (abuse.ch terms of use §3.4)"
+  }
+ ],
+ "gates": {
+  "device_days": 2,
+  "gate1_limit_per_item": 0,
+  "gate3_limit_total": 2,
+  "gate3_total_shipped": 0,
+  "gate4": {
+   "dns_events": 1000000,
+   "firewall_lines": 1000000,
+   "runs": 5,
+   "warmup": true,
+   "p95_seconds": 80.965,
+   "limit_seconds": 120.0,
+   "passed": true
+  }
+ },
+ "excluded": [
+  {
+   "id": "N6",
+   "reason": "gate1_false_alarms"
+  },
+  {
+   "id": "N7",
+   "reason": "gate1_false_alarms"
+  },
+  {
+   "id": "N9",
+   "reason": "gate1_false_alarms"
+  }
+ ],
+ "gate3_removed_in_order": [],
+ "not_visible": [],
+ "per_item": [
+  {
+   "id": "N1",
+   "type": "rule",
+   "false_alarms": 0,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate3_count": 0,
+   "gate1": {
+    "passed": true,
+    "limit": 0
+   },
+   "gate2": {
+    "passed": true,
+    "validation": "unvalidated_on_samples",
+    "expected_files": 0,
+    "unit_tests": "pass"
+   }
+  },
+  {
+   "id": "N3",
+   "type": "rule",
+   "false_alarms": 0,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate3_count": 0,
+   "gate1": {
+    "passed": true,
+    "limit": 0
+   },
+   "gate2": {
+    "passed": true,
+    "validation": "unvalidated_on_samples",
+    "expected_files": 0,
+    "unit_tests": "pass"
+   }
+  },
+  {
+   "id": "N4",
+   "type": "rule",
+   "false_alarms": 0,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate3_count": 0,
+   "gate1": {
+    "passed": true,
+    "limit": 0
+   },
+   "gate2": {
+    "passed": true,
+    "validation": "unvalidated_on_samples",
+    "expected_files": 0,
+    "unit_tests": "pass"
+   }
+  },
+  {
+   "id": "N5",
+   "type": "rule",
+   "false_alarms": 0,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate3_count": 0,
+   "gate1": {
+    "passed": true,
+    "limit": 0
+   },
+   "gate2": {
+    "passed": true,
+    "validation": "unvalidated_on_samples",
+    "expected_files": 0,
+    "unit_tests": "pass"
+   }
+  },
+  {
+   "id": "N6",
+   "type": "rule",
+   "false_alarms": 5,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate3_count": 0,
+   "gate1": {
+    "passed": false,
+    "limit": 0
+   },
+   "gate2": {
+    "passed": true,
+    "validation": "unvalidated_on_samples",
+    "expected_files": 0,
+    "unit_tests": "pass"
+   }
+  },
+  {
+   "id": "N7",
+   "type": "rule",
+   "false_alarms": 14,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate3_count": 0,
+   "gate1": {
+    "passed": false,
+    "limit": 0
+   },
+   "gate2": {
+    "passed": true,
+    "validation": "unvalidated_on_samples",
+    "expected_files": 0,
+    "unit_tests": "pass"
+   }
+  },
+  {
+   "id": "N8",
+   "type": "rule",
+   "false_alarms": 0,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate3_count": 0,
+   "gate1": {
+    "passed": true,
+    "limit": 0
+   },
+   "gate2": {
+    "passed": true,
+    "validation": "unvalidated_on_samples",
+    "expected_files": 0,
+    "unit_tests": "pass"
+   }
+  },
+  {
+   "id": "N9",
+   "type": "rule",
+   "false_alarms": 514,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate3_count": 0,
+   "gate1": {
+    "passed": false,
+    "limit": 0
+   },
+   "gate2": {
+    "passed": true,
+    "validation": "unvalidated_on_samples",
+    "expected_files": 0,
+    "unit_tests": "pass"
+   }
+  },
+  {
+   "id": "feodo_tracker",
+   "type": "list",
+   "false_alarms": 0,
+   "false_alarms_medium_or_higher": 0,
+   "suspected_malicious": 0,
+   "reclassified_unexplained": 0,
+   "benign_visibility": {
+    "status": "visible"
+   },
+   "gate1": {
+    "passed": true,
+    "limit": 0
+   }
+  }
+ ],
+ "suspected_malicious_alerts": 0,
+ "contamination_note": null
+}

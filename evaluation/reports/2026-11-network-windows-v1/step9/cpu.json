@@ -1,0 +1,26 @@
+{
+ "schema": "network-cpu-v1",
+ "dns_events": 1000000,
+ "firewall_lines": 1000000,
+ "warmup_seconds": 82.666,
+ "runs_seconds": [
+  80.665,
+  80.965,
+  80.143,
+  79.943,
+  80.704
+ ],
+ "background_cpu_percent_before_each_run": null,
+ "quiet_limit_percent": 15.0,
+ "distinct_firewall_lines": 436799,
+ "source": "first DNS events of the owner export; owner firewall lines repeated in order",
+ "timed": "parsing plus evaluation of every rule; model and list loading excluded",
+ "machine": {
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpus": 32,
+  "python": "3.12.10",
+  "system": "Windows 11"
+ },
+ "amendment": 5,
+ "record": "all 5 runs completed; the result file could not be written (path too long for Windows), so the seconds are copied from the run log; each run passed the 15% quiet check, whose readings were not logged"
+}

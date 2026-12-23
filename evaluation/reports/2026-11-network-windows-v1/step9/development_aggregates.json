@@ -1,0 +1,38 @@
+{
+ "schema": "network-development-v1",
+ "split": "development",
+ "unit": "each development file imported on its own (selection rule 4.11.2)",
+ "samples": 136,
+ "samples_parsed": 136,
+ "parse_failures": {},
+ "records": {
+  "dns": 0,
+  "connections": 96
+ },
+ "rules": {
+  "N1": {
+   "alerted_samples": []
+  },
+  "N3": {
+   "alerted_samples": []
+  },
+  "N4": {
+   "alerted_samples": []
+  },
+  "N5": {
+   "alerted_samples": []
+  },
+  "N6": {
+   "alerted_samples": []
+  },
+  "N7": {
+   "alerted_samples": []
+  },
+  "N8": {
+   "alerted_samples": []
+  },
+  "N9": {
+   "alerted_samples": []
+  }
+ }
+}

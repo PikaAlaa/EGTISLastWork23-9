@@ -795,8 +795,8 @@
         "مروحة الجهاز بتشتغل جامد على صفحة بسيطة (تعدين في المتصفح)",
         "تنزيل ملفات عن طريق HTTP عادي"
       ],
-      "do_en": "Use HTTPS-only mode in the browser, avoid plain-HTTP downloads, and check unusual redirects in ETIS network imports.",
-      "do_ar": "شغّل وضع HTTPS فقط في المتصفح، وابعد عن تنزيل ملفات بـ HTTP، وراجع التحويلات الغريبة في سجلات الشبكة في ETIS.",
+      "do_en": "Use HTTPS-only mode in the browser and avoid plain-HTTP downloads.",
+      "do_ar": "شغّل وضع HTTPS فقط في المتصفح، وابعد عن تنزيل ملفات بـ HTTP.",
       "attack": [
         "T1659",
         "T1557",
@@ -820,10 +820,10 @@
       ],
       "rule_id": "egy_http_injection",
       "detection": {
-        "kind": "network_rule",
-        "engine": "network.windows",
-        "logic": "DNS answers to block-listed or rare first-seen destinations right after plain-HTTP visits; mining domains in the blocklists",
-        "emits": "findings of the named engines"
+        "kind": "not_covered",
+        "engine": "none",
+        "logic": "Windows logs do not record web redirects, and the rare first-seen destination rule (N9) did not pass its false-alarm gate on 23 December 2026",
+        "emits": "nothing"
       }
     },
     {

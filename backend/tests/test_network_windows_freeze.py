@@ -46,7 +46,10 @@ def test_amendment_chain_keeps_the_rule_and_was_made_before_any_measurement():
     for amendment in FREEZE['amendments']:
         assert amendment['previous_selection_rule_sha256'] == previous
         assert amendment['selection_rule_sha256'] == previous      # amendment 1 changes code, not the rule
-        assert amendment['measurements_before_amendment'] == 'none'
+        if amendment['amendment'] == 5:                             # the one gate 4 re-measurement: results had been seen
+            assert amendment['measurements_before_amendment'] != 'none' and 'inputs' not in amendment
+        else:
+            assert amendment['measurements_before_amendment'] == 'none'
         assert (REPORT / amendment['file']).is_file()
         previous = amendment['selection_rule_sha256']
     first = FREEZE['amendments'][0]
