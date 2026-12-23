@@ -1,0 +1,150 @@
+{
+ "corpus": "one owner PC, one user's habits",
+ "counting_unit": "grouped Finding per rule, device_ref, destination and fixed UTC hour (design 6.1)",
+ "device_days": 2,
+ "meets_minimum_14": false,
+ "files": 3,
+ "events": 961231,
+ "dns_events": 524706,
+ "connection_events": 436525,
+ "events_per_source": {
+  "dns_client": 524706,
+  "firewall": 436525
+ },
+ "events_per_source_event_id": {
+  "dns_client:3006": 212679,
+  "dns_client:3008": 212689,
+  "dns_client:3020": 99338,
+  "firewall:allowed": 171944,
+  "firewall:dropped": 264581
+ },
+ "skipped_per_source_reason": {
+  "dns_client:invalid_query_name": 1270,
+  "dns_client:other_event": 940562,
+  "firewall:malformed_line": 274
+ },
+ "per_device_day": [
+  {
+   "device_day": 1,
+   "events": 161345,
+   "findings": 215,
+   "medium_or_higher_findings": 0
+  },
+  {
+   "device_day": 2,
+   "events": 212151,
+   "findings": 318,
+   "medium_or_higher_findings": 0
+  }
+ ],
+ "coverage": {
+  "sources": {
+   "dns_client": {
+    "records": 524706,
+    "hours": 200.472183
+   },
+   "sysmon22": {
+    "records": 0
+   },
+   "firewall": {
+    "records": 436525,
+    "hours": 75.075556
+   },
+   "sysmon3": {
+    "records": 0
+   },
+   "snapshot": {
+    "records": 0
+   }
+  },
+  "import_hours": 200.478632,
+  "baseline": "24h",
+  "detections": {
+   "N1": "visible",
+   "N2": "inactive",
+   "N3": "visible",
+   "N4": "visible",
+   "N5": "visible",
+   "N6": "visible",
+   "N7": "visible",
+   "N8": "visible",
+   "N9": "visible"
+  },
+  "not_visible": [],
+  "not_run": {
+   "N2": "inactive_in_v1"
+  },
+  "firewall_time_basis": "local_assumed"
+ },
+ "n4_score_bins": {
+  "0.0_to_0.2": 163,
+  "0.2_to_0.4": 142,
+  "0.4_to_0.6": 64,
+  "0.6_to_0.8": 112,
+  "0.8_to_threshold": 62,
+  "at_or_above_threshold": 0
+ },
+ "popular_dns": {
+  "scorable_dns_queries": 187515,
+  "popular_dns_queries": 186981,
+  "popular_share": 0.997152
+ },
+ "rules": {
+  "N6": {
+   "base_severities": {
+    "low": 7
+   },
+   "findings": 7,
+   "on_device_days": {
+    "findings": 5,
+    "medium_or_higher": 0,
+    "labels": {
+     "unexplained": 5
+    },
+    "medium_or_higher_labels": {}
+   },
+   "outside_device_days": 2,
+   "labels": {
+    "unexplained": 7
+   }
+  },
+  "N7": {
+   "base_severities": {
+    "low": 19
+   },
+   "findings": 19,
+   "on_device_days": {
+    "findings": 14,
+    "medium_or_higher": 0,
+    "labels": {
+     "unexplained": 14
+    },
+    "medium_or_higher_labels": {}
+   },
+   "outside_device_days": 5,
+   "labels": {
+    "unexplained": 19
+   }
+  },
+  "N9": {
+   "base_severities": {
+    "info": 1232
+   },
+   "findings": 1232,
+   "on_device_days": {
+    "findings": 514,
+    "medium_or_higher": 0,
+    "labels": {
+     "unexplained": 514
+    },
+    "medium_or_higher_labels": {}
+   },
+   "outside_device_days": 718,
+   "labels": {
+    "unexplained": 1232
+   }
+  }
+ },
+ "lists": {},
+ "indicator_store_hashes": 0
+}

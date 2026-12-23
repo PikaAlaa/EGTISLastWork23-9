@@ -6,14 +6,13 @@ import type { EgyptLandscapeResponse, EgyptThreatEntry } from '../api/types';
 
 const MONO = "'IBM Plex Mono', monospace";
 
-function status(entry: EgyptThreatEntry): 'active' | 'after_import' | 'pending' | 'not_covered' {
+function status(entry: EgyptThreatEntry): 'active' | 'after_import' | 'not_covered' {
   const kind = entry.detection.kind;
   if (kind === 'not_covered') return 'not_covered';
-  if (kind === 'network_rule') return 'pending';
   if (kind === 'ioc') return 'after_import';
   return 'active';
 }
-const STATUS_COLOR = { active: 'success', after_import: 'info', pending: 'warning', not_covered: 'default' } as const;
+const STATUS_COLOR = { active: 'success', after_import: 'info', not_covered: 'default' } as const;
 
 /** Egypt detection pack (design egypt-threat-landscape-v1): one row per rule, read-only. */
 export function EgyptLandscape() {
@@ -53,7 +52,7 @@ export function EgyptLandscape() {
                     <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{entry.rule_id}</TableCell>
                     <TableCell sx={{ minWidth: 200 }}>{ar ? entry.name_ar : entry.name_en}</TableCell>
                     <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{entry.detection.kind}</TableCell>
-                    <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.8rem', minWidth: 160 }}>{entry.detection.engine}</TableCell>
+                    <TableCell dir="ltr" translate="no" sx={{ fontFamily: MONO, fontSize: '0.8rem', minWidth: 160 }}>{entry.detection.engine}</TableCell>
                     <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.75rem', minWidth: 320 }}>{entry.detection.logic}</TableCell>
                     <TableCell dir="ltr" sx={{ fontFamily: MONO, fontSize: '0.8rem', whiteSpace: 'nowrap', minWidth: 110 }}>
                       {entry.attack.length ? entry.attack.map(id => <Box component="span" key={id} sx={{ display: 'block' }}>{id}</Box>) : '—'}
@@ -62,7 +61,7 @@ export function EgyptLandscape() {
                     <TableCell><Chip size="small" color={STATUS_COLOR[s]} label={t(`egyptThreats.statusValue.${s}`)} /></TableCell>
                     <TableCell sx={{ whiteSpace: 'nowrap' }}>
                       {entry.sources.map((src, i) => (
-                        <Link key={src.url} href={src.url} target="_blank" rel="noopener noreferrer" sx={{ mr: 1 }}
+                        <Link key={src.url} href={src.url} target="_blank" rel="noopener noreferrer" translate="no" sx={{ mr: 1 }}
                           aria-label={`[${i + 1}] ${src.publisher}: ${src.title}`}>[{i + 1}]</Link>))}
                     </TableCell>
                   </TableRow>

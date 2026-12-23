@@ -565,7 +565,7 @@ owner's explicit approval first. All steps run on Windows; none needs Linux.
 | 6 | `chore: network sample sources and expected-detection manifest` (only sources §11 S1–S3 confirm). **Done 27 November 2026:** `evaluation/reports/2026-11-network-windows-v1/expected_detections.json`, no rule has an expected sample |
 | 7 | `docs: freeze network-windows selection rule` (§4 with SHA-256, before any measurement). **Done 27 November 2026:** `evaluation/reports/2026-11-network-windows-v1/` |
 | 8 | `chore: owner-PC benign network aggregates` (owner turns sources on, waits, exports; aggregates only) |
-| 9 | `feat: network-windows gates and shipped-item manifest` |
+| 9 | `feat: network-windows gates and shipped-item manifest`. **Done 23 December 2026:** N1, N3, N4, N5, N8 ship (`step9/RESULTS.md`) |
 | 10 | `feat: network.windows engine` (grouping, severity, confidence, indicators, ATT&CK, registry, health) |
 | 11 | `feat: migration for network windows imports and import command` (next free migration number; 008 at the time of writing) |
 | 12 | `feat: retention for network windows import findings` |

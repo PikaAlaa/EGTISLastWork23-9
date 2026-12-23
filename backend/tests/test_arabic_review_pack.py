@@ -5,6 +5,7 @@ The default path reads the committed key snapshot, so these tests pass in a shal
 """
 import importlib.util
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -55,6 +56,8 @@ def test_the_snapshot_records_the_base_commit_and_sorted_keys():
 
 
 def test_the_snapshot_equals_git_when_the_history_is_available():
+    if shutil.which('git') is None:
+        pytest.skip('git is not installed, the snapshot is used instead')
     found = subprocess.run(['git', 'cat-file', '-e', f'{pack.REDESIGN_BASE}^{{commit}}'], cwd=ROOT,
                            capture_output=True)
     if found.returncode != 0:

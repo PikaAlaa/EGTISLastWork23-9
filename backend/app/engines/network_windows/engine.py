@@ -142,6 +142,7 @@ class UrlScorer:
 def load_url_scorer() -> UrlScorer | None:
     """The deployed URL model, only if it is the frozen candidate with the frozen threshold."""
     try:
+        from app.core.exceptions import InvalidScanInputError
         from app.engines import url_model
         from app.engines.phishing_findings import url_candidate_id
         artifact = url_model._load()
@@ -151,7 +152,10 @@ def load_url_scorer() -> UrlScorer | None:
             return None   # the frozen threshold is never changed (§2.1 N4)
 
         def score(url: str) -> float:
-            result = url_model.score_url(url)
+            try:
+                result = url_model.score_url(url)
+            except InvalidScanInputError:   # a DNS name that is not a web host (`_service.example`): not scored, no alert
+                return float('nan')
             if result is None:
                 raise NetworkWindowsEngineError('url_model_unavailable')
             return float(result['probability'])

@@ -92,9 +92,15 @@ def by_kind(outcome):
 
 # ----------------------------------------------------------------- availability
 
-def test_repository_ships_no_manifest_so_the_engine_is_unavailable():
-    assert not nw.SHIPPED.exists()
-    eng = nw.load_engine(url_scorer=None)
+def test_the_committed_manifest_is_the_step_9_result_and_verifies():
+    step9 = nw.ROOT / 'evaluation/reports/2026-11-network-windows-v1/step9/shipped_manifest.json'
+    assert json.loads(nw.SHIPPED.read_text(encoding='utf-8')) == json.loads(step9.read_text(encoding='utf-8'))
+    shipped = nw.verify_manifest()
+    assert set(shipped.rules) == {'N1', 'N3', 'N4', 'N5', 'N8'} and set(shipped.lists) == {'feodo_tracker'}
+
+
+def test_without_a_manifest_the_engine_is_unavailable(tmp_path):
+    eng = nw.load_engine(manifest=tmp_path / 'missing.json', url_scorer=None)
     health = eng.health()
     assert health['available'] is False and health['status'] == 'rules_missing'
     assert health['rules_detail'] == 'shipped_manifest_missing' and health['reasons'][0] == 'rules_missing'
@@ -356,3 +362,12 @@ def test_low_and_info_open_no_incident_and_devices_never_pivot(db, tmp_path):
     assert None not in incidents and len(incidents) == len(first)   # same device, different destinations
     assert db.query(Incident).count() == len(first)
     assert db.query(FindingRecord).filter_by(engine_name='network.windows').count() == len(first) + 1
+
+
+def test_a_dns_name_that_is_not_a_web_host_is_not_scored_and_never_alerts():
+    """Service names such as `_ldap._tcp` are normal DNS; the URL parser refuses them (amendment 4)."""
+    scorer = nw.load_url_scorer()
+    if scorer is None:
+        pytest.skip('URL artifact not loadable here')
+    score = scorer.score('https://_ldap._tcp.invented-shop.com/')
+    assert score != score and not score >= scorer.threshold            # not a number, so never at the threshold

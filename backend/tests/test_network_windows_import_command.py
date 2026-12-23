@@ -146,7 +146,10 @@ def test_refuses_without_the_host_key(db, tmp_path):
     assert code == command.EXIT_REFUSED and db.query(NetworkWindowsImport).count() == 0
 
 
-def test_without_a_verified_manifest_nothing_is_read_registered_or_emitted(db, tmp_path, capsys):
+def test_without_a_verified_manifest_nothing_is_read_registered_or_emitted(db, tmp_path, capsys, monkeypatch):
+    from app.engines.network_windows import engine as nw
+    load = nw.load_engine
+    monkeypatch.setattr(nw, 'load_engine', lambda: load(manifest=tmp_path / 'missing.json'))
     registry = EngineRegistry()
     code, out = run(tmp_path, db, ['--dns-evtx', str(tmp_path / 'never-read.evtx')], registry=registry)
     assert code == command.EXIT_UNAVAILABLE

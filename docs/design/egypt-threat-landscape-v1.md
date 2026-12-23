@@ -72,9 +72,8 @@ The console's Threat Feed shows this table, not descriptions.
 | `text_rule` | 9 (bank, wallet, traffic fine, parcel, job, investment, WhatsApp code, prize, document share) | `intel.egypt` Finding beside a phishing Finding |
 | `ioc` / `text_rule+ioc` | Predator (12 domains), Egypt Post / Smishing Triad (3 domains, 58 IPs) | blacklist match in `/analyze`; indicator-store match in the network engine |
 | `host_rule+yara` | ransomware | shipped host rules H2, H4, H8, H9, H11, 8 Sigma rules, YARA |
-| `network_rule` | HTTP traffic injection | network engine (results 23 Dec) |
 | `gps_rule` | GNSS interference | GPS track check |
-| `not_covered` | pre-installed phone malware, DDoS | nothing; stated, not claimed |
+| `not_covered` | HTTP traffic injection (rule N9 did not ship, 23 December), pre-installed phone malware, DDoS | nothing; stated, not claimed |
 
 **`intel.egypt` Finding** (finding-v1): emitted by `egypt_findings()` only when `phishing.analyze` emitted a Finding
 for the same scan (MEDIUM, HIGH, or INCOMPLETE with signals), so a LOW scan never creates one. Domain `phishing`,

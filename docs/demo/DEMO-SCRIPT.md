@@ -21,7 +21,7 @@ rush.
 | 2:25–3:05 | 3. Incidents |
 | 3:05–3:30 | 4. ATT&CK |
 | 3:30–4:05 | 5. Devices and risk |
-| 4:05–4:45 | 6. File and network engines |
+| 4:05–4:45 | 6. File, network and host engines |
 | 4:45–5:15 | 7. STIX export |
 | 5:15–5:40 | 8. Privacy |
 | 5:40–6:00 | 9. Next steps |
@@ -96,7 +96,7 @@ suggests, it never merges on its own."
 ## 4. ATT&CK (3:05–3:30) — ATT&CK coverage page
 
 **Say:** "These are the MITRE ATT&CK techniques our evidence supports, from a pinned, local copy of
-ATT&CK 20.0 — phishing links, a malicious file, PowerShell, a new local admin, shadow-copy deletion, a
+ATT&CK 20.0 — phishing links, a malicious file, PowerShell, a new local admin, a cleared security log, a
 non-standard port, DNS used as a channel."
 
 **Show:** open one technique to see the incidents behind it.
@@ -112,7 +112,7 @@ several engines agree. The demo has one PC in each band: high, elevated, low and
 **Say:** "Every point traces back to a finding and its age. The score is information for a person: it
 never changes a verdict and no rule reads it."
 
-## 6. File and network engines (4:05–4:45) — File scans, Network pages
+## 6. File, network and host engines (4:05–4:45) — File scans, Network, Host pages
 
 **Say (File scans):** "Windows Defender already scans files, so this is a second opinion, not a
 replacement: 5,175 pinned YARA rules whose matches become incidents with ATT&CK techniques, which free
@@ -122,6 +122,10 @@ or quarantines anything; it points the user to their antivirus."
 **Say (Network):** "The network engine imports Windows logs that the owner exported: DNS client,
 firewall and Sysmon. It flags block-listed addresses, beaconing, unusual ports, algorithm-like domains and
 DNS-tunnelling signs, and it says which detections could not run instead of claiming 'nothing found'."
+
+**Say (Host):** "The host engine reads exported Windows event logs with 14 shipped rules. Here it found a
+remote-desktop logon from outside and a new scheduled task. Rules with little or no data are marked, so
+silence is never shown as 'clean'."
 
 ## 7. STIX export (4:45–5:15) — Indicators page, then the bundle
 

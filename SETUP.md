@@ -51,8 +51,8 @@ is selected automatically. To use a different database, set `DATABASE_URL` expli
 in `.env`, back it up, then run `python scripts/initialize.py` from this environment.
 Migration 002 removes raw submissions and legacy matched snippets; that step cannot
 restore raw data. Protect and expire older backups separately. Migration tests cover
-fresh installation and September scan records on SQLite. PostgreSQL/Compose still
-needs a run on a machine with Docker.
+fresh installation and September scan records on SQLite. The full
+migration path also ran on PostgreSQL 16 in Docker on 22 December 2026.
 
 Runtime dependencies: `requirements-runtime.txt`. Training/TensorFlow:
 `requirements-models.txt`. `requirements-windows.lock.txt` records the exact installed
@@ -104,11 +104,17 @@ See `evaluation/README.md` for grouped data, frozen URL protocols, model compari
 sealed SMS testing and approval gates. Numeric targets remain proposals until the
 supervisor approves them. Synthetic examples never satisfy the real-message requirement.
 
+## Network measurement on the owner's PC (23 December, once)
+
+1. PowerShell as administrator: `powershell -ExecutionPolicy Bypass -File scripts\Export-NetworkLogs.ps1`. It copies the DNS and firewall
+   logs to a new folder and changes no setting.
+2. `python evaluation/network_step9_preflight.py --logs FOLDER` must print `ready`.
+3. `python evaluation/network_benign_measure.py --logs FOLDER`, label the findings, then `--apply-labels`.
+
 ## Docker Compose (LAN server deployment)
 
-Docker is not installed on this computer, so these files are verified here via offline
-contract tests (`backend/tests/test_docker_lan_*.py`) and require manual execution on a
-machine with Docker Engine (`docs/design/docker-lan-v1.md` §9 step 5).
+The stack was built and run on Docker Desktop on 22 December 2026 (results in
+`LOCAL-IMPLEMENTATION.md`); offline contract tests are `backend/tests/test_docker_lan_*.py`.
 
 1. **Generate host `.env` secrets before starting containers:**
    ```powershell
@@ -120,7 +126,9 @@ machine with Docker Engine (`docs/design/docker-lan-v1.md` §9 step 5).
    use; `0.0.0.0` and public IPs are rejected). Existing non-empty values are never
    overwritten.
 2. **Place TLS server certificate and private key** in ignored `var/certs/lan-server.crt`
-   and `var/certs/lan-server.key` (mounted `:ro` into `reverse-proxy`).
+   and `var/certs/lan-server.key` (mounted `:ro` into `reverse-proxy`). For Windows agents, put the
+   SHA-256 of the certificate in DER form (64 hex) in `.env` as `ETIS_AGENT_PRIMARY_CERT_SHA256`; each
+   pairing invitation then carries it.
 3. **Build and start the LAN stack:**
    ```powershell
    docker compose up --build -d

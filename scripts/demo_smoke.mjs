@@ -28,7 +28,7 @@ const BACKEND_NOT_8000 = process.argv.includes('--backend-not-8000');
 const EXTENSION_STATUS = '/api/extension/v1/status';
 let toleratedExtension403 = 0;
 
-const PAGES = ['scan', 'threats', 'stats', 'incidents', 'files', 'network', 'devices', 'indicators', 'attack'];
+const PAGES = ['scan', 'threats', 'stats', 'incidents', 'files', 'network', 'host', 'devices', 'indicators', 'attack', 'gps'];
 const LANGS = ['ar', 'en'];
 const THEMES = ['light', 'dark'];
 const SIZES = [[1366, 768], [390, 844]];
@@ -40,10 +40,10 @@ const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k
 // Empty states that must not show on the demo database (list level, and detail level after a click).
 const EMPTY = {
   threats: ['threats.noResults'], incidents: ['incidents.noResults'], files: ['files.noScans'],
-  network: ['network.noImports'], devices: ['devices.empty'], attack: ['attack.noFindings'],
+  network: ['network.noImports'], host: ['host.noImports'], devices: ['devices.empty'], attack: ['attack.noFindings'],
 };
 const EMPTY_DETAIL = {
-  files: ['files.noFindings'], network: ['network.noFindings'], devices: ['devices.noneCounted'],
+  files: ['files.noFindings'], network: ['network.noFindings'], host: ['host.noFindings'], devices: ['devices.noneCounted'],
   incidents: [], attack: [], indicators: [],
 };
 // How to open the first detail view on each page.
@@ -51,6 +51,7 @@ const DETAIL = {
   incidents: `document.querySelector('main tbody tr')`,
   files: `document.querySelector('main tbody tr')`,
   network: `document.querySelector('main tbody tr')`,
+  host: `document.querySelector('main tbody tr')`,
   devices: `document.querySelector('main tbody tr')`,
   attack: `[...document.querySelectorAll('main [aria-pressed]')].find(b => /\\d/.test(b.textContent))`,
 };
@@ -87,10 +88,12 @@ async function domChecks(page, where, lang, emptyKeys) {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const el = n.parentElement;
+      if (el?.closest('[translate=no]')) continue;  // engine codes and article titles are shown as they are
       if (!el || !el.offsetParent && getComputedStyle(el).position !== 'fixed') continue;
       const t = n.textContent.trim(); if (t) texts.push(t);
     }
     for (const el of document.querySelectorAll('[aria-label],[title],input[placeholder],textarea[placeholder]')) {
+      if (el.closest('[translate=no]')) continue;
       for (const a of ['aria-label', 'title', 'placeholder']) { const v = el.getAttribute(a); if (v) texts.push(v.trim()); }
     }
     let widest = null;

@@ -130,6 +130,20 @@ and keeps its Host/Origin, session-cookie and rate-limit checks. Errors use
 
 Analyst actions are recorded with actor `local-operator`; user accounts remain deferred.
 
+## Host imports (December 2026)
+
+Read-only, with the API key. Imports start only from `data/scripts/import_host.py`; nothing accepts an upload.
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /host/imports?limit=&offset=` | Import records, newest first: times, engine version, input-file SHA-256 and size, event counts, coverage per rule, findings by kind. |
+| `GET /host/imports/{id}` | One import with its Findings: kind, severity, confidence, window, event counts, `srv:` device and account references, ATT&CK, and for a Sigma match the rule's title, author, licence and source. 404 `not_found`. |
+| `GET /host/health` | `available`, `reasons` (`rules_missing`, `sigma_backend_unavailable`), a detail code, the shipped rules and how many can run. |
+
+Coverage states: `visible`, `partial` (the log is present but has none of the rule's
+events, or only the program starts Windows records at every boot),
+`not_visible` (could not run), `inactive` (the rule did not ship).
+
 ## Core v2 additions (November 2026)
 
 Design: [core v2](design/core-v2.md); LAN agent: [windows-agent-lan-v1](design/windows-agent-lan-v1.md).

@@ -1,0 +1,31 @@
+{
+ "schema": "network-cpu-v1",
+ "dns_events": 1000000,
+ "firewall_lines": 1000000,
+ "warmup_seconds": 195.9,
+ "runs_seconds": [
+  173.539,
+  80.435,
+  79.581,
+  79.257,
+  136.06
+ ],
+ "background_cpu_percent_before_each_run": [
+  5.8,
+  2.3,
+  5.6,
+  2.8,
+  7.4,
+  2.9
+ ],
+ "quiet_limit_percent": 15.0,
+ "distinct_firewall_lines": 436799,
+ "source": "first DNS events of the owner export; owner firewall lines repeated in order",
+ "timed": "parsing plus evaluation of every rule; model and list loading excluded",
+ "machine": {
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpus": 32,
+  "python": "3.12.10",
+  "system": "Windows 11"
+ }
+}

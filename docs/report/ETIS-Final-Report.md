@@ -91,7 +91,7 @@ Seven principles shaped every engine; each is enforced by code or tests, not onl
 | Privacy by design (PDPL 151/2020) | Keep only what is needed, pseudonymise people and devices   | Hash-only scan indicators, srv: device references, aggregates-only evaluation commits, retention jobs         |
 | Explainable verdicts              | Every alert names its reasons and what to do                | Reason codes, engine chips, bilingual recommended actions                                                     |
 | Frozen evaluation                 | Choose models and rules before seeing results               | selection_rule.md + FREEZE.json per engine; dated amendments; freeze tests                                    |
-| Arabic first                      | Arabic and English everywhere, right-to-left layout         | i18n parity check (703 keys), Arabic normalisation, RTL tests                                                 |
+| Arabic first                      | Arabic and English everywhere, right-to-left layout         | i18n parity check (904 keys), Arabic normalisation, RTL tests                                                 |
 | Accessible                        | Usable by keyboard and screen reader, readable contrast     | axe audit on every page, both languages and themes; reduced-motion support                                    |
 
 ### 3.1 Functional requirements
@@ -142,7 +142,7 @@ Each engine implements the same registry protocol (app/engines/registry.py), rep
 
 1.  **Single PC:** Install-ETIS.ps1 and Start-ETIS.ps1 start the backend on 127.0.0.1:8000 and the console on 127.0.0.1:5173.
 
-2.  **Office LAN:** Docker Compose runs the backend, PostgreSQL, the web proxy and nginx with TLS on port 8443; agents and phones on the LAN connect to it. Secrets live only in an ignored .env.
+2.  **Office LAN:** Docker Compose runs the backend, PostgreSQL, the web proxy and nginx with TLS on port 8443; agents and phones on the LAN connect to it. Secrets live only in an ignored .env. The stack was built and tested live on 22 December (section 9.1).
 
 ## 5. Detection engines
 
@@ -153,7 +153,7 @@ ETIS has five engines. The phishing engine decides the user-facing verdict; the 
 | phishing                                  | SMS, email text, URL, sender type | Rules + brand registry + offline blocklists + URL model + text model                                                                 | LOW / MEDIUM / HIGH verdict, reasons, advice, Findings |
 | phishing.payment_rules + email auth check | .eml headers and body             | SPF, DKIM, DMARC and ARC results; payment-detail-change and provider-claim rules                                                     | Findings (never changes the verdict)                   |
 | host.windows                              | Exported Windows event logs       | 12 native rules (H1–H4, H6–H13) and 544 Sigma candidates, evaluated in an in-memory SQLite table                                     | Findings with ATT&CK techniques                        |
-| network.windows                           | DNS-Client and firewall logs      | 9 rules (N1–N9): C2 IP list, indicator store, URL model on domains, DGA, beaconing, unusual ports, DNS tunnelling, rare destinations | Findings                                               |
+| network.windows                           | DNS-Client and firewall logs      | 9 rules designed (N1–N9), 5 ship: C2 IP list, indicator store, URL model on domains, DGA, DNS tunnelling | Findings                                               |
 | malware.files                             | PE files on disk                  | Layer a: hash lists; layer b: YARA (signature-base); layer c: static-feature model on EMBER2024 features                             | Findings per file                                      |
 
 ### 5.1 Phishing engine
@@ -174,9 +174,11 @@ The verdict is the highest supported tier. The scanner also accepts what the SMS
 
 Native rules target what most often hits Egyptian users and small offices: password guessing and spraying against RDP (H1, H2), new local or admin accounts (H3, H4), new services and scheduled tasks (H6, H7), cleared logs (H8), RDP from outside (H9), Defender disabled (H10), Office starting a shell (H11), shadow-copy deletion (H12) and run-as abuse (H13). Sigma candidates cover suspicious PowerShell (H5) and refine others. Combinations raise severity, never create new kinds.
 
+Only the 14 rules that passed the gates (section 8.5) run. Since 22 December `import_host.py` applies them to event logs the user exported, stores Findings with keyed device and account references, and shows them in the console with the coverage of every rule. A rule whose events Windows did not record is marked “little or no data” or “not visible”, never “nothing found”. An incident opens only when a Finding of medium severity or higher shares an address, link or file hash; a new administrator or a cleared log is shown as a Finding only.
+
 ### 5.3 Network engine
 
-The network engine works without packet capture: only logs Windows already keeps. Popular domains (Tranco top 100,000) are only an exclusion; nothing is marked safe. It reuses the frozen URL model on queried domains and the ETIS indicator store, so a phishing domain seen in an SMS and later queried by a PC joins the same incident.
+The network engine works without packet capture: only logs Windows already keeps. Popular domains (Tranco top 100,000) are only an exclusion; nothing is marked safe. Five of the eight candidate rules passed the gates and run: N1 (C2 IP list), N3 (indicator store), N4 (URL model on domains), N5 (DGA-like names) and N8 (DNS tunnelling). It reuses the frozen URL model on queried domains and the ETIS indicator store, so a phishing domain seen in an SMS and later queried by a PC joins the same incident.
 
 ### 5.4 Malware engine
 
@@ -193,13 +195,13 @@ ETIS turns 15 attack methods documented in Egypt into detection rules. Each rule
 | Text rule         | 9: bank, wallet, traffic fine, parcel, job, investment, WhatsApp code, prize, document share | intel.egypt finding beside a phishing finding                            |
 | Indicators        | Predator (12 domains), Egypt Post / Smishing Triad (3 domains, 58 IPs)                       | Blacklist match in /analyze; indicator-store match in the network engine |
 | Host rules + YARA | Ransomware (e.g. LockBit at Fawry, 2023)                                                     | Host rules H2, H4, H8, H9, H11, 8 Sigma rules, YARA                      |
-| Network rule      | HTTP traffic injection (AdHose)                                                              | Network engine (results 23 Dec)                                          |
+| Not covered       | HTTP traffic injection (AdHose)                                                              | None: Windows logs do not show web redirects, and rule N9 did not ship   |
 | GPS rule          | GNSS interference                                                                            | GPS track check (5.6)                                                    |
 | Not covered       | Pre-installed phone malware, DDoS                                                            | Nothing; stated, not claimed                                             |
 
 A text rule normalises Arabic (diacritics removed, alef, yaa and taa marbuta unified, Arabic digits mapped) and applies all/any regular expressions or a named function. The traffic-fine and parcel rules do not fire when every link goes to the official host (ppo.gov.eg). The intel.egypt finding (finding-v1, kind egypt_threat_pattern, severity low, single signal) is emitted only beside a phishing finding for the same scan, so a LOW scan never creates one. It copies that finding’s hash-only indicators, so both join one incident, and carries the matched rules’ ATT&CK techniques and a recommended action per rule. The verdict parity gate still passes: findings never change the /analyze result.
 
-The 73 published indicators (Citizen Lab 2023; DeXpose 2025) are stored de-fanged and imported into the blacklist as source egypt_intel by data/scripts/import_egypt_iocs.py. Because the indicator store also feeds the network engine, the import runs only after the network step 9 measurement.
+The 73 published indicators (Citizen Lab 2023; DeXpose 2025) are stored de-fanged and imported into the blacklist as source egypt_intel by data/scripts/import_egypt_iocs.py. Because the indicator store also feeds the network engine, the import had to wait for the network measurement of 23 December.
 
 On the 28,429 real Egyptian SMS of section 8.4 (21 December 2026, one run), the text rules matched none of the 25,105 legitimate messages (0.00%) and 257 of the 3,324 spam messages (7.73%), most of them fake job offers; per-rule counts are in evaluation/reports/2026-12-egypt-threat-landscape-v1/RESULTS.md.
 
@@ -229,7 +231,7 @@ A Manifest V3 extension for Chrome and Edge sends only the link the user chooses
 
 ### 6.4 Console and Egyptian redesign
 
-The React console has nine pages: Live analysis, Threat feed, Statistics, Incidents, File scans, Network (Windows), Devices, Indicator search and ATT&CK coverage. The December redesign gives it an Egyptian identity while keeping every accessibility check green:
+The React console has eleven pages: Live analysis, Threat feed, Statistics, Incidents, File scans, Network (Windows), Host (Windows), Devices, Indicator search, ATT&CK coverage and GPS check. The December redesign gives it an Egyptian identity while keeping every accessibility check green:
 
 - Papyrus cream, lapis, gold and terracotta palette; every text pair at or above 5.4:1 contrast.
 
@@ -257,7 +259,7 @@ Every engine was evaluated under a selection rule written and hashed before any 
 
 2.  Tests fail if the design text and the frozen copy differ, or if any pinned input changes.
 
-3.  A change after freezing is a dated amendment, approved by the owner, that states whether any result had been seen. Seven malware, five host and two network amendments were recorded this way.
+3.  A change after freezing is a dated amendment, approved by the owner, that states whether any result had been seen. Seven malware, five host and five network amendments were recorded this way.
 
 4.  Each rule fixes the candidates, the splits, the threshold rule, the gates every shipped item must pass and the tie-breakers. What fails a gate does not ship, and the report says so.
 
@@ -268,7 +270,7 @@ Every engine was evaluated under a selection rule written and hashed before any 
 | Phishing text | Two public corpora (Kaggle Arabic phishing; Salloum–Gaber bilingual), each held out in turn; 12 invented everyday probes         | Legitimate messages in those corpora                           | Genuine Egyptian SMS: none available (count 0)                         |
 | Phishing URL  | ETIS URL set; PhreshPhish (url, label, target, date, lang only)                                                                  | 91,260 PhreshPhish and 2,916 ETIS benign URLs                  | PhreshPhish official test used for thresholds only, never for training |
 | Host          | EVTX-ATTACK-SAMPLES, 277 samples split by content hash (136 development, 141 report)                                             | The owner’s own PC event logs                                  | Report half, measured once at the end                                  |
-| Network       | EVTX-ATTACK-SAMPLES network events; Feodo Tracker list                                                                           | The owner’s PC DNS-Client and firewall logs (30 Nov to 14 Dec) | —                                                                      |
+| Network       | EVTX-ATTACK-SAMPLES network events; Feodo Tracker list                                                                           | The owner’s PC DNS-Client and firewall logs (14 to 23 Dec; firewall from 19 Dec) | —                                                                      |
 | Malware       | EMBER2024 Win32, Win64 and .NET, weeks 1–44 train, 45–48 calibration, 49–52 validation (2.34 million files after de-duplication) | Every PE file on the owner’s PC                                | Weeks 53–64 and the challenge set                                      |
 
 ### 7.3 Owner-PC benign corpora
@@ -289,7 +291,7 @@ False alarms are measured on the owner’s own Windows PC, with consent, process
 
 ## 8. Results
 
-The phishing text and URL models ship with measured gains; the malware model passed its validation gates; the host, network and malware owner-PC steps are the last measurements, and anything that fails or does not finish ships nothing.
+The phishing text and URL models ship with measured gains; the malware model passed its validation gates; the host, network and malware owner-PC measurements are complete, and what failed does not ship.
 
 ### 8.1 Text model (26 Oct 2026)
 
@@ -347,7 +349,13 @@ Results (19 December 2026, one run, nothing tuned): the current policy flagged 4
 
 On 9 owner host-days (186,618 events), 12 native rules and 556 candidates were gated. Gate 4 first failed (CPU p95 65.3 s against 60 s) because the measurement overlapped a full test run, so amendment 5 allowed exactly one quiet-machine re-measurement. On 19 December that re-measurement gave a p95 of 28.787 s over 5 runs (background CPU 2–6%), and the unchanged gate script shipped 14 rules: 6 native (H2, H4, H7, H8, H9, H11) and 8 Sigma. 113 Sigma candidates never ship because their log sources are not visible on the owner PC. The report half of the samples has not been measured.
 
-### 8.6 Status of the final measurements
+### 8.6 Network engine
+
+The single benign export was measured on 23 December: 524,706 DNS records and 436,525 firewall records. Firewall logging had started only on 19 December, so both logs cover just **2 full device-days**, and the frozen limit was therefore 0 false alarms per rule. N6 (periodic connections, 5), N7 (unusual ports, 14) and N9 (rare first-seen destinations, 514) alerted on those days and do not ship. The owner had not labelled them; they were counted as false alarms, the strictest choice. N1, N3, N4, N5 and N8 had none and ship, with confidence capped at a single signal.
+
+This is weak evidence: 2 days of one PC, no attack sample for any rule, one address in the C2 list, and an empty indicator store, so N3 could not have alerted. Two amendments were needed on the day. Amendment 4 fixed a crash on DNS names with underscores before any result existed. Amendment 5 was approved **after** the speed gate had failed (slowest run 173.5 s against 120 s, with identical runs between 79 s and 174 s): it allowed one re-measurement on a prepared PC, which passed at 81.0 s. The cause of the slow runs was not proven.
+
+### 8.7 Status of the final measurements
 
 | Engine               | Ships today                                                       | Last step                                         | Result folder                                        |
 |----------------------|-------------------------------------------------------------------|---------------------------------------------------|------------------------------------------------------|
@@ -355,15 +363,17 @@ On 9 owner host-days (186,618 events), 12 native rules and 556 candidates were g
 | Phishing URL         | Yes: host/path LightGBM                                           | Done                                              | evaluation/reports/2026-10-v4                        |
 | Malware              | YARA: 5,175 rules. Model: no (gate 5, p95 1.47 s). Hash lists: no | Done (20 Dec, run 2 and step 11)                  | evaluation/reports/2026-11-malware-v1                |
 | Host                 | Yes: 14 rules (6 native, 8 Sigma)                                 | Done (19 Dec, gate 4 p95 28.8 s)                  | evaluation/reports/2026-11-host-v1/step9             |
-| Network              | Nothing yet                                                       | Export of the 14-day owner logs, labels, gates    | evaluation/reports/2026-11-network-windows-v1        |
-| Egypt detection pack | Yes: 9 text rules, 73 indicators (import after 23 Dec)            | Done (match rates on 28,429 real SMS)             | evaluation/reports/2026-12-egypt-threat-landscape-v1 |
+| Network              | Yes: 5 rules (N1, N3, N4, N5, N8), 1 list                         | Done (23 Dec, 2 device-days, gate 4 p95 81.0 s)   | evaluation/reports/2026-11-network-windows-v1/step9  |
+| Egypt detection pack | Yes: 9 text rules, 73 indicators (imported by the operator)       | Done (match rates on 28,429 real SMS)             | evaluation/reports/2026-12-egypt-threat-landscape-v1 |
 | GPS track check      | Yes: detection only                                               | Done (20 Dec)                                     | docs/design/gps-track-check-v1.md                    |
 
-This table is updated with the final figures once the owner-PC runs are committed.
+These are the final figures of version 1.
 
 ## 9. Testing and security assessment
 
 The 20 December release passes 2,918 backend tests (13 skipped for optional dependencies), 89 frontend unit tests, i18n parity, and the axe accessibility audit on every console page in Arabic and English, light and dark. The three freeze checks (host, network, malware) pass. A fresh-install test from a clean clone passed 2,777 tests with 37 skips (optional data and extras absent); it found two tests that failed without optional data, which were fixed to skip.
+
+After the host engine was connected on 22 December, the suite passes 2,877 backend tests on the development PC on 23 December, with the network rules included (29 skipped because optional packages or data were not installed there).
 
 ### 9.1 Test strategy
 
@@ -378,6 +388,8 @@ The 20 December release passes 2,918 backend tests (13 skipped for optional depe
 - **Accessibility tests** with Playwright and axe-core across all routes, languages and themes.
 
 - **End-to-end demo script** (docs/demo/DEMO-SCRIPT.md) covering install, scan, incident and agent flows in five minutes.
+
+- **Live Docker test** (22 December, invented data and temporary keys): 39 checks on the running LAN stack, covering PostgreSQL migrations, HTTPS, 11 scans equal to a local installation, a Windows agent that paired, sent Findings and was refused after revocation, and backup, refusal of a wrong key and restore. The first run failed, and eight deployment faults that offline contract tests had not found were fixed, one of them in the feed worker’s health check. The feed worker was tested with an invented feed; its real downloads and access from a second PC were not tested.
 
 ### 9.2 Security scan of ETIS itself
 
@@ -401,7 +413,7 @@ ETIS shows that a small team can build a useful, explainable, local threat intel
 
 ### 10.1 What worked
 
-- **Frozen selection** prevented quiet re-tuning and made every result reproducible from hashed inputs; it also forced honest “nothing ships” outcomes (host gate 4) instead of moved goal-posts.
+- **Frozen selection** prevented quiet re-tuning and made every result reproducible from hashed inputs; it also forced honest “nothing ships” outcomes (the first host and network speed gates) instead of moved goal-posts.
 
 - **One Finding format** let unrelated engines corroborate each other: a domain from an SMS and a DNS query from a PC join one incident.
 

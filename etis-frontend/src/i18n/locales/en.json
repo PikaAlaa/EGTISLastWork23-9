@@ -16,6 +16,7 @@
     "attack": "ATT&CK coverage",
     "files": "File scans",
     "network": "Network (Windows)",
+    "host": "Host (Windows)",
     "gps": "GPS check"
   },
   "scan": {
@@ -139,7 +140,14 @@
       "beaconing": "Beaconing",
       "unusual_port": "Unusual port",
       "dns_tunnelling_signs": "DNS tunnelling signs",
-      "rare_destination": "Rare destination"
+      "rare_destination": "Rare destination",
+      "password_spraying": "Password spraying",
+      "new_local_admin": "Added to local Administrators",
+      "new_scheduled_task": "New scheduled task",
+      "audit_log_tampering": "Audit log cleared or auditing disabled",
+      "outside_rdp_logon": "RDP logon from outside",
+      "office_spawned_shell": "Office starts a shell",
+      "sigma_rule_match": "Sigma rule match"
     },
     "type": {
       "domain": "Domain",
@@ -157,7 +165,10 @@
       "contact_email": "Contact email",
       "remote_endpoint": "Remote endpoint",
       "resolved_name": "Resolved name",
-      "connecting_process": "Connecting process"
+      "connecting_process": "Connecting process",
+      "executed_file": "Executed file",
+      "download_host": "Download host",
+      "download_url": "Download link"
     },
     "sourceKind": {
       "scan": "Scan",
@@ -612,6 +623,110 @@
       "privacy": "Exported DNS and firewall logs are personal data (browsing history). Keep them private and never share them."
     }
   },
+  "host": {
+    "intro": "Results of Windows event log imports from this PC, run with data/scripts/import_host.py. ETIS reads exported logs only: it never reads the live log, changes a setting or contacts any address, and never stores or shows a user name, computer name, address, command or path.",
+    "imports": "Host imports",
+    "started": "Imported",
+    "span": "Period covered",
+    "eventCount": "Events read",
+    "findings": "Findings",
+    "none": "None",
+    "previous": "Previous",
+    "next": "Next",
+    "range": "{{from}}–{{to}} of {{total}}",
+    "noImports": "No host imports yet. Imports are started only from the local command:",
+    "importTitle": "Import #{{id}}",
+    "engineVersion": "Engine version",
+    "files": "Input files",
+    "fileEvents": "{{n}} events",
+    "noFindings": "No shipped rule alerted in this import.",
+    "coverage": "Coverage",
+    "coverageNote": "A rule that is not visible could not run, and \"little or no data\" can mean Windows was not recording the events it needs. Both mean \"unknown\", never \"nothing found\".",
+    "window": "Window",
+    "events": "Events",
+    "device": "Device (keyed reference)",
+    "account": "Account (keyed reference)",
+    "processes": "Program started by Office",
+    "recordIds": "Event record numbers in your file",
+    "sourceLocality": "Source",
+    "locality": {
+      "local": "Local network",
+      "outside": "Outside the local network",
+      "unknown": "Unknown"
+    },
+    "sigmaRule": "Sigma rule",
+    "sigmaAuthor": "author",
+    "sigmaLicence": "licence",
+    "sigmaSource": "rule source",
+    "unvalidated": "Not validated on samples",
+    "openIncident": "Open incident #{{id}}",
+    "noIncident": "No incident opened (low severity, or no address, link or file to connect it by)",
+    "health": {
+      "available": "Host (Windows) engine available: {{running}} of {{total}} shipped rules can run.",
+      "unavailable": "Host (Windows) engine unavailable: no verified shipped-rule manifest. It will not import or emit findings.",
+      "rules_missing": "Shipped rules missing",
+      "sigma_backend_unavailable": "Sigma rules cannot run"
+    },
+    "detail": {
+      "shipped_manifest_missing": "No shipped-rule manifest",
+      "shipped_manifest_invalid": "Shipped-rule manifest invalid",
+      "shipped_rule_constants_mismatch": "Shipped rule constants differ from the code",
+      "selection_rule_mismatch": "Frozen selection rule does not match",
+      "technique_manifest_mismatch": "Frozen technique manifest does not match",
+      "freeze_missing": "Freeze record missing",
+      "freeze_mismatch": "Freeze record does not match",
+      "sigma_rules_missing": "Pinned Sigma package not installed",
+      "sigma_rules_hash_mismatch": "Sigma package differs from the pinned one",
+      "attack_catalogue_not_installed": "Pinned ATT&CK catalogue not installed",
+      "attack_catalogue_hash_mismatch": "ATT&CK catalogue differs from the pinned one",
+      "shipped_sigma_rule_mismatch": "A Sigma rule differs from the measured one",
+      "sigma_load_failed": "Sigma rules could not be loaded"
+    },
+    "detection": {
+      "H2": "Password spraying",
+      "H4": "Added to local Administrators",
+      "H7": "New scheduled task",
+      "H8": "Audit log cleared or auditing disabled",
+      "H9": "RDP logon from outside",
+      "H11": "Office starts a shell",
+      "sigma": "Sigma"
+    },
+    "sigmaTitle": {
+      "48a61b29-389f-4032-b317-b30de6b95314": "Port forwarding with Plink",
+      "51e33403-2a37-4d66-a574-1fda1782cc31": "RDP logon from this PC to itself",
+      "5bed80b6-b3e8-428e-a3ae-d3c757589e41": "RDP reverse tunnel",
+      "614cf376-6651-47c4-9dcc-6b9527f749f4": "Suspicious scheduled task change",
+      "ca8b77a9-d499-4095-b793-5d5f330d450e": "PowerShell asks for credentials",
+      "cea72823-df4d-4567-950c-0b579eaf0846": "Script host dropper",
+      "d99b79d2-0a6f-4f46-ad8b-260b6e17f982": "Security log cleared",
+      "ed5d72a6-f8f4-479d-ba79-02f6a80d7471": "Unusual use of mshta"
+    },
+    "state": {
+      "visible": "visible",
+      "partial": "little or no data",
+      "not_visible": "not visible"
+    },
+    "reason": {
+      "password_spraying": "One source failed on many accounts",
+      "local_admin_added": "Account added to local Administrators",
+      "scheduled_task_created": "Scheduled task created",
+      "audit_log_cleared": "Event log cleared",
+      "audit_policy_disabled": "Security auditing turned off",
+      "rdp_logon_from_outside": "Remote desktop logon from outside",
+      "office_child_shell": "Office started a shell or script host",
+      "sigma_rule_match": "Sigma rule matched"
+    },
+    "help": {
+      "title": "How to supply logs (owner actions)",
+      "ownerOnly": "Exporting the Security log needs administrator rights and is always your own decision; ETIS never does it. Commands are shown as text only.",
+      "security": "Security log (logons, administrators, audit changes):",
+      "system": "System log:",
+      "powershell": "PowerShell log:",
+      "sysmon": "Sysmon (optional): only if you already installed it. Without it, or without process-creation auditing, the Office rule cannot run.",
+      "import": "Then import the exported files:",
+      "privacy": "Exported event logs are personal data (accounts, logons, commands). Keep them private and never share them."
+    }
+  },
   "mascot": {
     "state": {
       "idle": "ETIS bot: on watch",
@@ -945,7 +1060,6 @@
     "statusValue": {
       "active": "Active",
       "after_import": "After IOC import",
-      "pending": "Results due 23 Dec",
       "not_covered": "Not covered"
     },
     "packVersion": "Catalog {{catalog}} · IOC pack {{iocs}}"

@@ -183,6 +183,12 @@ function steps(lang) {
         await page.clickWhere(`document.querySelector('main tbody tr')`, { settle: 1200 });
         await smoothScroll(page, 650);
       } },
+    { page: 'host', say: T('The host engine reads exported Windows event logs with 14 rules, and says which rules could not run.',
+      'محرك الجهاز المضيف يقرأ سجلات أحداث ويندوز المصدَّرة بـ14 قاعدة، ويوضح القواعد التي تعذّر تشغيلها.'),
+      run: async (page) => {
+        await page.clickWhere(`document.querySelector('main tbody tr')`, { settle: 1200 });
+        await smoothScroll(page, 650);
+      } },
     { page: 'indicators', say: T('Indicators are always shown de-fanged, and the lookup accepts the de-fanged form.',
       'تُعرض المؤشرات دائمًا بصيغة معطّلة، ويقبل البحث هذه الصيغة.'),
       run: async (page) => {

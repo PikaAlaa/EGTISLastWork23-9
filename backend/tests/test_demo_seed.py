@@ -88,7 +88,7 @@ def test_cli_refuses_an_existing_demo_file_without_reset(tmp_path):
 # ---------------------------------------------------------------- full build (slow: two builds)
 
 TABLES = ('scan_requests', 'findings', 'incidents', 'indicators', 'community_reports', 'blacklist_entries',
-          'devices', 'finding_devices', 'malware_scans', 'network_windows_imports', 'campaigns')
+          'devices', 'finding_devices', 'malware_scans', 'network_windows_imports', 'host_imports', 'campaigns')
 
 
 def counts(db: Path) -> dict:
@@ -120,6 +120,16 @@ def test_build_covers_every_verdict_language_and_risk_band(built):
         assert 'hmac:' not in stored.replace('"path_ref": "hmac:', '')  # device/account refs are srv: only
         techniques = {r[0] for r in conn.execute('select technique_id from finding_attack')}
         assert {'T1204.002', 'T1571', 'T1071.004'} <= techniques
+        # Only rules that ship may appear, with the confidence the engine would give them.
+        shipped = {e['id']: e for e in json.loads((ROOT / 'evaluation/reports/2026-11-host-v1/step9/shipped_manifest.json')
+                                                  .read_text(encoding='utf-8'))['native_rules']}
+        host = [(json.loads(e)['details'], c) for e, c in conn.execute(
+            "select evidence, confidence from findings where engine_name = 'host.windows'")]
+        assert {d['detection'] for d, _ in host} == {'H4', 'H7', 'H8', 'H9', 'H11'} and set(shipped) >= {'H4', 'H7', 'H8'}
+        for details, confidence in host:
+            assert details['detection'] in shipped
+            if details['rule_validation'] == 'unvalidated_on_samples':
+                assert confidence == 'single_signal'
 
 
 def test_every_console_endpoint_is_non_empty(built):

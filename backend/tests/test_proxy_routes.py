@@ -6,6 +6,7 @@ import http.client
 import http.server
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -169,9 +170,18 @@ def test_revoke_is_forwarded_with_the_server_key_and_no_browser_credentials(prox
     assert forwarded['path'] == '/devices/12/revoke' and forwarded['key'] == KEY
 
 
+def test_every_console_page_can_be_opened_directly():
+    # A page in the navigation but not in SPA_PATHS works by click and returns 404 on refresh.
+    navigation = (ROOT / 'etis-frontend/src/navigation.ts').read_text(encoding='utf-8')
+    pages = re.findall(r"\['([a-z]+)', \w+\]", navigation)
+    routes = (ROOT / 'etis-frontend/proxy-routes.mjs').read_text(encoding='utf-8')
+    served = set(re.findall(r"'(/[a-z]*)'", routes.split('SPA_PATHS', 1)[1]))
+    assert 'gps' in pages and {f'/{page}' for page in pages} <= served
+
+
 def test_console_paths_serve_the_single_page_app(proxy):
     if not (ROOT / 'etis-frontend/dist/index.html').is_file():
         pytest.skip('frontend not built yet')
-    for path in ('/incidents', '/indicators', '/attack', '/scan', '/files', '/network', '/devices'):
+    for path in ('/incidents', '/indicators', '/attack', '/scan', '/files', '/network', '/devices', '/gps'):
         status, text = call(proxy, 'GET', path)
         assert status == 200 and '<div id="root">' in text

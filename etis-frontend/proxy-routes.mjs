@@ -28,6 +28,10 @@ const ROUTES = [
   [/^\/api\/network\/windows\/imports$/, ['GET']],
   [/^\/api\/network\/windows\/imports\/\d{1,10}$/, ['GET']],
   [/^\/api\/network\/windows\/health$/, ['GET']],
+  // host.windows imports (design host-engine-v1 §6.7): read-only; imports start only from the local command.
+  [/^\/api\/host\/imports$/, ['GET']],
+  [/^\/api\/host\/imports\/\d{1,10}$/, ['GET']],
+  [/^\/api\/host\/health$/, ['GET']],
   // Browser extension operator pairing controls (design browser-extension-v1 §2.3, §9 #2); /pair and /check stay direct loopback only.
   [/^\/api\/extension\/v1\/status$/, ['GET']],
   [/^\/api\/extension\/v1\/pairing-secret$/, ['POST']],
@@ -53,4 +57,4 @@ export function routeDecision(pathname, method) {
 }
 
 export const BODY_METHODS = new Set(['POST', 'PATCH']);
-export const SPA_PATHS = new Set(['/', '/scan', '/threats', '/stats', '/incidents', '/indicators', '/attack', '/files', '/network', '/devices']);
+export const SPA_PATHS = new Set(['/', '/scan', '/threats', '/stats', '/incidents', '/indicators', '/attack', '/files', '/network', '/host', '/devices', '/gps']);

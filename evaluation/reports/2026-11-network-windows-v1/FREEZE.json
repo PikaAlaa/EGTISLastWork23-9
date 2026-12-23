@@ -143,6 +143,36 @@
    "previous_selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
    "selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
    "measurements_before_amendment": "none"
+  },
+  {
+   "amendment": 4,
+   "date": "2026-12-23",
+   "section": "4.11.5",
+   "file": "amendment-4.md",
+   "file_sha256": "0e20897ecd48b81cb3d4315cdc61e5206e5c30688f582aa5860eda10af750a0a",
+   "summary": "a DNS name that is not a valid web host (for example with an underscore) is not scored by N4 instead of stopping the measurement; the first attempt of 23 December stopped on it without writing or showing any result; no rule text, gate, constant or threshold changes",
+   "approved_by": "owner",
+   "previous_selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "inputs": {
+    "backend/app/engines/network_windows/engine.py": {
+     "previous_sha256_lf": "e80dbe68824ddb94919f439ed142b33c9fe0b2eb26489542c00b77d867d45726",
+     "sha256_lf": "e658042002d80cc66ad94b231e03cca1d8111895d7b3c6386bd7b696682fa2b9"
+    }
+   },
+   "measurements_before_amendment": "none"
+  },
+  {
+   "amendment": 5,
+   "date": "2026-12-23",
+   "section": "4.6.4",
+   "file": "amendment-5.md",
+   "file_sha256": "b481a361754878dae73e8facb5f2d22b4b885aceeafac983a6edf373238c1003",
+   "summary": "after gate 4 failed (p95 173.539 s against 120 s, with two of five identical runs about twice as slow), exactly one re-measurement of gate 4 on a prepared computer; its result is final and both results are reported; no rule text, gate, limit, input or code of the engine changes",
+   "approved_by": "owner",
+   "previous_selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "selection_rule_sha256": "16cd3669f84b151754f2118db3e5dc82db4253ca74040868684242f3c70e8c78",
+   "measurements_before_amendment": "benign counts of 23 December 2026 (labels pending), development half, and the first gate 4 result"
   }
  ]
 }

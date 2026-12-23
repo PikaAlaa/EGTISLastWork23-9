@@ -14,6 +14,10 @@ SHARED_HOSTING_DOMAINS = {
     'flowcode.com', 'qrco.de', 'q-r.to', 'did.li', 'hsforms.com', 'adobe.com',
 }
 
+# Hand-imported reference packs. They keep their own expiry (feeds.EXPIRY_DAYS) instead of the refreshed-feed
+# age limit, and an old pack is reported as stale without making the refreshed feeds unavailable.
+REFERENCE_PACKS = {'egypt_intel'}
+
 def blacklist_health(db):
     count, latest = db.query(func.count(BlacklistEntry.id), func.max(BlacklistEntry.last_seen)).filter(BlacklistEntry.is_active.is_(True)).one()
     if not count:
@@ -23,12 +27,16 @@ def blacklist_health(db):
     from app.services.feeds import EXPIRY_DAYS
     for snapshot in snapshots:
         if snapshot.source not in sources:
-            max_age = min(settings.blacklist_max_age_days, EXPIRY_DAYS.get(snapshot.source,30))
+            max_age = EXPIRY_DAYS.get(snapshot.source,30)
+            if snapshot.source not in REFERENCE_PACKS:
+                max_age = min(settings.blacklist_max_age_days, max_age)
             sources[snapshot.source] = {'last_seen':str(snapshot.captured_at.date()),
                 'stale':snapshot.captured_at.date() < date.today()-timedelta(days=max_age)}
     missing=[source for source in settings.required_feeds if source not in sources]
     for source in missing:sources[source]={'last_seen':None,'stale':True,'missing':True}
-    stale = any(s['stale'] for s in sources.values()) if sources else latest < date.today()-timedelta(days=settings.blacklist_max_age_days)
+    # Only a blacklist made up of packs alone is judged by the packs.
+    judged = {n:s for n,s in sources.items() if n not in REFERENCE_PACKS} or sources
+    stale = any(s['stale'] for s in judged.values()) if judged else latest < date.today()-timedelta(days=settings.blacklist_max_age_days)
     return {'available': not stale, 'reason': 'blacklist_missing_source' if missing else 'blacklist_stale' if stale else None, 'count': count, 'last_seen': str(latest),'sources':sources}
 
 def calculate_blacklist_reputation_score(url, db):

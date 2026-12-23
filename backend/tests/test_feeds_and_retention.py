@@ -42,6 +42,23 @@ def test_fresh_source_does_not_hide_stale_source(db):
     health=blacklist_health(db)
     assert not health['available'];assert health['sources']['phishtank']['stale']
 
+@pytest.mark.parametrize('days,pack_stale',[(31,False),(364,False),(366,True)])
+def test_old_egypt_pack_never_disables_fresh_feeds(db,days,pack_stale):
+    from app.engines.threat_intel.blacklist_lookup import blacklist_health
+    activate_snapshot(db,'egypt_intel',['http://pack.example/'],captured_at=datetime.now()-timedelta(days=days))
+    activate_snapshot(db,'phishtank',['https://fresh-a.example/'])
+    activate_snapshot(db,'openphish',['https://fresh-b.example/'])
+    health=blacklist_health(db)
+    assert health['available'] and health['reason'] is None
+    assert health['sources']['egypt_intel']['stale'] is pack_stale
+    assert db.query(BlacklistEntry).filter_by(domain='pack.example').one().is_active is not pack_stale
+
+def test_fresh_egypt_pack_does_not_hide_stale_feed(db):
+    from app.engines.threat_intel.blacklist_lookup import blacklist_health
+    activate_snapshot(db,'phishtank',['https://old-feed.example/'],captured_at=datetime.now()-timedelta(days=31))
+    activate_snapshot(db,'egypt_intel',['http://pack.example/'])
+    assert blacklist_health(db)['reason']=='blacklist_stale'
+
 def test_rollback_keeps_other_source_evidence(db):
     first=activate_snapshot(db,'openphish',['https://original.example/'])
     activate_snapshot(db,'openphish',['https://both.example/'])

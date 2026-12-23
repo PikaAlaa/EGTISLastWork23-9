@@ -133,11 +133,9 @@ def load_catalogue(path: str | Path = CATALOGUE_PATH) -> Catalogue:
 
 
 def engine_reason_codes() -> dict[str, frozenset[str]]:
-    """Reason codes each Finding-emitting engine can put in `evidence.reasons` (§2.2).
-
-    `host.windows` joins when it emits Findings; its entries are written in that step.
-    """
+    """Reason codes each Finding-emitting engine can put in `evidence.reasons` (§2.2)."""
     from app.engines import egypt_threats, email_headers, payment_rules, phishing_findings, provider_claims
+    from app.engines.host import engine as host_engine
     from app.engines.malware import engine as malware_engine
     from app.engines.network_windows import detections
     return {
@@ -146,6 +144,7 @@ def engine_reason_codes() -> dict[str, frozenset[str]]:
         'phishing.email_headers': email_headers.REASON_CODES,
         'phishing.payment_rules': payment_rules.REASON_CODES,
         'malware.files': malware_engine.REASON_CODES,
+        'host.windows': host_engine.REASON_CODES,
         'intel.egypt': egypt_threats.REASON_CODES,
         'network.windows': frozenset(code for codes in detections.REASONS.values() for code in codes),
     }

@@ -58,10 +58,11 @@ Built by `scripts/demo_seed.py` through the same code the product uses:
 | Threat feed | `feeds.activate_snapshot('manual')`, `sync_feed_indicators` | six invented phishing URLs (the analyst-entered "manual" feed) |
 | Indicators | scans, feed, `review_community_report` | indicators and five community reports (pending, confirmed, rejected) |
 | Incidents | `record_findings` correlation, `transition_incident`, `add_incident_note`, campaigns | phishing, host, malware and network incidents; one under investigation with notes, one resolved, one campaign, one campaign suggestion from a shared reply address |
-| ATT&CK | Findings' technique mappings | e.g. T1204.002, T1059.001, T1490, T1098.007, T1571, T1568.002, T1071.004, T1027.002 |
+| ATT&CK | Findings' technique mappings | e.g. T1204.002, T1059.001, T1685.005, T1098.007, T1571, T1568.002, T1071.004, T1027.002 |
 | Devices | `agent_devices.create_invite`/`pair`/`ingest_batch` | four invented PCs `demo-pc-a`…`d` (shown only as `srv:` references), one in each device-risk band: high, elevated, low, none |
 | File scans | a `malware_scans` record shaped as `scan_files.py` writes it, `attach_device_ref`, `record_findings` | a hash-list + YARA hit and a packed-loader YARA hit on `demo-pc-a` |
 | Network | a `network_windows_imports` record shaped as `import_network_windows.py` writes it | DNS tunnelling signs on `demo-pc-a`; agent batches add known-bad destination, beaconing, unusual port, DGA-like names |
+| Host | a `host_imports` record shaped as `import_host.py` writes it | a remote-desktop logon from outside and a new scheduled task on `demo-pc-a`; agent batches add Office starting a shell, a cleared security log and a new administrator. Only shipped rules appear |
 
 Check it without starting anything:
 

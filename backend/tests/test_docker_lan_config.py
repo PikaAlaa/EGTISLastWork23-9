@@ -17,17 +17,11 @@ COMPOSE_FILE = ROOT / "compose.yaml"
 NGINX_CONF = ROOT / "docker" / "nginx-lan.conf"
 
 PINNED_FROM_RE = re.compile(
-    r"^FROM\s+([a-z0-9._/-]+):([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[a-z0-9._-]+)?)@sha256:([0-9a-f]{64}|TO_VERIFY_[a-z0-9_]+)(?:\s+AS\s+[a-zA-Z0-9_-]+)?$"
+    r"^FROM\s+([a-z0-9._/-]+):([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[a-z0-9._-]+)?)@sha256:([0-9a-f]{64})(?:\s+AS\s+[a-zA-Z0-9_-]+)?$"
 )
 PINNED_IMAGE_RE = re.compile(
-    r"^([a-z0-9._/-]+):([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[a-z0-9._-]+)?)@sha256:([0-9a-f]{64}|TO_VERIFY_[a-z0-9_]+)$"
+    r"^([a-z0-9._/-]+):([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[a-z0-9._-]+)?)@sha256:([0-9a-f]{64})$"
 )
-EXPECTED_TO_VERIFY_PLACEHOLDERS = {
-    "TO_VERIFY_python",
-    "TO_VERIFY_node",
-    "TO_VERIFY_postgres",
-    "TO_VERIFY_nginx_unprivileged",
-}
 FORBIDDEN_COPY_TOKENS = (
     ".env",
     "ml/models",
@@ -97,49 +91,45 @@ def _load_compose() -> dict:
 
 
 @pytest.mark.parametrize("dockerfile_path", [BACKEND_DOCKERFILE, FRONTEND_DOCKERFILE])
-def test_dockerfile_from_instructions_pin_exact_version_and_digest_or_to_verify(dockerfile_path: Path) -> None:
+def test_dockerfile_from_instructions_pin_exact_version_and_digest(dockerfile_path: Path) -> None:
     lines = _logical_dockerfile_lines(dockerfile_path)
     from_lines = [line for line in lines if line.upper().startswith("FROM ")]
     assert from_lines, f"No FROM instructions found in {dockerfile_path}"
     for line in from_lines:
         match = PINNED_FROM_RE.match(line)
         assert match is not None, (
-            f"FROM instruction in {dockerfile_path.name} must pin exact tag and @sha256:(<64 hex>|TO_VERIFY_*): {line}"
+            f"FROM instruction in {dockerfile_path.name} must pin exact tag and @sha256:<64 hex>: {line}"
         )
         version_tag = match.group(2)
         assert "latest" not in version_tag.lower()
 
 
-def test_all_image_digests_are_valid_hex_or_to_verify_and_list_step5_blockers() -> None:
-    """Reject malformed/invented digests and enumerate all TO_VERIFY_* placeholders blocking step 5."""
-    to_verify_entries: list[str] = []
+def test_backend_image_has_the_openmp_runtime_and_checks_the_model_libraries() -> None:
+    lines = "\n".join(_logical_dockerfile_lines(BACKEND_DOCKERFILE))
+    assert "libgomp1" in lines and 'python -c "import lightgbm, sklearn, psycopg2"' in lines
 
-    for dockerfile_path in (BACKEND_DOCKERFILE, FRONTEND_DOCKERFILE):
-        for line in _logical_dockerfile_lines(dockerfile_path):
-            if line.upper().startswith("FROM "):
-                match = PINNED_FROM_RE.match(line)
-                assert match is not None, f"Invalid FROM digest in {dockerfile_path}: {line}"
-                digest = match.group(3)
-                assert re.fullmatch(r"[0-9a-f]{64}|TO_VERIFY_[a-z0-9_]+", digest)
-                if digest.startswith("TO_VERIFY_"):
-                    to_verify_entries.append(f"{dockerfile_path.name}: {match.group(1)}:{match.group(2)}@sha256:{digest}")
 
-    spec = _load_compose()
-    for svc_name, svc in spec["services"].items():
-        if "build" in svc:
-            continue
-        image = svc.get("image", "")
-        match = PINNED_IMAGE_RE.match(image)
-        assert match is not None, f"Invalid external image digest on service {svc_name}: {image}"
-        digest = match.group(3)
-        assert re.fullmatch(r"[0-9a-f]{64}|TO_VERIFY_[a-z0-9_]+", digest)
-        if digest.startswith("TO_VERIFY_"):
-            to_verify_entries.append(f"compose.yaml ({svc_name}): {image}")
+def test_worker_health_check_looks_at_the_worker_process() -> None:
+    # A command run by Docker inside a container has parent process 0, so a parent-process check never passes.
+    check = " ".join(_load_compose()["services"]["worker"]["healthcheck"]["test"])
+    assert "/proc/1/cmdline" in check and "getppid" not in check
 
-    found_placeholders = {entry.split("@sha256:", 1)[1] for entry in to_verify_entries}
-    assert found_placeholders == EXPECTED_TO_VERIFY_PLACEHOLDERS, (
-        f"Step 5 TO_VERIFY digest placeholders mismatch: {to_verify_entries}"
-    )
+
+def test_no_image_digest_placeholder_is_left() -> None:
+    for path in (BACKEND_DOCKERFILE, FRONTEND_DOCKERFILE, COMPOSE_FILE):
+        assert "TO_VERIFY" not in path.read_text(encoding="utf-8"), path.name
+
+
+def test_every_retention_setting_reaches_the_services_that_use_it() -> None:
+    services = _load_compose()["services"]
+    example = (ROOT / ".env.example").read_text(encoding="utf-8")
+    for engine in ("MALWARE", "NETWORK", "HOST"):
+        name = f"ETIS_{engine}_RETENTION_DAYS"
+        assert f"{name}=30" in example
+        for service in ("api", "worker"):
+            assert services[service]["environment"][name] == f"${{{name}:-30}}", (service, name)
+    for name in ("ETIS_AGENT_PRIMARY_CERT_SHA256", "ETIS_AGENT_NEXT_CERT_SHA256"):    # the pairing invitation's pins
+        assert services["api"]["environment"][name] == f"${{{name}:-}}" and f"{name}=" in example
 
 
 @pytest.mark.parametrize("dockerfile_path", [BACKEND_DOCKERFILE, FRONTEND_DOCKERFILE])
@@ -232,7 +222,7 @@ def test_frontend_dockerignore_excludes_secrets_and_build_outputs() -> None:
         )
 
 
-def test_compose_external_images_pin_exact_version_and_digest_or_to_verify() -> None:
+def test_compose_external_images_pin_exact_version_and_digest() -> None:
     spec = _load_compose()
     services = spec["services"]
     for name in ("database", "reverse-proxy"):
@@ -328,7 +318,22 @@ def test_compose_database_named_volume_and_ro_bind_mounts() -> None:
             assert mount.endswith(":ro"), f"Bind mount on {name} must be read-only (:ro): {mount}"
 
     api_mounts = services["api"]["volumes"]
-    assert "./data/external/public_suffix_list.dat:/app/data/external/public_suffix_list.dat:ro" in api_mounts
+    assert ("./evaluation/reports/2026-10-v3/public_suffix_list.dat:"
+            "/app/evaluation/reports/2026-10-v3/public_suffix_list.dat:ro") in api_mounts
+    # Files the scanner reads from outside backend/ (the image holds code only). Without the trusted list no model
+    # loads; without the keyword lists results differ from a normal installation.
+    from app.core import detection_signals, sender_claims
+    from app.engines import artifact_integrity, url_model
+    for path in (artifact_integrity.TRUSTED_FILE, url_model.ARTIFACT, url_model.PSL, detection_signals.KEYWORD_FILE,
+                 sender_claims.KEYWORDS):
+        name = path.relative_to(ROOT).as_posix()
+        assert f"./{name}:/app/{name}:ro" in api_mounts, name
+    # Docker creates an empty directory for a missing file, so every mounted project file must be in the repository.
+    for name in ("migrate", "api", "reverse-proxy"):
+        for mount in services[name].get("volumes", []):
+            source = mount.split(":", 1)[0]
+            if not source.startswith(("./var/certs/", "./data/external/attack")):
+                assert (ROOT / source).is_file(), source
     assert "./ml/models/deployed_char.joblib:/app/ml/models/deployed_char.joblib:ro" in api_mounts
     assert "./ml/models/url_host_v3.joblib:/app/ml/models/url_host_v3.joblib:ro" in api_mounts
 

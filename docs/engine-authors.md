@@ -4,7 +4,7 @@ This guide is for team members adding a network, malware or host engine to ETIS.
 The contract is defined in [the core v1 design](design/core-v1.md) §1 and §8, extended by
 [core v2](design/core-v2.md) §2–§4, and implemented in `backend/app/engines/registry.py`.
 
-Engines that emit Findings today (checked 30 November 2026):
+Engines that emit Findings today (checked 22 December 2026):
 
 | Engine | Domain | Registered | Findings come from |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ Engines that emit Findings today (checked 30 November 2026):
 | `phishing.email_headers`, `phishing.payment_rules` | phishing | not registered | `python -m app.services.mail_import` (local review) |
 | `malware.files` | malware | by `engine.register()`, never at import | `data/scripts/scan_files.py`; LAN agent batches |
 | `network.windows` | network | by `engine.register()`, never at import | `data/scripts/import_network_windows.py`; LAN agent batches |
-| `host.windows` | host | no engine object yet; building blocks in `app/engines/host/` | LAN agent batches only |
+| `host.windows` | host | by `engine.register()`, never at import | `data/scripts/import_host.py`; LAN agent batches |
 
 ## Rules
 
