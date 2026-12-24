@@ -6,6 +6,7 @@ import { explainVerdict } from '../api/explainVerdict';
 import { VERDICT_STYLE } from '../theme/verdictPalette';
 
 import { VerdictChip } from './VerdictChip';
+import { FourSteps } from './FourSteps';
 import { SenderChecks } from './SenderChecks';
 import { EgyptThreatMatches } from './EgyptThreatMatches';
 
@@ -22,6 +23,7 @@ export function VerdictCard({ result, mascot }: { result: AnalyzeResponse; masco
    {t('scan.incompleteDetail')}
    <Box component="ul" sx={{mb:0}}>{result.checks_unavailable.map(code=><li key={code}>{t(`reason.${code}`)}</li>)}</Box>
   </Alert>}
+  <FourSteps result={result} />
   {!!result.sender_checks?.length && <SenderChecks checks={result.sender_checks} />}
   {!!result.egypt_threats?.length && <EgyptThreatMatches matches={result.egypt_threats} />}
   <Box sx={{mt:5}}>

@@ -18,6 +18,8 @@ export interface AnalyzeResponse {
   sender_checks?: SenderCheck[];
   /** Explanation only: documented Egyptian scam methods the message resembles (backend/app/engines/egypt_threats.py). */
   egypt_threats?: EgyptThreatMatch[];
+  /** Explanation only: details the message asks for; null when no text was given (backend/app/engines/requested_details.py). */
+  requested_details?: string[] | null;
 }
 export interface SenderCheck { code: string; tone: 'reassuring' | 'warning'; brands?: string[] }
 // ---- GET /threats ----

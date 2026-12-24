@@ -988,6 +988,27 @@
     "revokeDone": "The device was revoked.",
     "revokeFailed": "The device could not be revoked. Try again."
   },
+  "fourSteps": {
+    "heading": "The 4 steps of a phishing attack",
+    "note": "These lines show what ETIS checked. They do not change the result above.",
+    "step1": "1. The message asks for your details",
+    "step2": "2. The link is suspicious",
+    "step3": "3. The page asks for your details",
+    "step4": "4. You are about to type your details",
+    "warning": "Warning",
+    "clear": "Nothing found",
+    "notChecked": "Not checked",
+    "asksFor": "It asks for: {{items}}. Do not send or enter them.",
+    "useExtension": "ETIS never opens links. Use the ETIS browser extension on the page.",
+    "details": {
+      "password": "password",
+      "card_number": "card number",
+      "card_cvv": "card security code (CVV)",
+      "card_pin": "card or wallet PIN",
+      "one_time_code": "verification code",
+      "national_id": "national ID number"
+    }
+  },
   "senderChecks": {
     "heading": "Sender checks",
     "note": "Extra evidence only. These checks do not change the verdict, and a sender name can be faked.",

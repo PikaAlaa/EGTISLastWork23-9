@@ -10,6 +10,7 @@ from app.core.security import verify_api_key
 from app.core.rate_limit import limiter
 from app.engines.risk_scoring import calculate_final_risk_score
 from app.engines.phishing_findings import phishing_findings
+from app.engines.requested_details import requested_details
 from app.engines.sender_checks import sender_checks
 from app.engines.egypt_threats import egypt_findings, egypt_threat_matches
 from app.models.scan import ScanRequest, ScanResult
@@ -41,6 +42,8 @@ class AnalyzeResponse(BaseModel):
     sender_checks: list[dict] = []
     # Explanation only (app/engines/egypt_threats.py): documented Egyptian scam methods the message resembles.
     egypt_threats: list[dict] = []
+    # Explanation only (app/engines/requested_details.py): what the message asks for; null when no text was given.
+    requested_details: list[str] | None = None
 
 @router.post('', response_model=AnalyzeResponse, dependencies=[Depends(verify_api_key)])
 @limiter.limit(settings.rate_limit)
@@ -79,4 +82,5 @@ def analyze(request: Request, payload: AnalyzeRequest, db: Session = Depends(get
         result.update(saved=False, save_error='scan_not_saved')
     result['sender_checks'] = checks
     result['egypt_threats'] = egypt
+    result['requested_details'] = requested_details(payload.text)
     return result
