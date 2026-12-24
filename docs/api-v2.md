@@ -253,3 +253,12 @@ directly on `127.0.0.1:8000`. Device refs are shown and accepted only in the `sr
 | `PATCH /devices/{id}` | `{display_label}` (`[A-Za-z0-9_.-]{1,64}`). |
 | `POST /devices/{id}/revoke` | `{reason?}`; the default reason is `operator_revoked`. |
 | `POST /devices/{id}/purge-findings` | `{since, reason}`, for a revoked device only (409 `device_not_revoked`): removes its Findings and batches from `since` through the shared expiry. Never automatic. |
+
+## Requested details and extension check v2 (24 December 2026)
+
+`POST /analyze` returns `requested_details`: which of `password`, `card_number`, `card_cvv`, `card_pin`,
+`one_time_code` and `national_id` the message asks for, `[]` when none, and `null` when no text was sent. It is
+explanation only and never changes the verdict.
+
+`POST /extension/v1/check` also accepts `schema_version: "extension-check-v2"`. The answer is the v1 answer plus
+`official_host` (boolean): whether the host belongs to a verified brand domain. Version 1 is unchanged.

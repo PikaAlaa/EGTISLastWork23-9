@@ -15,6 +15,7 @@ from app.services.extension_config import (
     ALLOWED_BACKEND_HOST,
     ALLOWED_BACKEND_ORIGIN,
     ALLOWED_MANIFEST_HOST_PERMISSIONS,
+    ALLOWED_MANIFEST_OPTIONAL_HOST_PERMISSIONS,
     ALLOWED_MANIFEST_PERMISSIONS,
     ALLOWED_REASON_CODES,
     CHECK_PATH,
@@ -67,6 +68,9 @@ def test_manifest_v3_minimal_permissions_and_csp():
     assert host_permissions == ALLOWED_MANIFEST_HOST_PERMISSIONS
     assert not (set(host_permissions) & FORBIDDEN_MANIFEST_PERMISSIONS)
     assert not (set(manifest) & FORBIDDEN_MANIFEST_KEYS)
+    # Site access is optional: the browser asks only when the user turns automatic protection on.
+    assert tuple(manifest['optional_host_permissions']) == ALLOWED_MANIFEST_OPTIONAL_HOST_PERMISSIONS
+    assert 'optional_permissions' not in manifest
 
     csp = manifest['content_security_policy']['extension_pages']
     assert "script-src 'self'" in csp

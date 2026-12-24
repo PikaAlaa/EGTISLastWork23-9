@@ -215,7 +215,8 @@ const env = {
       status: 200,
       async json() {
         return {
-          schema_version: 'extension-check-v1',
+          schema_version: 'extension-check-v2',
+          official_host: false,
           request_ref: req.request_ref,
           server_instance_id: 'srv_instance_invented_0001',
           verdict: 'LOW',
@@ -441,7 +442,7 @@ const store = new LocalSettingsStore({{
 }});
 
 const serverTemplate = {api_json_text};
-let bannerArgs = null;
+const bannerArgs = [];
 const res = await handlePopupMessage(
   {{ action: 'CHECK_ACTIVE_TAB' }},
   {{ id: extId, url: popupPrefix }},
@@ -458,7 +459,9 @@ const res = await handlePopupMessage(
     }}),
     scriptingApi: {{
       async executeScript(call) {{
-        bannerArgs = call.args;
+        // Every script call counts, not only the last one.
+        bannerArgs.push(call.args ?? null, call.target);
+        return [{{ documentId: 'doc_invented_0001', result: {{ categories: ['password'], partial: false, warning: 'strong' }} }}];
       }},
     }},
     fetchImpl: async (_url, init) => {{

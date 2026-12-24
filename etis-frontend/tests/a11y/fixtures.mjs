@@ -35,7 +35,7 @@ const finding = { id: 'fixture', severity: 'low', confidence: 'single_signal', i
 export const responses = {
   '/extension/v1/status': { paired: false, revoked: false, approved_origin: null, server_instance_id: 'fixture' },
   '/analyze': {
-    verdict: 'LOW', final_score: 0, decisive_reason: 'no_warning_signs', supporting_signals: [],
+    verdict: 'LOW', requested_details: ['card_pin', 'one_time_code'], final_score: 0, decisive_reason: 'no_warning_signs', supporting_signals: [],
     checked_links: [], links_truncated: false,
     text_finding: { score: 0, probability: 0, model: 'fixture', version: 'fixture', windows: 1 }, analysis_complete: true,
     checks_unavailable: [], policy_version: 'fixture', timing_ms: 1, saved: true, save_error: null,

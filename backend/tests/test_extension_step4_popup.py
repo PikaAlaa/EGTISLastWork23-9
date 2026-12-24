@@ -191,7 +191,8 @@ const checkRes = await handlePopupMessage(
         status: 200,
         async json() {
           return {
-            schema_version: 'extension-check-v1',
+            schema_version: 'extension-check-v2',
+            official_host: false,
             request_ref: sentCheckBody.request_ref,
             server_instance_id: 'srv_instance_invented_0001',
             verdict: 'LOW',

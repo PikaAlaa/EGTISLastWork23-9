@@ -17,7 +17,8 @@ Demo: [docs/demo/DEMO-SCRIPT.md](docs/demo/DEMO-SCRIPT.md).
 | File scanner | 5,175 YARA rules as a second opinion beside Windows Defender; matches become incidents | Ships (YARA only) |
 | Incidents, ATT&CK, STIX | Correlation by shared indicators, ATT&CK v20.0 coverage, offline STIX 2.1 export | Ships |
 | Windows agent, LAN devices, device risk | Paired agents send findings; explainable device-risk score | Ships |
-| Browser extension, installable app | Check links from the browser; "Share to ETIS" on phones | Ships |
+| Browser extension | Checks the page's link, finds fields that ask for a password, card, PIN, code or national ID, and warns before typing | Check on click ships; automatic protection is off by default and awaits its false-alarm check |
+| Installable app | "Share to ETIS" on phones | Ships |
 
 Privacy: message text and URLs are never stored (hashes and reason codes only); URLs are inert strings
 and are never visited; device names become keyed pseudonyms.

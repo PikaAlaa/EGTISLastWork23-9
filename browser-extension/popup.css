@@ -115,3 +115,24 @@ body {
   color: #475569;
   margin: 6px 0 0 0;
 }
+
+.auto-status {
+  margin: 4px 0;
+}
+
+.auto-actions {
+  margin-top: 8px;
+}
+
+.steps-list {
+  margin: 6px 0;
+}
+
+.steps-list dt {
+  font-weight: 600;
+}
+
+.steps-list dd {
+  margin: 0 0 6px 0;
+  color: #334155;
+}

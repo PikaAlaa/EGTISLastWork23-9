@@ -6,6 +6,8 @@
  * Pure static translations only: no dynamic URL interpolation, no remote strings.
  */
 
+import { STEP_COPY, buildStepRows } from './four_steps.mjs';
+
 export const POPUP_I18N = Object.freeze({
   ar: Object.freeze({
     dir: 'rtl',
@@ -22,6 +24,17 @@ export const POPUP_I18N = Object.freeze({
     bannerUnavailable: 'تعذّر إظهار اللافتة داخل الصفحة (banner_unavailable)؛ النتيجة الكاملة معروضة هنا.',
     unavailableHeading: 'الفحوص أو المكونات غير المتاحة:',
     reasonsHeading: 'أكواد الأسباب المرصودة:',
+    autoHeading: 'الحماية التلقائية',
+    autoOn: 'تعمل: يحذّرك ETIS قبل كتابة بياناتك، من دون نقر.',
+    autoOff: 'متوقفة: يعمل الفحص عند النقر فقط.',
+    autoPaused: 'متوقفة مؤقتاً حتى إعادة تشغيل المتصفح.',
+    autoExplain: 'سيطلب المتصفح السماح للإضافة برؤية كل المواقع. تقرأ الإضافة نوع الحقول وأسماءها فقط، ولا تقرأ أبداً ما تكتبه. ولا يُرسل إلا عنوان الصفحة إلى ETIS على هذا الجهاز، ولا يُحفظ شيء.',
+    autoReload: 'أعد تحميل الصفحات المفتوحة ليسري التغيير عليها.',
+    autoDenied: 'لم يُمنح الإذن، فبقيت الحماية التلقائية متوقفة.',
+    autoTurnOn: 'تشغيل',
+    autoTurnOff: 'إيقاف',
+    autoPause: 'إيقاف مؤقت',
+    autoResume: 'استئناف',
     verdicts: Object.freeze({
       HIGH: 'تحذير مرتفع (HIGH) — مؤشرات تصيّد قوية على هذا الرابط',
       MEDIUM: 'تنبيه متوسط (MEDIUM) — مؤشرات تحتاج إلى الحذر',
@@ -88,6 +101,17 @@ export const POPUP_I18N = Object.freeze({
     bannerUnavailable: 'In-page banner injection unavailable (banner_unavailable); full result shown here.',
     unavailableHeading: 'Unavailable checks or components:',
     reasonsHeading: 'Observed reason codes:',
+    autoHeading: 'Automatic protection',
+    autoOn: 'On: ETIS warns you before you enter your details, without a click.',
+    autoOff: 'Off: pages are checked only when you click.',
+    autoPaused: 'Paused until the browser restarts.',
+    autoExplain: 'Your browser will ask to let this extension see every site. It reads only the type and names of fields, never what you type. Only the page address goes to ETIS on this PC, and nothing is saved.',
+    autoReload: 'Reload pages that are already open for this to apply.',
+    autoDenied: 'Access was not allowed, so automatic protection stays off.',
+    autoTurnOn: 'Turn on',
+    autoTurnOff: 'Turn off',
+    autoPause: 'Pause',
+    autoResume: 'Resume',
     verdicts: Object.freeze({
       HIGH: 'HIGH warning — strong phishing indicators on this link',
       MEDIUM: 'MEDIUM caution — warning signs detected on this link',
@@ -160,6 +184,8 @@ export function buildPopupViewModel(state, language = 'ar') {
     );
     return Object.freeze({
       language: lang,
+      stepsHeading: STEP_COPY[lang].heading,
+      stepRows: Object.freeze(buildStepRows(state, lang)),
       dir: copy.dir,
       displayState: 'UNAVAILABLE',
       badgeText: 'UNAVAILABLE',
@@ -189,6 +215,8 @@ export function buildPopupViewModel(state, language = 'ar') {
 
   return Object.freeze({
     language: lang,
+    stepsHeading: STEP_COPY[lang].heading,
+    stepRows: Object.freeze(buildStepRows(state, lang)),
     dir: copy.dir,
     displayState: verdict,
     badgeText: verdict,

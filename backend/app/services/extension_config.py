@@ -22,6 +22,8 @@ from app.engines.risk_scoring import POLICY_VERSION
 # Protocol schema versions (§2.2).
 PAIR_SCHEMA_VERSION = 'extension-pair-v1'
 CHECK_SCHEMA_VERSION = 'extension-check-v1'
+# Adds official_host only (docs/design/phishing-four-steps-v1.md, section 7); v1 keeps working.
+CHECK_SCHEMA_VERSION_V2 = 'extension-check-v2'
 
 # Fixed local loopback endpoint (§0, §2.2). No DNS hostname, no fallback port.
 ALLOWED_BACKEND_HOST = '127.0.0.1:8000'
@@ -110,6 +112,8 @@ FORBIDDEN_SCHEME_PREFIXES = (
 # Manifest V3 permissions policy (§2.1).
 ALLOWED_MANIFEST_PERMISSIONS = frozenset({'activeTab', 'scripting', 'storage'})
 ALLOWED_MANIFEST_HOST_PERMISSIONS = ('http://127.0.0.1/*',)
+# Requested only when the user turns automatic protection on (four-step design, section 2).
+ALLOWED_MANIFEST_OPTIONAL_HOST_PERMISSIONS = ('http://*/*', 'https://*/*')
 FORBIDDEN_MANIFEST_PERMISSIONS = frozenset({
     'history',
     'tabs',

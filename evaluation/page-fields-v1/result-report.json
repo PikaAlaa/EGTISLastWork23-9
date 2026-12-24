@@ -1,0 +1,11 @@
+{
+ "sensitive": 48,
+ "found": 48,
+ "wrong_category": 0,
+ "other": 70,
+ "false_marks": 0,
+ "found_rate": 1,
+ "false_mark_rate": 0,
+ "gate_passed": true,
+ "errors": []
+}

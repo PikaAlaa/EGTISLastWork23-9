@@ -3,13 +3,16 @@
  * (design docs/design/browser-extension-v1.md §2, §2.2, §2.4, §6, §7, §9 steps 4 & 6).
  *
  * Retains only the currently displayed check result in memory while open, then clears
- * all state on close. Never reads clipboard programmatically, never reads page content,
+ * all state on close. Never reads clipboard programmatically, never reads page content itself,
  * never schedules background polling, and never persists URLs, hashes or verdicts.
  */
+import { SITE_ACCESS } from './automatic.mjs';
 import { POPUP_I18N, buildPopupViewModel } from './i18n.mjs';
 
 let currentLang = 'ar';
 let currentTransientResult = null;
+let automatic = { enabled: false, paused: false };
+let automaticNote = null;
 
 function clearTransientState() {
   currentTransientResult = null;
@@ -35,9 +38,46 @@ function applyLanguage(lang) {
   document.getElementById('unpair-btn').textContent = copy.unpairBtn;
   document.getElementById('unavailable-heading').textContent = copy.unavailableHeading;
   document.getElementById('trusted-ui-note').textContent = copy.trustedNote;
+  renderAutomatic();
   if (currentTransientResult) {
     renderTransientResult(currentTransientResult);
   }
+}
+
+function renderAutomatic() {
+  const copy = POPUP_I18N[currentLang];
+  const { enabled, paused } = automatic;
+  const status = enabled ? (paused ? copy.autoPaused : copy.autoOn) : copy.autoOff;
+  document.getElementById('auto-heading').textContent = copy.autoHeading;
+  document.getElementById('auto-status').textContent = automaticNote ? `${status} ${copy[automaticNote]}` : status;
+  const explain = document.getElementById('auto-explain');
+  explain.textContent = copy.autoExplain;
+  explain.hidden = enabled;
+  document.getElementById('auto-btn').textContent = enabled ? copy.autoTurnOff : copy.autoTurnOn;
+  const pause = document.getElementById('auto-pause-btn');
+  pause.hidden = !enabled;
+  pause.textContent = paused ? copy.autoResume : copy.autoPause;
+}
+
+async function changeAutomatic(action, value, note = null) {
+  const resp = await globalThis.chrome.runtime.sendMessage({ action, value });
+  if (resp?.automatic) automatic = resp.automatic;
+  automaticNote = note;
+  renderAutomatic();
+}
+
+async function toggleAutomatic() {
+  if (automatic.enabled) {
+    await changeAutomatic('SET_AUTOMATIC', false, 'autoReload');
+    return;
+  }
+  // Ask first, while the click still counts. The browser may close this popup for its question, so the
+  // background is told now and turns the mode on by itself once access is allowed.
+  const answer = globalThis.chrome.permissions.request({ origins: [...SITE_ACCESS.origins] });
+  const told = globalThis.chrome.runtime.sendMessage({ action: 'SET_AUTOMATIC', value: true });
+  const granted = await answer.catch(() => false);
+  await told;
+  await changeAutomatic('SET_AUTOMATIC', granted, granted ? 'autoReload' : 'autoDenied');
 }
 
 function renderTransientResult(state) {
@@ -63,6 +103,15 @@ function renderTransientResult(state) {
     li.textContent = text;
     list.appendChild(li);
   }
+
+  document.getElementById('steps-heading').textContent = vm.stepsHeading;
+  document.getElementById('steps-list').replaceChildren(...vm.stepRows.flatMap((row) => {
+    const label = document.createElement('dt');
+    label.textContent = row.label;
+    const value = document.createElement('dd');
+    value.textContent = row.value;
+    return [label, value];
+  }));
 
   unavailList.replaceChildren();
   if (vm.unavailableItems.length > 0) {
@@ -93,10 +142,13 @@ async function refreshPopupState() {
     extIdInput.value = globalThis.chrome.runtime.id;
   }
   const resp = await globalThis.chrome.runtime.sendMessage({ action: 'GET_STATE' });
+  automatic = resp?.automatic || automatic;
   applyLanguage(resp?.language || 'ar');
   const paired = Boolean(resp?.paired);
   document.getElementById('unpaired-panel').hidden = paired;
   document.getElementById('paired-panel').hidden = !paired;
+  // Stays visible while on, so it can always be turned off.
+  document.getElementById('auto-panel').hidden = !paired && !automatic.enabled;
 }
 
 async function runUserTriggeredCheck() {
@@ -142,6 +194,11 @@ if (typeof document !== 'undefined') {
 
     document.getElementById('retry-btn').addEventListener('click', () => {
       void runUserTriggeredCheck();
+    });
+
+    document.getElementById('auto-btn').addEventListener('click', () => { void toggleAutomatic(); });
+    document.getElementById('auto-pause-btn').addEventListener('click', () => {
+      void changeAutomatic('PAUSE_AUTOMATIC', !automatic.paused, 'autoReload');
     });
 
     document.getElementById('unpair-btn').addEventListener('click', async () => {

@@ -2,8 +2,9 @@
  * Manifest V3 background service worker for ETIS local link check
  * (design docs/design/browser-extension-v1.md §1, §2, §6, §7, §9 steps 4–5).
  *
- * Exposes NO externally_connectable listener and NO content-script analysis bridge.
- * Accepts commands strictly from the extension's own popup.html page, enforces
+ * Exposes NO externally_connectable listener. Commands are accepted strictly from the extension's own
+ * popup.html page; the one page message (automatic.mjs) carries no data and is refused unless the user
+ * turned automatic protection on (docs/design/phishing-four-steps-v1.md, section 7). Enforces
  * top-level tab/document navigation race guards before rendering or injecting a
  * warning banner, and clears all pending in-memory state after completion or failure.
  */
@@ -13,6 +14,7 @@ import {
   LocalSettingsStore,
   PAIR_ENDPOINT,
   PAIR_SCHEMA_VERSION,
+  prepareTabUrlForCheck,
   sendLocalRequest,
   validateCheckResponse,
   validateExtensionId,
@@ -23,6 +25,7 @@ import {
   captureTabSnapshot,
 } from './navigation_guard.mjs';
 import { injectWarningBanner } from './banner.mjs';
+import { AutomaticProtection, CheckQueue, handlePageMessage } from './automatic.mjs';
 
 const defaultTracker = new PendingCheckTracker();
 
@@ -49,6 +52,42 @@ export function isTrustedPopupSender(sender, runtimeId, popupUrlPrefix) {
   return true;
 }
 
+/**
+ * Look for sensitive fields and arm the warning in the checked page (four-step design, sections 2 to 4).
+ * Returns { categories, partial, warning }, or null when the page cannot be read.
+ */
+export async function armPageGuard({ scriptingApi, queryActiveTab, snapshot, state, result = null, language }) {
+  if (!scriptingApi || typeof scriptingApi.executeScript !== 'function') {
+    return null;
+  }
+  try {
+    const [loaded] = await scriptingApi.executeScript({ target: { tabId: snapshot.tabId }, files: ['page_guard.js'] });
+    // The result goes only to the exact document that was loaded, and only if its address is still the checked one.
+    const tab = await queryActiveTab();
+    if (typeof loaded?.documentId !== 'string' || tab?.id !== snapshot.tabId
+      || prepareTabUrlForCheck(tab.url).cleanUrl !== snapshot.cleanUrl) {
+      return null;
+    }
+    const [injected] = await scriptingApi.executeScript({
+      target: { tabId: snapshot.tabId, documentIds: [loaded.documentId] },
+      func: (payload) => globalThis.__etisPageGuard?.arm(payload) ?? null,
+      args: [{
+        state,
+        verdict: result?.verdict ?? null,
+        official: result?.officialHost === true,
+        language,
+      }],
+    });
+    const report = injected?.result;
+    if (!report || !Array.isArray(report.categories)) {
+      return null;
+    }
+    return { categories: report.categories, partial: report.partial === true, warning: report.warning ?? null };
+  } catch {
+    return null;
+  }
+}
+
 export async function handlePopupMessage(message, sender, env) {
   const {
     runtimeId,
@@ -57,6 +96,7 @@ export async function handlePopupMessage(message, sender, env) {
     queryActiveTab,
     queryTopFrame = async () => null,
     scriptingApi = null,
+    automatic = null,
     fetchImpl,
     pendingTracker = defaultTracker,
     nowFn = () => Date.now(),
@@ -76,7 +116,18 @@ export async function handlePopupMessage(message, sender, env) {
       ok: true,
       paired: Boolean(settings.pairingToken && settings.serverInstanceId),
       language: settings.language,
+      automatic: automatic ? await automatic.state() : { enabled: false, paused: false },
     };
+  }
+
+  if (message.action === 'SET_AUTOMATIC' || message.action === 'PAUSE_AUTOMATIC') {
+    if (!automatic || typeof message.value !== 'boolean') {
+      return { ok: false, error: 'input_invalid' };
+    }
+    const state = message.action === 'SET_AUTOMATIC'
+      ? await automatic.setEnabled(message.value)
+      : await automatic.setPaused(message.value);
+    return { ok: true, automatic: state };
   }
 
   if (message.action === 'SET_LANGUAGE') {
@@ -160,7 +211,15 @@ export async function handlePopupMessage(message, sender, env) {
         if (netResp.error === 'pairing_invalid' || netResp.error === 'pairing_required') {
           await settingsStore.clearPairing();
         }
-        return { ok: false, error: netResp.error || 'service_unavailable' };
+        const tab = await queryActiveTab();
+        const unchanged = pendingTracker.verifyAndConsume(nonce, tab, {
+          currentTopFrame: tab ? await queryTopFrame(tab.id) : null,
+          nowMs: snapshot.capturedAtMs,
+        }).same;
+        const page = unchanged
+          ? await armPageGuard({ scriptingApi, queryActiveTab, snapshot, state: 'unavailable', language: settings.language })
+          : null;
+        return { ok: false, error: netResp.error || 'service_unavailable', page };
       }
 
       const validated = validateCheckResponse(netResp.payload, nonce, settings.serverInstanceId);
@@ -202,10 +261,15 @@ export async function handlePopupMessage(message, sender, env) {
         bannerCoverage = injection.coverage;
       }
 
+      const page = await armPageGuard({
+        scriptingApi, queryActiveTab, snapshot, state: 'result', result: validated.result, language: settings.language,
+      });
+
       return {
         ok: true,
         ...validated.result,
         bannerCoverage,
+        page,
       };
     } finally {
       pendingTracker.clear();
@@ -217,8 +281,35 @@ export async function handlePopupMessage(message, sender, env) {
 
 if (globalThis.chrome?.runtime?.onMessage && globalThis.chrome?.storage?.local) {
   const store = new LocalSettingsStore(globalThis.chrome.storage.local);
+  const queue = new CheckQueue();
+  const automatic = new AutomaticProtection({
+    settingsStore: store,
+    permissions: globalThis.chrome.permissions,
+    scripting: globalThis.chrome.scripting,
+    session: globalThis.chrome.storage.session,
+  });
+  // Page scripts must never reach the pairing token.
+  globalThis.chrome.storage.local.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' })?.catch(() => {});
+  const resync = () => { automatic.sync().catch(() => {}); };
+  globalThis.chrome.runtime.onInstalled.addListener(resync);
+  globalThis.chrome.runtime.onStartup.addListener(resync);
+  globalThis.chrome.permissions.onAdded.addListener(resync);
+  globalThis.chrome.permissions.onRemoved.addListener(() => { automatic.accessRemoved().catch(() => {}); });
   globalThis.chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const runtimeId = globalThis.chrome.runtime.id;
+    if (message?.action === 'PAGE_HAS_SENSITIVE_FIELD') {
+      handlePageMessage(message, sender, {
+        runtimeId,
+        settingsStore: store,
+        automatic,
+        queue,
+        fetchImpl: globalThis.fetch.bind(globalThis),
+        nonceFn: () => `req_${randomTokenHex(16)}`,
+      })
+        .then((res) => sendResponse(res))
+        .catch(() => sendResponse({ state: 'unavailable' }));
+      return true;
+    }
     const popupUrlPrefix = globalThis.chrome.runtime.getURL('popup.html');
     const queryActiveTab = async () => {
       const tabs = await globalThis.chrome.tabs.query({ active: true, currentWindow: true });
@@ -230,6 +321,7 @@ if (globalThis.chrome?.runtime?.onMessage && globalThis.chrome?.storage?.local) 
       settingsStore: store,
       queryActiveTab,
       scriptingApi: globalThis.chrome.scripting || null,
+      automatic,
       fetchImpl: globalThis.fetch.bind(globalThis),
     })
       .then((res) => sendResponse(res))

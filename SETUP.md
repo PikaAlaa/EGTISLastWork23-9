@@ -91,6 +91,19 @@ Missing/stale required feeds make URL checks incomplete. HIGH can still apply if
 evidence was found; otherwise incomplete checking is never LOW. Database save failure
 returns the verdict with `saved=false`. Text-only scans keep working without the database.
 
+## Browser extension
+
+1. In Edge open `edge://extensions` (in Chrome `chrome://extensions`), turn on **Developer mode**, choose **Load
+   unpacked** and pick the `browser-extension` folder.
+2. Copy the extension's ID. In ETIS, open Live analysis, paste it in the extension pairing box and issue a pairing secret.
+3. Paste the secret in the extension's popup. Pair again after every restart of ETIS.
+4. **Check current tab** checks the open page, then warns before you type on that page.
+5. **Automatic protection** (off by default) does the same on every page without a click. The browser asks you to allow
+   access to all sites. The extension reads field types and names, never what you type, and sends only the page address
+   to ETIS on this PC. Reload pages that were already open.
+
+After an update of ETIS, press the reload button of the extension on the extensions page.
+
 ## Verification and evaluation
 
 ```powershell

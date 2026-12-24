@@ -16,7 +16,7 @@ export const PAIR_ENDPOINT = `${BACKEND_ORIGIN}${PAIR_PATH}`;
 export const CHECK_ENDPOINT = `${BACKEND_ORIGIN}${CHECK_PATH}`;
 
 export const PAIR_SCHEMA_VERSION = 'extension-pair-v1';
-export const CHECK_SCHEMA_VERSION = 'extension-check-v1';
+export const CHECK_SCHEMA_VERSION = 'extension-check-v2';
 
 export const MAX_URL_LENGTH = 2048;
 export const MAX_BODY_BYTES = 4096;
@@ -28,7 +28,7 @@ export const VALID_VERDICTS = Object.freeze(['LOW', 'MEDIUM', 'HIGH', 'INCOMPLET
 export const SUPPORTED_LANGUAGES = Object.freeze(['ar', 'en']);
 
 /**
- * Only pairing/auth metadata and language may ever survive a check or restart (§7).
+ * Only pairing/auth metadata, language and the automatic-protection switch may ever survive a check or restart (§7).
  * Never store URL, URL hash, query/fragment, tabId, documentId, check time, verdict or dismissals.
  */
 export const ALLOWED_STORAGE_KEYS = Object.freeze([
@@ -36,6 +36,7 @@ export const ALLOWED_STORAGE_KEYS = Object.freeze([
   'serverInstanceId',
   'extensionInstanceId',
   'language',
+  'automaticProtection',
 ]);
 
 export const FORBIDDEN_SCHEME_PREFIXES = Object.freeze([
@@ -171,6 +172,11 @@ export function sanitizeStorageWrite(patch) {
         throw new Error('invalid_storage_value');
       }
       clean.language = value;
+    } else if (key === 'automaticProtection') {
+      if (typeof value !== 'boolean') {
+        throw new Error('invalid_storage_value');
+      }
+      clean.automaticProtection = value;
     } else if (key === 'pairingToken') {
       if (value !== null && (typeof value !== 'string' || value.length < 16 || value.length > 128 || /\s/.test(value))) {
         throw new Error('invalid_storage_value');
@@ -205,6 +211,7 @@ export class LocalSettingsStore {
       serverInstanceId: validateIdentifier(raw.serverInstanceId) ? raw.serverInstanceId : null,
       extensionInstanceId: validateIdentifier(raw.extensionInstanceId) ? raw.extensionInstanceId : null,
       language: SUPPORTED_LANGUAGES.includes(raw.language) ? raw.language : 'ar',
+      automaticProtection: raw.automaticProtection === true,
     };
   }
 
@@ -267,7 +274,8 @@ export function validateCheckResponse(payload, expectedNonce, expectedServerInst
     typeof payload.decisive_reason !== 'string' ||
     !Array.isArray(payload.supporting_signals) ||
     !Array.isArray(payload.unavailable_components) ||
-    typeof payload.policy_version !== 'string'
+    typeof payload.policy_version !== 'string' ||
+    typeof payload.official_host !== 'boolean'
   ) {
     return { ok: false, error: 'protocol_mismatch' };
   }
@@ -282,6 +290,7 @@ export function validateCheckResponse(payload, expectedNonce, expectedServerInst
     'unavailable_components',
     'policy_version',
     'url_model_version',
+    'official_host',
   ]);
   for (const key of Object.keys(payload)) {
     if (!allowedKeys.has(key)) {
@@ -302,6 +311,7 @@ export function validateCheckResponse(payload, expectedNonce, expectedServerInst
       unavailableComponents: unavail.filter((s) => typeof s === 'string'),
       policyVersion: payload.policy_version,
       urlModelVersion: typeof payload.url_model_version === 'string' ? payload.url_model_version : null,
+      officialHost: payload.official_host,
     },
   };
 }

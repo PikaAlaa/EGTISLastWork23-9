@@ -16,6 +16,11 @@ second opinion beside Windows Defender, not a replacement.
   model is unchanged. SETUP.md now explains the nested ZIP folder.
 
 ### Added
+- **Four-step phishing protection** (24 Dec): ETIS now covers the message, the link, the page that asks for details and
+  the moment before typing. `/analyze` names what a message asks for (`requested_details`, explanation only). The
+  browser extension 0.2.0 finds password, card, PIN, code and national ID fields and warns before typing; automatic
+  protection is a switch that is off by default. Verdict rules are unchanged. The false-alarm check on ordinary pages
+  is still to do. Design: docs/design/phishing-four-steps-v1.md; results: evaluation/page-fields-v1/RESULTS.md.
 - **Host engine connected** (22 Dec): `data/scripts/import_host.py` runs the 14 shipped rules on exported Windows
   event logs; "Host (Windows)" console tab, read-only `/host/*` API, migration `011_host_imports`, retention, and
   `run --host-evtx` in the Windows agent. Rules with little or no data are marked, never shown as clean.

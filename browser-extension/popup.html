@@ -42,9 +42,21 @@
         <strong id="unavailable-heading" class="subheading"></strong>
         <ul id="unavailable-list" class="reasons-list"></ul>
       </div>
+      <strong id="steps-heading" class="subheading"></strong>
+      <dl id="steps-list" class="steps-list"></dl>
       <button type="button" id="retry-btn" class="btn-secondary" hidden>إعادة الفحص</button>
       <p id="coverage-note" class="coverage-note" hidden></p>
       <p id="trusted-ui-note" class="trusted-note"></p>
+    </section>
+
+    <section id="auto-panel" class="panel" hidden>
+      <strong id="auto-heading" class="subheading"></strong>
+      <p id="auto-status" class="auto-status" role="status"></p>
+      <p id="auto-explain" class="notice"></p>
+      <div class="action-row auto-actions">
+        <button type="button" id="auto-btn" class="btn-secondary"></button>
+        <button type="button" id="auto-pause-btn" class="btn-secondary" hidden></button>
+      </div>
     </section>
   </main>
   <script type="module" src="popup.js"></script>

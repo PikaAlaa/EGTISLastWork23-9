@@ -122,6 +122,19 @@ registration, frame and worker lifetime, and private-window behaviour.
 2. Add automatic protection as a switch that is off by default: **approved**.
 3. Warn only, without blocking: **approved**, because a wrong block could stop a real payment.
 
+### As built (24 December 2026)
+
+Differences from the text above, all stricter or smaller:
+
+- In automatic mode the page script sends no categories, only that a sensitive field exists.
+- Automatic checks run one at a time, with at most 20 waiting; beyond that the page is "not checked".
+- Page scripts are blocked from the extension's storage, which holds the pairing token.
+- The "still checking" note appears after 1 second and, in automatic mode, in both languages.
+- "Pause" uses the browser's in-memory session storage.
+
+Edge confirmed in the real-browser test: script registration, isolated world, closed warning, popup-only commands and
+in-memory session storage. The browser's own permission question and Google Chrome remain **to verify** by hand.
+
 ## 11. Not included
 
 Phone apps, the Telegram bot, embedded payment frames, blocking, page screenshots or logos, a list of all honest

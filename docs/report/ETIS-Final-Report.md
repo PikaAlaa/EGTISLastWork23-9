@@ -229,6 +229,8 @@ The agent runs the host, network and malware engines on each PC without administ
 
 A Manifest V3 extension for Chrome and Edge sends only the link the user chooses to the local server on 127.0.0.1, after a one-time pairing. It never sends page content and shows the verdict in a banner and popup in Arabic or English.
 
+Since 24 December the extension also covers the later steps of a phishing attack. It recognises fields that ask for a password, card number, security code, card PIN, one-time code or national ID from their type and labels, never from what is typed, and warns when the user enters such a field. The user can turn on automatic protection, which is off by default and needs access to all sites; otherwise it works after a click on “Check current tab”. It warns and does not block. On invented test pages it found 48 of 48 sensitive fields and marked none of 70 others; the same author wrote the pages and the rules, so this is not an estimate for real sites. The false-alarm check on ordinary pages has not been done yet (evaluation/page-fields-v1/RESULTS.md).
+
 ### 6.4 Console and Egyptian redesign
 
 The React console has eleven pages: Live analysis, Threat feed, Statistics, Incidents, File scans, Network (Windows), Host (Windows), Devices, Indicator search, ATT&CK coverage and GPS check. The December redesign gives it an Egyptian identity while keeping every accessibility check green:
@@ -436,6 +438,8 @@ ETIS shows that a small team can build a useful, explainable, local threat intel
 6.  **Ordinary English messages.** The text model often warns on short, harmless English messages. After the outside test (9.1), invented examples were scored against its warning threshold of 0.101: “Your library book is due on Sunday.” scored 0.551, “Your pharmacy order is ready for pickup.” 0.311 and a Steam Wallet code message 0.551. The model scores words and word pairs, and in such messages it recognises only a few common ones, such as “your” and “code”. Without other evidence the verdict stays MEDIUM, never HIGH. These examples are probes, not a rate. The model and threshold were not changed.
 
 7.  **Coverage without admin rights.** The agent sees fewer logs without administrator rights, and reports that coverage honestly rather than guessing.
+
+8.  **Phishing pages can avoid the page check.** ETIS cannot prove that a page is real. It knows 37 official domains, cannot read fields inside embedded frames of other sites, and a page can draw a field that is not a normal input. The extension works in desktop browsers only.
 
 ### 10.3 Ethics and law
 

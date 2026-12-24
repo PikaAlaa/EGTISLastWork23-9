@@ -18,6 +18,7 @@ from app.engines.threat_intel.blacklist_lookup import blacklist_health
 from app.services.extension_config import (
     ALLOWED_REASON_CODES,
     CHECK_SCHEMA_VERSION,
+    CHECK_SCHEMA_VERSION_V2,
     ERROR_INPUT_INVALID,
     ERROR_LIMIT_EXCEEDED,
     ERROR_PROTOCOL_MISMATCH,
@@ -54,6 +55,12 @@ class ExtensionCheckResponse(_StrictModel):
     url_model_version: str | None
 
 
+class ExtensionCheckResponseV2(ExtensionCheckResponse):
+    """v1 plus whether the host belongs to a verified brand domain; the verdict is identical."""
+    schema_version: Literal['extension-check-v2'] = CHECK_SCHEMA_VERSION_V2
+    official_host: bool
+
+
 def _reject_duplicate_json_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
     obj: dict[str, object] = {}
     for key, value in pairs:
@@ -87,7 +94,7 @@ def parse_check_request(raw_body: bytes) -> ExtensionCheckRequest:
     """Validate a raw POST /extension/v1/check JSON payload without echoing input."""
     data = parse_json_body(raw_body)
     schema_version = data.get('schema_version')
-    if isinstance(schema_version, str) and schema_version != CHECK_SCHEMA_VERSION:
+    if isinstance(schema_version, str) and schema_version not in (CHECK_SCHEMA_VERSION, CHECK_SCHEMA_VERSION_V2):
         raise ExtensionInputError(ERROR_PROTOCOL_MISMATCH)
     try:
         req = ExtensionCheckRequest.model_validate(data)
@@ -181,8 +188,13 @@ def evaluate_extension_url(
     policy_version = str(result.get('policy_version') or EXPECTED_POLICY_VERSION)
     model_version = current_url_model_candidate() if url_model_ran else None
 
-    return ExtensionCheckResponse(
-        schema_version=CHECK_SCHEMA_VERSION,
+    extra = {'schema_version': CHECK_SCHEMA_VERSION}
+    response_type = ExtensionCheckResponse
+    if request.schema_version == CHECK_SCHEMA_VERSION_V2:
+        extra = {'schema_version': CHECK_SCHEMA_VERSION_V2, 'official_host': bool(first_link.get('verified_official_host'))}
+        response_type = ExtensionCheckResponseV2
+    return response_type(
+        **extra,
         request_ref=request.request_ref,
         server_instance_id=server_instance_id,
         verdict=verdict,

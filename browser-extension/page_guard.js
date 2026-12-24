@@ -212,7 +212,9 @@
 
   function show(choice, field) {
     const copy = COPY[current.language] || COPY.ar;
-    const [title, detail] = copy[choice.key];
+    // The language arrives with the answer, so the note shown before it is in both languages.
+    const [title, detail] = choice.key === 'pending' && current.mode === 'automatic'
+      ? [COPY.ar.pending.join('. '), COPY.en.pending.join('. ')] : copy[choice.key];
     removeCard();
     const host = document.createElement('div');
     host.id = ROOT_ID;
@@ -242,6 +244,7 @@
     for (const [name, value] of [['title', title], ['detail', detail], ['source', copy.source]]) {
       const line = document.createElement('div');
       line.className = name;
+      line.dir = 'auto';
       line.textContent = value;
       text.append(line);
     }
@@ -355,10 +358,9 @@
 
   /** Click mode: the background gives the result of the check the user asked for. */
   function arm(payload) {
-    if (payload.page !== pageKey()) return { stale: true };
     Object.assign(current, {
       mode: current.mode === 'automatic' ? 'automatic' : 'click', state: payload.state, verdict: payload.verdict ?? null,
-      official: payload.official === true, language: payload.language === 'en' ? 'en' : 'ar', page: payload.page, shown: -1,
+      official: payload.official === true, language: payload.language === 'en' ? 'en' : 'ar', page: pageKey(), shown: -1,
     });
     watch();
     const report = scan();
