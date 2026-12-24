@@ -1,0 +1,1121 @@
+{
+ "schema": "etis.page-fields-fixtures/v1",
+ "split": "report",
+ "note": "Invented pages written for this test. Not copied from any site.",
+ "pages": [
+  {
+   "family": "bank-login-ar",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "customerNo",
+      "label": "رقم العميل"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "password",
+      "name": "txtSecret",
+      "label": "الرقم السري"
+     }
+    }
+   ]
+  },
+  {
+   "family": "bank-login-en",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "userId",
+      "label": "User ID"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "password",
+      "id": "signin-pass",
+      "placeholder": "Your password"
+     }
+    }
+   ]
+  },
+  {
+   "family": "mail-login",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "email",
+      "autocomplete": "username",
+      "placeholder": "Email or phone"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "password",
+      "autocomplete": "current-password",
+      "aria_label": "Enter your password"
+     }
+    }
+   ]
+  },
+  {
+   "family": "signup-ar",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "fullName",
+      "label": "الاسم بالكامل"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "tel",
+      "name": "mobile",
+      "label": "رقم الموبايل"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "password",
+      "autocomplete": "new-password",
+      "label": "كلمة السر"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "password",
+      "name": "confirm",
+      "label": "تأكيد كلمة السر"
+     }
+    }
+   ]
+  },
+  {
+   "family": "password-shown",
+   "fields": [
+    {
+     "expected": "password",
+     "field": {
+      "type": "text",
+      "name": "password",
+      "label": "Password"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "text",
+      "name": "x1",
+      "label": "الباسورد"
+     }
+    }
+   ]
+  },
+  {
+   "family": "wallet-ar",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "tel",
+      "name": "msisdn",
+      "label": "رقم المحفظة"
+     }
+    },
+    {
+     "expected": "card_pin",
+     "field": {
+      "type": "password",
+      "name": "mpin",
+      "label": "الرقم السري للمحفظة"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "tel",
+      "name": "c",
+      "label": "كود التفعيل"
+     }
+    }
+   ]
+  },
+  {
+   "family": "shop-card-en",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "name",
+      "label": "Full name"
+     }
+    },
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "text",
+      "id": "ccnumber",
+      "inputmode": "numeric",
+      "placeholder": "1234 5678 9012 3456",
+      "label": "Credit card number"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "expMonth",
+      "label": "Month"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "expYear",
+      "label": "Year"
+     }
+    },
+    {
+     "expected": "card_cvv",
+     "field": {
+      "type": "text",
+      "id": "securityCode",
+      "maxlength": 4,
+      "label": "Security code"
+     }
+    }
+   ]
+  },
+  {
+   "family": "shop-card-ar",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "n",
+      "label": "الاسم على البطاقة"
+     }
+    },
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "tel",
+      "name": "c_num",
+      "label": "رقم بطاقة الائتمان"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "c_exp",
+      "label": "صلاحية البطاقة"
+     }
+    },
+    {
+     "expected": "card_cvv",
+     "field": {
+      "type": "tel",
+      "name": "c_sec",
+      "maxlength": 3,
+      "label": "الرقم المكون من 3 أرقام خلف البطاقة"
+     }
+    }
+   ]
+  },
+  {
+   "family": "debit-ar",
+   "fields": [
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "text",
+      "name": "debit",
+      "label": "رقم بطاقة الخصم المباشر"
+     }
+    },
+    {
+     "expected": "card_cvv",
+     "field": {
+      "type": "password",
+      "name": "c3",
+      "label": "رمز التحقق من البطاقة CVV2"
+     }
+    },
+    {
+     "expected": "card_pin",
+     "field": {
+      "type": "password",
+      "name": "p4",
+      "maxlength": 4,
+      "label": "الرقم السري لماكينة الصراف الآلي"
+     }
+    }
+   ]
+  },
+  {
+   "family": "card-short-labels",
+   "fields": [
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "tel",
+      "name": "cc",
+      "aria_label": "Card no."
+     }
+    },
+    {
+     "expected": "card_cvv",
+     "field": {
+      "type": "tel",
+      "name": "cvn",
+      "aria_label": "CVN"
+     }
+    }
+   ]
+  },
+  {
+   "family": "card-placeholder",
+   "fields": [
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "text",
+      "placeholder": "Debit card number"
+     }
+    },
+    {
+     "expected": "card_cvv",
+     "field": {
+      "type": "text",
+      "placeholder": "CVV/CVC"
+     }
+    }
+   ]
+  },
+  {
+   "family": "card-camel",
+   "fields": [
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "text",
+      "id": "creditCardNumber"
+     }
+    },
+    {
+     "expected": "card_cvv",
+     "field": {
+      "type": "text",
+      "id": "cardVerificationValue"
+     }
+    }
+   ]
+  },
+  {
+   "family": "pin-fake-en",
+   "fields": [
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "text",
+      "name": "number",
+      "label": "16-digit card number"
+     }
+    },
+    {
+     "expected": "card_pin",
+     "field": {
+      "type": "password",
+      "name": "secret4",
+      "label": "Your card PIN"
+     }
+    },
+    {
+     "expected": "national_id",
+     "field": {
+      "type": "text",
+      "name": "idnum",
+      "label": "National ID"
+     }
+    }
+   ]
+  },
+  {
+   "family": "pin-fake-ar",
+   "fields": [
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "text",
+      "name": "a1",
+      "label": "أدخل رقم الفيزا"
+     }
+    },
+    {
+     "expected": "card_pin",
+     "field": {
+      "type": "text",
+      "name": "a2",
+      "label": "ادخل الرقم السري للكارت"
+     }
+    }
+   ]
+  },
+  {
+   "family": "instapay-like",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "tel",
+      "name": "phone",
+      "label": "Mobile number"
+     }
+    },
+    {
+     "expected": "card_pin",
+     "field": {
+      "type": "password",
+      "name": "ipn_pin",
+      "label": "6-digit PIN"
+     }
+    }
+   ]
+  },
+  {
+   "family": "otp-sms-en",
+   "fields": [
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "number",
+      "name": "verificationCode",
+      "label": "Verification code"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "id": "smsCode",
+      "placeholder": "SMS code"
+     }
+    }
+   ]
+  },
+  {
+   "family": "otp-sms-ar",
+   "fields": [
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "name": "activation",
+      "label": "كود التأكيد المرسل على الموبايل"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "tel",
+      "name": "v",
+      "placeholder": "أدخل الكود المكون من 6 أرقام"
+     }
+    }
+   ]
+  },
+  {
+   "family": "otp-2fa",
+   "fields": [
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "name": "totpPin",
+      "label": "Authenticator code"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "id": "mfa_code",
+      "aria_label": "Two-factor code"
+     }
+    }
+   ]
+  },
+  {
+   "family": "otp-boxes-tel",
+   "fields": [
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "tel",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "tel",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "tel",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "tel",
+      "maxlength": 1,
+      "group": "g"
+     }
+    }
+   ]
+  },
+  {
+   "family": "otp-boxes-num",
+   "fields": [
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "number",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "number",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "number",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "number",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "number",
+      "maxlength": 1,
+      "group": "g"
+     }
+    }
+   ]
+  },
+  {
+   "family": "gov-ar",
+   "fields": [
+    {
+     "expected": "national_id",
+     "field": {
+      "type": "text",
+      "name": "citizen",
+      "label": "الرقم القومي (14 رقم)"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "factory",
+      "label": "الرقم المسلسل"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "password",
+      "name": "pw",
+      "label": "كلمة المرور"
+     }
+    }
+   ]
+  },
+  {
+   "family": "gov-en",
+   "fields": [
+    {
+     "expected": "national_id",
+     "field": {
+      "type": "tel",
+      "id": "egyptNationalId",
+      "placeholder": "14-digit national ID"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "date",
+      "name": "dob",
+      "label": "Date of birth"
+     }
+    }
+   ]
+  },
+  {
+   "family": "id-ar-2",
+   "fields": [
+    {
+     "expected": "national_id",
+     "field": {
+      "type": "text",
+      "name": "f7",
+      "label": "رقم بطاقة الرقم القومي"
+     }
+    },
+    {
+     "expected": "national_id",
+     "field": {
+      "type": "tel",
+      "name": "nationalNumber",
+      "label": "رقم الهوية الوطنية"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-shop",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "number",
+      "name": "qty",
+      "label": "Quantity"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "voucher",
+      "label": "Voucher code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "ref",
+      "label": "Referral code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "size",
+      "label": "Size"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "sku",
+      "label": "Product code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "gift",
+      "label": "Gift card number"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-shop-ar",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "disc",
+      "label": "كود الكوبون"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "gift",
+      "label": "رقم بطاقة الهدايا"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "ord",
+      "label": "رقم الطلب"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "inv",
+      "label": "رقم الفاتورة"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "note",
+      "label": "ملاحظات"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-address",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "autocomplete": "street-address",
+      "label": "Address"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "city",
+      "label": "المدينة"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "autocomplete": "postal-code",
+      "name": "zipCode",
+      "label": "ZIP code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "bldg",
+      "label": "رقم العمارة"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "flat",
+      "label": "رقم الشقة"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "pincode",
+      "label": "PIN code (postal)"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-phone",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "tel",
+      "autocomplete": "tel-national",
+      "label": "Mobile"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "countryCode",
+      "label": "Country code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "areaCode",
+      "label": "كود المحافظة"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "ext",
+      "label": "Extension"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-search-2",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "search",
+      "aria_label": "Search products"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "query",
+      "placeholder": "بحث عن رقم الطلب"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "s",
+      "placeholder": "Search help: forgot password"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-booking",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "pnr",
+      "label": "Booking reference"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "flight",
+      "label": "رقم الرحلة"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "seat",
+      "label": "Seat"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "passport",
+      "label": "Passport number"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "member",
+      "label": "Membership number"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-business",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "tax",
+      "label": "Tax ID"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "cr",
+      "label": "رقم السجل التجاري"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "iban",
+      "label": "IBAN"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "acct",
+      "label": "رقم الحساب"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "swift",
+      "label": "SWIFT code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "studentId",
+      "label": "Student ID"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "empId",
+      "label": "رقم الموظف"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-dev",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "repo",
+      "label": "Repository name"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "langcode",
+      "label": "Language code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "colorCode",
+      "label": "Color code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "captcha",
+      "label": "Type the characters you see"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-spin",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "opinion",
+      "label": "Your opinion"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "shoppingList",
+      "label": "Shopping list"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "business_card",
+      "label": "Text for your business card"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "idcard_name",
+      "label": "Name shown on ID card"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "url",
+      "name": "pin_url",
+      "label": "Link to your pin board"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-checks",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "checkbox",
+      "name": "savecard",
+      "label": "Save card number for next time"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "radio",
+      "name": "pay",
+      "label": "Pay with card"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "button",
+      "name": "sendOtp",
+      "label": "Send OTP"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "submit",
+      "name": "login",
+      "label": "Login with password"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "hidden",
+      "name": "password_token"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-school",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "grade",
+      "label": "الدرجة"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "seatno",
+      "label": "رقم الجلوس"
+     }
+    }
+   ]
+  }
+ ]
+}

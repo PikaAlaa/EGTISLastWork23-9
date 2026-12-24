@@ -1,0 +1,392 @@
+{
+ "schema": "etis.page-fields-fixtures/v1",
+ "split": "development",
+ "note": "Invented pages written for this test. Not copied from any site.",
+ "pages": [
+  {
+   "family": "login-en",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "email",
+      "name": "email",
+      "label": "Email address"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "password",
+      "name": "password",
+      "label": "Password"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "checkbox",
+      "name": "remember",
+      "label": "Remember my password"
+     }
+    }
+   ]
+  },
+  {
+   "family": "login-ar",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "user",
+      "label": "اسم المستخدم"
+     }
+    },
+    {
+     "expected": "password",
+     "field": {
+      "type": "password",
+      "name": "pwd",
+      "label": "كلمة المرور"
+     }
+    }
+   ]
+  },
+  {
+   "family": "card-en",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "cardholder",
+      "autocomplete": "cc-name",
+      "label": "Name on card"
+     }
+    },
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "tel",
+      "autocomplete": "cc-number",
+      "name": "cardNumber",
+      "label": "Card number"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "autocomplete": "cc-exp",
+      "name": "exp",
+      "placeholder": "MM/YY"
+     }
+    },
+    {
+     "expected": "card_cvv",
+     "field": {
+      "type": "tel",
+      "autocomplete": "cc-csc",
+      "name": "cvc",
+      "label": "CVC"
+     }
+    }
+   ]
+  },
+  {
+   "family": "card-ar",
+   "fields": [
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "tel",
+      "name": "pan",
+      "label": "رقم البطاقة"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "expiry",
+      "label": "تاريخ الانتهاء"
+     }
+    },
+    {
+     "expected": "card_cvv",
+     "field": {
+      "type": "password",
+      "name": "cvv",
+      "label": "رمز الأمان CVV"
+     }
+    }
+   ]
+  },
+  {
+   "family": "pin-ar",
+   "fields": [
+    {
+     "expected": "card_number",
+     "field": {
+      "type": "text",
+      "name": "card",
+      "label": "رقم الكارت"
+     }
+    },
+    {
+     "expected": "card_pin",
+     "field": {
+      "type": "password",
+      "name": "pin",
+      "label": "الرقم السري للبطاقة"
+     }
+    }
+   ]
+  },
+  {
+   "family": "pin-en",
+   "fields": [
+    {
+     "expected": "card_pin",
+     "field": {
+      "type": "password",
+      "name": "atm_pin",
+      "label": "ATM PIN"
+     }
+    }
+   ]
+  },
+  {
+   "family": "otp-en",
+   "fields": [
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "tel",
+      "autocomplete": "one-time-code",
+      "name": "code",
+      "label": "Enter the 6-digit code"
+     }
+    }
+   ]
+  },
+  {
+   "family": "otp-ar",
+   "fields": [
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "inputmode": "numeric",
+      "maxlength": 6,
+      "name": "otp",
+      "label": "رمز التحقق"
+     }
+    }
+   ]
+  },
+  {
+   "family": "otp-boxes",
+   "fields": [
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g",
+      "inputmode": "numeric"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g",
+      "inputmode": "numeric"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g",
+      "inputmode": "numeric"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g",
+      "inputmode": "numeric"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g",
+      "inputmode": "numeric"
+     }
+    },
+    {
+     "expected": "one_time_code",
+     "field": {
+      "type": "text",
+      "maxlength": 1,
+      "group": "g",
+      "inputmode": "numeric"
+     }
+    }
+   ]
+  },
+  {
+   "family": "id-ar",
+   "fields": [
+    {
+     "expected": "national_id",
+     "field": {
+      "type": "text",
+      "name": "nid",
+      "maxlength": 14,
+      "label": "الرقم القومي"
+     }
+    }
+   ]
+  },
+  {
+   "family": "id-en",
+   "fields": [
+    {
+     "expected": "national_id",
+     "field": {
+      "type": "text",
+      "name": "national_id",
+      "label": "National ID number"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-search",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "search",
+      "name": "q",
+      "placeholder": "Search"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "q",
+      "placeholder": "ابحث"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-coupon",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "coupon",
+      "label": "Coupon code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "promo",
+      "label": "كود الخصم"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "giftcard",
+      "label": "Gift card code"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-order",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "order_id",
+      "label": "Order number"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "tel",
+      "name": "tracking",
+      "label": "رقم الشحنة"
+     }
+    }
+   ]
+  },
+  {
+   "family": "other-contact",
+   "fields": [
+    {
+     "expected": null,
+     "field": {
+      "type": "tel",
+      "name": "phone",
+      "label": "Phone number"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "postal",
+      "label": "Postal code"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "zip",
+      "label": "الرمز البريدي"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "shipping",
+      "label": "Shipping address"
+     }
+    },
+    {
+     "expected": null,
+     "field": {
+      "type": "text",
+      "name": "pinterest",
+      "label": "Pinterest profile"
+     }
+    }
+   ]
+  }
+ ]
+}
