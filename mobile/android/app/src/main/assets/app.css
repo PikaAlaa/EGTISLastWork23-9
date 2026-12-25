@@ -1,0 +1,17 @@
+:root{--bg:#f5eddc;--card:#fffaf0;--ink:#0e1a3a;--quiet:#4d5568;--line:#8a7a52;--main:#1b2f78;--on:#fff;--LOW:#d9eee2;--MEDIUM:#fbe6c8;--HIGH:#f9d8d2;--INCOMPLETE:#e8e2d3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1430;--card:#17214a;--ink:#f3ecda;--quiet:#c3c8d8;--line:#8f9ac4;--main:#e7be5c;--on:#0e1a3a;--LOW:#17412f;--MEDIUM:#543a10;--HIGH:#5c1f1c;--INCOMPLETE:#343a52;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Noto Sans Arabic",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;justify-content:space-between;align-items:center;background:#0e1a3a;color:#e7be5c;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;font-size:22px;letter-spacing:.08em}
+header button{width:auto;margin:0;background:none;color:#fff;border:1px solid #8f9ac4;padding:8px 14px;font-size:15px}
+main{max-width:620px;margin:auto;padding:18px 18px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:25px;line-height:1.3;margin:6px 0}h2{font-size:21px;line-height:1.35;margin:10px 0}h3{font-size:17px;margin:20px 0 4px}p{margin:6px 0 12px}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,textarea,select,button{width:100%;font:inherit;color:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:12px;min-height:48px}
+textarea{resize:vertical}button{margin-top:16px;font-weight:600}button.main{background:var(--main);color:var(--on);border-color:var(--main)}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #d08a00;outline-offset:2px}
+#result{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:3px 14px}
+ul{padding-inline-start:22px;margin:4px 0}.quiet{color:var(--quiet);font-size:15px}
+#problem{margin-top:18px;padding:14px;border:2px solid #b3261e;border-radius:10px;background:var(--card)}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}summary{padding:10px 0;font-weight:600}

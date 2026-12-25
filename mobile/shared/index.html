@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>ETIS</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><strong>ETIS</strong><button id="language" type="button"></button></header>
+<main>
+  <section id="pairing" hidden>
+    <h1 id="pair-title"></h1>
+    <p id="pair-help"></p>
+    <form id="pair-form" autocomplete="off">
+      <label for="address" id="address-label"></label>
+      <input id="address" dir="ltr" inputmode="decimal" placeholder="192.168.1.20" autocapitalize="off" spellcheck="false">
+      <label for="code" id="code-label"></label>
+      <input id="code" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" maxlength="29" autocapitalize="characters" spellcheck="false">
+      <button id="pair-button" class="main"></button>
+    </form>
+  </section>
+  <section id="checking" hidden>
+    <h1 id="check-title"></h1>
+    <p id="check-help"></p>
+    <form id="check-form" autocomplete="off">
+      <label for="text" id="text-label"></label>
+      <textarea id="text" rows="5" maxlength="5000" dir="auto"></textarea>
+      <label for="url" id="url-label"></label>
+      <input id="url" dir="ltr" maxlength="2048" autocapitalize="off" spellcheck="false">
+      <label for="sender" id="sender-label"></label>
+      <select id="sender"></select>
+      <button id="check-button" class="main"></button>
+    </form>
+    <div id="result" role="status" aria-live="polite" hidden></div>
+    <details id="settings"><summary id="settings-title"></summary>
+      <form id="address-form" autocomplete="off">
+        <label for="new-address" id="new-address-label"></label>
+        <input id="new-address" dir="ltr" inputmode="decimal" autocapitalize="off" spellcheck="false">
+        <button id="address-button"></button>
+      </form>
+      <button id="forget" type="button"></button>
+    </details>
+  </section>
+  <p id="problem" role="alert" hidden></p>
+</main>
+<script src="strings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

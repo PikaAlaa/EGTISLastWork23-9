@@ -3,6 +3,7 @@
 ETIS is a local, defensive threat-intelligence system built around attacks that actually happen in
 Egypt. It runs on one PC or a small LAN, in Arabic and English, and sends nothing to outside analysis
 services. Changes by version: [CHANGELOG.md](CHANGELOG.md). Setup: [SETUP.md](SETUP.md).
+Windows installer, Android and iPhone apps: [docs/APPS.md](docs/APPS.md).
 Demo: [docs/demo/DEMO-SCRIPT.md](docs/demo/DEMO-SCRIPT.md).
 
 **What ETIS adds that Windows and phones do not already do**

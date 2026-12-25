@@ -1,0 +1,65 @@
+# XcodeGen makes ETIS.xcodeproj from this file: `xcodegen generate` (brew install xcodegen).
+name: ETIS
+options: {bundleIdPrefix: eg.etis, deploymentTarget: {iOS: "16.0"}, createIntermediateGroups: true}
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""   # the team's Apple account, chosen in Xcode
+targets:
+  ETIS:
+    type: application
+    platform: iOS
+    sources: [Shared, App, {path: Web, type: folder}]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: ETIS
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        CFBundleLocalizations: [ar, en]
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: ETIS connects to your own PC on this Wi-Fi to check messages. / يتصل ETIS بجهازك على نفس الواي فاي لفحص الرسائل.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        "UISupportedInterfaceOrientations~ipad": [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: eg.etis.phone, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon}}
+    entitlements: {path: App/ETIS.entitlements, properties: {keychain-access-groups: ["$(AppIdentifierPrefix)eg.etis.phone.shared"]}}
+    dependencies: [{target: ETISShare}]
+  ETISShare:
+    type: app-extension
+    platform: iOS
+    sources: [Shared, Share, {path: Web, type: folder}]
+    info:
+      path: Share/Info.plist
+      properties:
+        CFBundleDisplayName: ETIS
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSLocalNetworkUsageDescription: ETIS connects to your own PC on this Wi-Fi to check messages. / يتصل ETIS بجهازك على نفس الواي فاي لفحص الرسائل.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule: {NSExtensionActivationSupportsText: true, NSExtensionActivationSupportsWebURLWithMaxCount: 1}
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: eg.etis.phone.share}}
+    entitlements: {path: Share/ETISShare.entitlements, properties: {keychain-access-groups: ["$(AppIdentifierPrefix)eg.etis.phone.shared"]}}
+  ETISTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{target: ETIS}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES}}
+  ETISUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{target: ETIS}]
+    settings: {base: {GENERATE_INFOPLIST_FILE: YES}}
+schemes:
+  ETIS:
+    build: {targets: {ETIS: all}}
+    test: {targets: [ETISTests, ETISUITests]}

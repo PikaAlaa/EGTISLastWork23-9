@@ -4,6 +4,8 @@ This copy implements decision-v2 from the October completion plan. It is an expe
 scanner. Routine bank messages still cause false alarms; final real-data validation is
 pending. Reporting, accounts/history and Telegram remain deferred.
 
+To use ETIS without Python, Node or a terminal, install the Windows app instead: [docs/APPS.md](docs/APPS.md).
+
 ## Working folder
 
 Run these commands from your cloned or extracted project folder.

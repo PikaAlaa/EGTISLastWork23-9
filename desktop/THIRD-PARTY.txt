@@ -1,0 +1,10 @@
+ETIS includes these programs and libraries, unmodified:
+
+- Python 3.12 (PSF License), see runtime\python\LICENSE.txt
+- Node.js (MIT and others), https://github.com/nodejs/node/blob/main/LICENSE
+- Python packages, each with its licence in runtime\python\Lib\site-packages\<name>.dist-info.
+  pySigma and its backends and pipelines, and psycopg2, are LGPL libraries. You can replace them in that folder.
+- Public Suffix List (MPL 2.0), https://publicsuffix.org/
+
+MITRE ATT&CK, YARA rules and Sigma rules are not included. ETIS downloads them from their official
+sources only when you choose "Download detection data".

@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+// The app itself uses no library. Test libraries are not part of the installed app.
+def key = System.getenv('ETIS_ANDROID_KEYSTORE')
+android {
+    namespace 'eg.etis.phone'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'eg.etis.phone'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    signingConfigs {
+        if (key) team { storeFile file(key); storePassword System.getenv('ETIS_ANDROID_PASSWORD'); keyAlias 'etis'; keyPassword System.getenv('ETIS_ANDROID_PASSWORD') }
+    }
+    buildTypes {
+        // Without the team's key the release is signed with this machine's test key: it installs, but a store will not accept it.
+        release { signingConfig key ? signingConfigs.team : signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
