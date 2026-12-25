@@ -1,7 +1,7 @@
-name: ETIS phone apps
+name: ETIS Android app
 on:
   push:
-    paths: ['mobile/**', 'etis-frontend/phone-gateway.mjs', 'etis-frontend/src/i18n/**', '.github/workflows/apps.yml']
+    paths: ['mobile/**', '!mobile/ios/**', 'etis-frontend/phone-gateway.mjs', 'etis-frontend/src/i18n/**', '.github/workflows/apps.yml']
   workflow_dispatch:
 permissions: {contents: read}
 concurrency: {group: 'apps-${{ github.ref }}', cancel-in-progress: true}
@@ -33,16 +33,3 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: android-screenshots, path: shots}
-  ios:
-    runs-on: macos-latest
-    timeout-minutes: 50
-    steps:
-      - uses: actions/checkout@v4
-      - run: brew install xcodegen
-      - run: xcodegen generate
-        working-directory: mobile/ios
-      - name: Pair and check on a simulator
-        run: bash mobile/e2e/show-errors.sh bash mobile/e2e/ios.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: ios-screenshots, path: shots}

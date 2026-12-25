@@ -39,8 +39,8 @@ If the PC gets a new address, change it under **Connection** in the phone app. Y
 | App | Command |
 | --- | --- |
 | Windows | `npm run build` in `etis-frontend`, then `python desktop/build.py`. Output: `release-artifacts/desktop/` |
-| Android | `gradle assembleRelease` in `mobile/android`, or the GitHub workflow "ETIS phone apps" |
-| iPhone | `mobile/e2e/ios.sh` on a Mac, or the same workflow |
+| Android | `gradle assembleRelease` in `mobile/android`, or the GitHub workflow "ETIS Android app" |
+| iPhone | `mobile/e2e/ios.sh` on a Mac, or the GitHub workflow "ETIS iPhone app" |
 
 After a change in `mobile/shared` or in the console's result texts, run `node mobile/build-shared.mjs`.
 

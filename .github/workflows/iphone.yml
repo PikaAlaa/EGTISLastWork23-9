@@ -1,0 +1,21 @@
+name: ETIS iPhone app
+on:
+  push:
+    paths: ['mobile/ios/**', 'mobile/shared/**', 'mobile/e2e/**', '!mobile/e2e/android.sh', 'etis-frontend/phone-gateway.mjs', '.github/workflows/iphone.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: 'iphone-${{ github.ref }}', cancel-in-progress: true}
+jobs:
+  ios:
+    runs-on: macos-15-intel # GitHub often has no free Apple-chip Mac
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+        working-directory: mobile/ios
+      - name: Pair and check on a simulator
+        run: bash mobile/e2e/show-errors.sh bash mobile/e2e/ios.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ios-screenshots, path: shots}
