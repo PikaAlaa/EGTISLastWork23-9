@@ -4,17 +4,19 @@ on:
     paths: ['mobile/**', 'etis-frontend/phone-gateway.mjs', 'etis-frontend/src/i18n/**', '.github/workflows/apps.yml']
   workflow_dispatch:
 permissions: {contents: read}
+concurrency: {group: 'apps-${{ github.ref }}', cancel-in-progress: true}
 jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.10.2'}
-      - run: gradle testDebugUnitTest lintRelease assembleRelease assembleDebug assembleDebugAndroidTest
+      - name: Build, unit tests and lint
+        run: bash ../e2e/show-errors.sh gradle --console=plain testDebugUnitTest lintRelease assembleRelease assembleDebug assembleDebugAndroidTest
         working-directory: mobile/android
       - name: Allow the emulator to use the processor
         run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -24,7 +26,7 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
-          script: bash mobile/e2e/android.sh
+          script: bash mobile/e2e/show-errors.sh bash mobile/e2e/android.sh
       - run: mkdir -p out && cp mobile/android/app/build/outputs/apk/release/app-release.apk out/ETIS.apk && (cd out && sha256sum ETIS.apk > ETIS.apk.sha256)
       - uses: actions/upload-artifact@v4
         with: {name: ETIS-Android, path: out}
@@ -40,7 +42,7 @@ jobs:
       - run: xcodegen generate
         working-directory: mobile/ios
       - name: Pair and check on a simulator
-        run: bash mobile/e2e/ios.sh
+        run: bash mobile/e2e/show-errors.sh bash mobile/e2e/ios.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: ios-screenshots, path: shots}
