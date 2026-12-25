@@ -29,6 +29,8 @@ final class PairAndCheckTests: XCTestCase {
     }
 
     private func picture(_ name: String) {
-        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/etis-ios-\(name).png"))
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name; attachment.lifetime = .keepAlways
+        add(attachment)
     }
 }
