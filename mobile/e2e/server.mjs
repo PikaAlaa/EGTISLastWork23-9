@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createGateway } from '../../etis-frontend/phone-gateway.mjs';
 import { makeCertificate } from './certificate.mjs';
-const folder = process.argv[2], secret = 'TESTCODE';
+const folder = process.argv[2], secret = 'TESTKEYS'; // only letters a real code can contain (no 0, 1, I or O)
 mkdirSync(folder, { recursive: true });
 const { pfx, passphrase, prefix } = makeCertificate(folder);
 writeFileSync(join(folder, 'pairing.json'), JSON.stringify({ sha256: createHash('sha256').update(secret).digest('hex'), expires: Date.now() + 3600000 }));
