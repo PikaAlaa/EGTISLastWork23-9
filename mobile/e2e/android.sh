@@ -5,6 +5,7 @@ folder=$(mktemp -d); mkdir -p shots
 node mobile/e2e/server.mjs "$folder" & server=$!
 trap 'kill $server' EXIT
 for _ in $(seq 40); do [ -f "$folder/code.txt" ] && break; sleep 0.5; done
+[ -f "$folder/code.txt" ] || { echo "Error: the test gateway did not start"; exit 1; }
 adb install -r mobile/android/app/build/outputs/apk/debug/app-debug.apk
 adb install -r mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am instrument -w -e address 10.0.2.2:8443 -e code "$(cat "$folder/code.txt")" eg.etis.phone.test/androidx.test.runner.AndroidJUnitRunner | tee "$folder/result.txt"

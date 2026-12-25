@@ -24,9 +24,15 @@ enum PairingCode {
     /// First 12 characters of a certificate fingerprint: 60 bits, most significant bit first.
     static func prefix(_ fingerprint: Data) -> String {
         let bytes = [UInt8](fingerprint)
-        return String((0..<12).map { index in
-            let value = (index * 5..<index * 5 + 5).reduce(0) { $0 << 1 | Int(bytes[$1 / 8] >> (7 - $1 % 8) & 1) }
-            return alphabet[value]
-        })
+        var text = ""
+        for index in 0..<12 {
+            var value = 0
+            for position in (index * 5)..<(index * 5 + 5) {
+                let shifted: UInt8 = bytes[position / 8] >> UInt8(7 - position % 8)
+                value = value * 2 + Int(shifted & 1)
+            }
+            text.append(alphabet[value])
+        }
+        return text
     }
 }
