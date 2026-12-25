@@ -22,9 +22,9 @@ import org.json.JSONObject;
 final class PcClient {
     static final class Failure extends Exception {
         final String code;
-        Failure(String code) { super(code); this.code = code; }
+        Failure(String code) { this(code, null); }
+        Failure(String code, Throwable cause) { super(code, cause); this.code = code; }
     }
-    private static final class WrongCertificate extends CertificateException { }
 
     interface Check { boolean accepts(byte[] fingerprint); }
 
@@ -32,13 +32,16 @@ final class PcClient {
     @SuppressLint("CustomX509TrustManager")
     private static final class Pinned implements X509TrustManager {
         final Check check;
-        byte[] seen;
+        volatile byte[] seen;
+        volatile boolean refused; // Android may replace the exception on its way out, so the refusal is recorded here
         Pinned(Check check) { this.check = check; }
         @Override public void checkClientTrusted(X509Certificate[] chain, String type) throws CertificateException { throw new CertificateException(); }
         @Override public void checkServerTrusted(X509Certificate[] chain, String type) throws CertificateException {
-            if (chain == null || chain.length == 0) throw new WrongCertificate();
+            refused = true;
+            if (chain == null || chain.length == 0) throw new CertificateException("no certificate");
             byte[] fingerprint = sha256(chain[0].getEncoded());
-            if (!check.accepts(fingerprint)) throw new WrongCertificate();
+            if (!check.accepts(fingerprint)) throw new CertificateException("not the paired PC");
+            refused = false;
             seen = fingerprint;
         }
         @Override public X509Certificate[] getAcceptedIssuers() { return new X509Certificate[0]; }
@@ -95,10 +98,9 @@ final class PcClient {
             if (status == 200) return answer;
             throw new Failure(answer.optString("error", "service_unavailable"));
         } catch (JSONException | GeneralSecurityException e) {
-            throw new Failure("service_unavailable");
+            throw new Failure("service_unavailable", e);
         } catch (IOException e) {
-            for (Throwable cause = e; cause != null; cause = cause.getCause()) if (cause instanceof WrongCertificate) throw new Failure("wrong_certificate");
-            throw new Failure("offline");
+            throw new Failure(pinned.refused ? "wrong_certificate" : "offline", e);
         } finally { if (connection != null) connection.disconnect(); }
     }
 

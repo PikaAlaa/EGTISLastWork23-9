@@ -48,9 +48,11 @@ public class PairAndCheckTest {
             picture("1-pair");
             // A code for another PC: its certificate part does not match, so the secret part is never sent.
             String other = (code.charAt(0) == '2' ? "3" : "2") + code.substring(1);
+            try { PcClient.pair(address, other); fail("another PC's certificate was accepted"); }
+            catch (PcClient.Failure expected) { assertEquals("Failure " + android.util.Log.getStackTraceString(expected), "wrong_certificate", expected.code); }
             js(app, "document.getElementById('address').value='" + address + "';document.getElementById('code').value='" + other + "';document.getElementById('pair-button').click()");
             until(app, "!document.getElementById('problem').hidden");
-            assertEquals("true", js(app, "document.getElementById('problem').textContent === ETIS_STRINGS[document.documentElement.lang].app.errors.wrong_certificate"));
+            assertEquals(js(app, "ETIS_STRINGS[document.documentElement.lang].app.errors.wrong_certificate"), js(app, "document.getElementById('problem').textContent"));
             assertFalse(store.paired());
             js(app, "document.getElementById('code').value='" + code + "';document.getElementById('pair-button').click()");
             until(app, "!document.getElementById('checking').hidden");
